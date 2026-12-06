@@ -32,7 +32,7 @@ export function AdminTheoryPage() {
             Single source of truth shared by both the Game Player and the Student Learning Guide.
           </p>
         </div>
-        <Button asChild className="rounded-xl bg-[#7956CF] text-xs font-bold text-white">
+        <Button asChild className="rounded-xl bg-[#000000] text-xs font-bold text-white">
           <Link to="/admin/theory/create">
             <Plus className="mr-1.5 h-4 w-4" />
             Create Theory
@@ -44,14 +44,14 @@ export function AdminTheoryPage() {
         {isLoading ? (
           <p className="text-xs text-slate-500">Loading theory records...</p>
         ) : items.length === 0 ? (
-          <div className="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">
+          <div className="col-span-full rounded-2xl  -dashed -slate-300 bg-white p-8 text-center text-xs text-slate-500">
             No theory records yet. Click &ldquo;Create Theory&rdquo; to open the block-based editor.
           </div>
         ) : (
           items.map((item) => (
-            <div key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5">
+            <div key={item.id} className="rounded-2xl  -slate-200 bg-white p-5">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F0FF] px-2.5 py-0.5 text-[10px] font-bold text-[#7956CF]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#F6FDE8] px-2.5 py-0.5 text-[10px] font-bold text-[#000000]">
                   <BookOpen className="h-3 w-3" />
                   {item.category}
                 </span>

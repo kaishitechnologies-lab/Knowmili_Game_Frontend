@@ -6,8 +6,8 @@ export function AdminPlannedModulePage() {
   const title = (slug ?? 'module').replace(/-/g, ' ');
 
   return (
-    <div className="rounded-2xl border border-dashed border-purple-200 bg-white p-10 text-center">
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F5F0FF] text-[#7956CF]">
+    <div className="rounded-2xl  -dashed -black/15 bg-white p-10 text-center">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F6FDE8] text-[#000000]">
         <Layers className="h-6 w-6" />
       </div>
       <h1 className="mt-4 text-xl font-extrabold capitalize text-slate-900">{title}</h1>

@@ -76,19 +76,19 @@ export function GamePlayerPage() {
 
   if (!currentStep) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAF8FF] p-6">
-        <div className="w-full max-w-md rounded-3xl border border-purple-100 bg-white p-8 text-center shadow-lg">
+      <div className="flex min-h-screen items-center justify-center bg-[#F6FDE8] p-6">
+        <div className="w-full max-w-md rounded-3xl  -black/10 bg-white p-8 text-center shadow-lg">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#FFBD45]/20 text-[#D97706]">
             <Sparkles className="h-8 w-8" />
           </div>
           <h1 className="mt-4 text-2xl font-extrabold text-[#11183C]">Lesson Complete!</h1>
           <p className="mt-2 text-sm text-[#5A6282]">
-            You earned <strong className="text-[#7956CF]">+{xp} XP</strong> in{' '}
+            You earned <strong className="text-[#000000]">+{xp} XP</strong> in{' '}
             {lessonId ?? 'lesson'}.
           </p>
           <Button
             asChild
-            className="mt-6 h-11 w-full rounded-2xl bg-[#7956CF] font-bold text-white hover:bg-[#6844BF]"
+            className="mt-6 h-11 w-full rounded-2xl bg-[#000000] font-bold text-white hover:bg-[#6844BF]"
           >
             <Link to="/dashboard">Back to Dashboard</Link>
           </Button>
@@ -125,9 +125,9 @@ export function GamePlayerPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF8FF] text-[#11183C]">
+    <div className="flex min-h-screen flex-col bg-[#F6FDE8] text-[#11183C]">
       {/* Top Game HUD */}
-      <header className="border-b border-purple-100 bg-white px-4 py-3.5 sm:px-8">
+      <header className="-b -black/10 bg-white px-4 py-3.5 sm:px-8">
         <div className="mx-auto flex max-w-4xl items-center gap-4">
           <Link
             to="/dashboard"
@@ -137,7 +137,7 @@ export function GamePlayerPage() {
             <X className="h-5 w-5" />
           </Link>
 
-          <div className="h-3.5 flex-1 overflow-hidden rounded-full bg-[#EFE7FF]">
+          <div className="h-3.5 flex-1 overflow-hidden rounded-full bg-[#ADFF2F]">
             <div
               className="h-full rounded-full bg-[#63BF47] transition-all duration-300"
               style={{ width: `${progressPct}%` }}
@@ -147,7 +147,7 @@ export function GamePlayerPage() {
           <button
             type="button"
             onClick={() => setTheoryOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-purple-200 bg-[#FAF8FF] px-3 py-1.5 text-xs font-bold text-[#7956CF] hover:bg-[#F3ECFF]"
+            className="inline-flex items-center gap-1.5 rounded-xl  -black/15 bg-[#F6FDE8] px-3 py-1.5 text-xs font-bold text-[#000000] hover:bg-[#F6FDE8]"
           >
             <BookOpen className="h-3.5 w-3.5" />
             <span>Theory</span>
@@ -171,13 +171,13 @@ export function GamePlayerPage() {
 
       {/* Main Question Stage */}
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-4 py-8">
-        <span className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+        <span className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
           {currentStep.questionType.replace(/_/g, ' ')}
         </span>
         <h1 className="mt-2 text-2xl font-extrabold text-[#11183C]">{currentStep.instruction}</h1>
 
         {typeof currentStep.prompt.title === 'string' && (
-          <p className="mt-4 rounded-2xl border border-purple-100 bg-white p-5 text-xl font-bold text-[#11183C] shadow-2xs">
+          <p className="mt-4 rounded-2xl  -black/10 bg-white p-5 text-xl font-bold text-[#11183C] shadow-[4px_4px_0_#0A0A0A]">
             {currentStep.prompt.title}
           </p>
         )}
@@ -201,12 +201,12 @@ export function GamePlayerPage() {
 
       {/* Bottom Action & Smart Feedback Bar */}
       <footer
-        className={`border-t px-4 py-5 sm:px-8 ${
+        className={`-t px-4 py-5 sm:px-8 ${
           feedback
             ? feedback.isCorrect
-              ? 'border-[#63BF47]/30 bg-[#63BF47]/10'
-              : 'border-[#EA596F]/30 bg-[#EA596F]/10'
-            : 'border-purple-100 bg-white'
+              ? '-[#63BF47]/30 bg-[#63BF47]/10'
+              : '-[#EA596F]/30 bg-[#EA596F]/10'
+            : '-black/10 bg-white'
         }`}
       >
         <div className="mx-auto flex max-w-4xl flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -249,7 +249,7 @@ export function GamePlayerPage() {
             <Button
               onClick={handleCheck}
               disabled={answer === null}
-              className="h-11 rounded-2xl bg-[#7956CF] px-8 font-extrabold text-white hover:bg-[#6844BF]"
+              className="h-11 rounded-2xl bg-[#000000] px-8 font-extrabold text-white hover:bg-[#6844BF]"
             >
               Check Answer
             </Button>
@@ -262,7 +262,7 @@ export function GamePlayerPage() {
         <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/35 backdrop-blur-xs">
           <div className="flex h-full w-full max-w-md flex-col justify-between bg-white p-6 shadow-2xl">
             <div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div className="flex items-center justify-between -b -slate-100 pb-4">
                 <h2 className="text-lg font-extrabold text-[#11183C]">{currentStep.theoryTitle}</h2>
                 <button
                   type="button"
@@ -278,7 +278,7 @@ export function GamePlayerPage() {
             </div>
             <Button
               onClick={() => setTheoryOpen(false)}
-              className="h-11 w-full rounded-2xl bg-[#7956CF] font-bold text-white"
+              className="h-11 w-full rounded-2xl bg-[#000000] font-bold text-white"
             >
               Return to Lesson (Progress Saved)
             </Button>

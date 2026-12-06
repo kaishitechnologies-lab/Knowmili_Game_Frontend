@@ -93,8 +93,8 @@ export function AdminStaffInvitationsPage() {
       </div>
 
       {/* Create Invitation */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
-        <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+      <div className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4">
+        <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
           Send Role Invitation
         </h2>
         <div className="grid gap-3 md:grid-cols-4">
@@ -103,12 +103,12 @@ export function AdminStaffInvitationsPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Invitee Email"
-            className="h-10 rounded-xl border border-slate-200 px-3 text-xs"
+            className="h-10 rounded-xl  -slate-200 px-3 text-xs"
           />
           <select
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="h-10 rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+            className="h-10 rounded-xl  -slate-200 px-3 text-xs font-semibold"
           >
             {INVITE_ROLES.map((r) => (
               <option key={r} value={r}>
@@ -120,13 +120,13 @@ export function AdminStaffInvitationsPage() {
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Note (e.g. JLPT N4 Editor)"
-            className="h-10 rounded-xl border border-slate-200 px-3 text-xs"
+            className="h-10 rounded-xl  -slate-200 px-3 text-xs"
           />
           <Button
             type="button"
             onClick={() => createMutation.mutate()}
             disabled={createMutation.isPending || !email.trim()}
-            className="h-10 rounded-xl bg-[#7956CF] text-xs font-bold text-white hover:bg-[#6844BF]"
+            className="h-10 rounded-xl bg-[#000000] text-xs font-bold text-white hover:bg-[#6844BF]"
           >
             <MailPlus className="mr-1.5 h-4 w-4" />
             {createMutation.isPending ? 'Generating...' : 'Generate Invite'}
@@ -135,7 +135,7 @@ export function AdminStaffInvitationsPage() {
       </div>
 
       {/* Invitations List */}
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+      <div className="overflow-x-auto rounded-2xl  -slate-200 bg-white shadow-[4px_4px_0_#0A0A0A]">
         {isLoading ? (
           <div className="p-10 text-center text-xs text-slate-500">Loading invitations...</div>
         ) : invitations.length === 0 ? (
@@ -144,7 +144,7 @@ export function AdminStaffInvitationsPage() {
           </div>
         ) : (
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+            <thead className="-b -slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="px-4 py-3">Invitee</th>
                 <th className="px-4 py-3">Role</th>
@@ -161,7 +161,7 @@ export function AdminStaffInvitationsPage() {
                     {inv.note && <p className="text-[11px] text-slate-500">{inv.note}</p>}
                   </td>
                   <td className="px-4 py-3">
-                    <span className="rounded-full bg-[#EFE7FF] px-2.5 py-0.5 text-[11px] font-bold text-[#7956CF]">
+                    <span className="rounded-full bg-[#ADFF2F] px-2.5 py-0.5 text-[11px] font-bold text-[#000000]">
                       {inv.role}
                     </span>
                   </td>
@@ -183,7 +183,7 @@ export function AdminStaffInvitationsPage() {
                     <button
                       type="button"
                       onClick={() => copyInviteLink(inv)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100"
+                      className="inline-flex items-center gap-1 rounded-lg  -slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100"
                     >
                       {copiedId === inv.id ? (
                         <>
@@ -201,7 +201,7 @@ export function AdminStaffInvitationsPage() {
                       <button
                         type="button"
                         onClick={() => revokeMutation.mutate(inv.id)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-amber-200 px-2.5 py-1 text-[11px] font-bold text-amber-700 hover:bg-amber-50"
+                        className="inline-flex items-center gap-1 rounded-lg  -amber-200 px-2.5 py-1 text-[11px] font-bold text-amber-700 hover:bg-amber-50"
                       >
                         <Ban className="h-3.5 w-3.5" />
                         Revoke

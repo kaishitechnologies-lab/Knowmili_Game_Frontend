@@ -9,7 +9,7 @@ const BUILTIN_BLUEPRINTS = [
   {
     title: 'JLPT 6-Step Core Sprint',
     description: 'Balanced mix of Lesson, Theory, Listening, Kanji, Practice, and Checkpoint.',
-    themeColor: '#7956CF',
+    themeColor: '#000000',
     accentColor: '#58CC02',
     nodes: [
       {
@@ -27,7 +27,7 @@ const BUILTIN_BLUEPRINTS = [
         title: 'Grammar Rules',
         nodeType: 'theory',
         xp: 15,
-        nodeColor: '#7956CF',
+        nodeColor: '#000000',
         offsetPx: -44,
       },
       {
@@ -169,7 +169,7 @@ export function AdminPathTemplatesPage() {
         </div>
 
         <Link to="/admin/create-learning-path">
-          <Button className="rounded-xl bg-[#7956CF] text-xs font-bold text-white hover:bg-[#6844BF]">
+          <Button className="rounded-xl bg-[#000000] text-xs font-bold text-white hover:bg-[#6844BF]">
             <Plus className="mr-1.5 h-4 w-4" />
             New Custom Path
           </Button>
@@ -178,16 +178,16 @@ export function AdminPathTemplatesPage() {
 
       {/* Saved Custom Templates */}
       <div className="space-y-3">
-        <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+        <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
           Saved Templates ({templates.length})
         </h2>
 
         {isLoading ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">
+          <div className="rounded-2xl  -slate-200 bg-white p-8 text-center text-xs text-slate-500">
             Loading templates...
           </div>
         ) : templates.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">
+          <div className="rounded-2xl  -dashed -slate-300 bg-white p-8 text-center text-xs text-slate-500">
             No custom templates saved yet. Save any path as a template or start from a blueprint
             below.
           </div>
@@ -196,23 +196,23 @@ export function AdminPathTemplatesPage() {
             {templates.map((tpl) => (
               <div
                 key={tpl.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-3"
-                style={{ borderTopWidth: '4px', borderTopColor: tpl.themeColor || '#7956CF' }}
+                className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-3"
+                style={{ borderTopWidth: '4px', borderTopColor: tpl.themeColor || '#000000' }}
               >
                 <div>
                   <h3 className="text-base font-extrabold text-[#11183C]">{tpl.title}</h3>
                   {tpl.description && (
                     <p className="mt-1 text-xs text-slate-500">{tpl.description}</p>
                   )}
-                  <p className="mt-2 text-[11px] font-bold text-[#7956CF]">
+                  <p className="mt-2 text-[11px] font-bold text-[#000000]">
                     {tpl.nodes?.length ?? 0} Milestone Nodes
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-slate-100 pt-3">
+                <div className="flex items-center justify-between -t -slate-100 pt-3">
                   <Link
                     to={`/admin/create-learning-path?templateId=${tpl.id}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7956CF] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#000000] hover:underline"
                   >
                     <span>Use This Template</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -241,11 +241,11 @@ export function AdminPathTemplatesPage() {
           {BUILTIN_BLUEPRINTS.map((bp) => (
             <div
               key={bp.title}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-3"
+              className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-3"
               style={{ borderTopWidth: '4px', borderTopColor: bp.themeColor }}
             >
               <div>
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EFE7FF] px-2.5 py-0.5 text-[11px] font-bold text-[#7956CF]">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#ADFF2F] px-2.5 py-0.5 text-[11px] font-bold text-[#000000]">
                   <Layers className="h-3 w-3" />
                   {bp.nodes.length} Nodes
                 </div>
@@ -258,7 +258,7 @@ export function AdminPathTemplatesPage() {
                 variant="outline"
                 onClick={() => createFromBlueprintMutation.mutate(bp)}
                 disabled={createFromBlueprintMutation.isPending}
-                className="w-fit rounded-xl text-xs font-bold text-[#7956CF]"
+                className="w-fit rounded-xl text-xs font-bold text-[#000000]"
               >
                 <Sparkles className="mr-1.5 h-3.5 w-3.5" />
                 Clone &amp; Customize

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell,
   ChevronDown,
@@ -21,6 +21,8 @@ export function AdminLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const logout = useAuthStore((s) => s.logout);
+  const user = useAuthStore((s) => s.user);
+  const accessToken = useAuthStore((s) => s.accessToken);
 
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
@@ -52,6 +54,10 @@ export function AdminLayout() {
     document.documentElement.classList.toggle('dark', darkMode);
   }, [darkMode]);
 
+  if (!accessToken || !user) {
+    return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname)}`} replace />;
+  }
+
   const toggleGroup = (id: string) => {
     setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
   };
@@ -78,20 +84,20 @@ export function AdminLayout() {
 
       {/* Collapsible Left Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-slate-800 bg-[#0F172A] text-slate-100 transition-all duration-200 lg:sticky lg:top-0 lg:h-screen ${
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col -r -slate-800 bg-[#0F172A] text-slate-100 transition-all duration-200 lg:sticky lg:top-0 lg:h-screen ${
           collapsed ? 'w-[72px]' : 'w-[272px]'
         } ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         {/* Brand Row */}
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-800 px-4">
+        <div className="flex h-16 shrink-0 items-center justify-between -b -slate-800 px-4">
           <Link to="/admin/dashboard" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7956CF] text-sm font-extrabold text-white">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#000000] text-sm font-extrabold text-white">
               K
             </div>
             {!collapsed && (
               <div className="truncate">
                 <p className="text-sm font-extrabold tracking-tight text-white">Knowmili Studio</p>
-                <p className="text-[10px] font-semibold text-purple-300">Central Admin</p>
+                <p className="text-[10px] font-semibold text-neutral-500">Central Admin</p>
               </div>
             )}
           </Link>
@@ -108,7 +114,7 @@ export function AdminLayout() {
 
         {/* Sidebar Search */}
         {!collapsed && (
-          <div className="border-b border-slate-800/80 p-3">
+          <div className="-b -slate-800/80 p-3">
             <div className="relative">
               <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               <input
@@ -116,7 +122,7 @@ export function AdminLayout() {
                 value={sidebarQuery}
                 onChange={(e) => setSidebarQuery(e.target.value)}
                 placeholder="Filter admin menu..."
-                className="h-8 w-full rounded-lg border border-slate-700 bg-slate-900/90 pr-3 pl-8 text-xs text-slate-100 placeholder:text-slate-500 focus:border-[#7956CF] focus:outline-none"
+                className="h-8 w-full rounded-lg  -slate-700 bg-slate-900/90 pr-3 pl-8 text-xs text-slate-100 placeholder:text-slate-500 focus: focus:outline-none"
               />
             </div>
           </div>
@@ -165,7 +171,7 @@ export function AdminLayout() {
                           } text-slate-300 hover:bg-slate-800/80 hover:text-white`}
                         >
                           <div className="flex items-center gap-2.5 truncate">
-                            <Icon className="h-4 w-4 shrink-0 text-purple-300" />
+                            <Icon className="h-4 w-4 shrink-0 text-neutral-500" />
                             {!collapsed && <span className="truncate">{item.label}</span>}
                           </div>
                           {!collapsed && (
@@ -185,7 +191,7 @@ export function AdminLayout() {
                         </button>
 
                         {!collapsed && isOpen && (
-                          <div className="mt-1 ml-4 space-y-0.5 border-l border-slate-800 pl-3">
+                          <div className="mt-1 ml-4 space-y-0.5 -l -slate-800 pl-3">
                             {item.children
                               .filter((c) => !q || c.label.toLowerCase().includes(q))
                               .map((child) => (
@@ -196,7 +202,7 @@ export function AdminLayout() {
                                   className={({ isActive }) =>
                                     `flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition ${
                                       isActive
-                                        ? 'bg-[#7956CF] text-white'
+                                        ? 'bg-[#000000] text-white'
                                         : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-100'
                                     }`
                                   }
@@ -216,7 +222,7 @@ export function AdminLayout() {
         </div>
 
         {/* Bottom Portal Link */}
-        <div className="border-t border-slate-800 p-3">
+        <div className="-t -slate-800 p-3">
           <Link
             to="/"
             title={collapsed ? 'Student Portal' : undefined}
@@ -231,10 +237,10 @@ export function AdminLayout() {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Enterprise Header */}
         <header
-          className={`sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b px-4 backdrop-blur-md sm:px-6 ${
+          className={`sticky top-0 z-30 flex h-16 items-center justify-between gap-4 -b px-4 backdrop-blur-md sm:px-6 ${
             darkMode
-              ? 'border-slate-800 bg-slate-900/95 text-slate-100'
-              : 'border-slate-200 bg-white/95 text-slate-900'
+              ? '-slate-800 bg-slate-900/95 text-slate-100'
+              : '-slate-200 bg-white/95 text-slate-900'
           }`}
         >
           <div className="flex items-center gap-3">
@@ -267,7 +273,7 @@ export function AdminLayout() {
                   <span
                     className={
                       idx === breadcrumbs.length - 1
-                        ? 'font-bold text-[#7956CF]'
+                        ? 'font-bold text-[#000000]'
                         : 'font-medium text-slate-500'
                     }
                   >
@@ -284,39 +290,39 @@ export function AdminLayout() {
               <button
                 type="button"
                 onClick={() => setQuickCreateOpen((v) => !v)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#7956CF] px-3.5 text-xs font-bold text-white shadow-xs hover:bg-[#6844BF]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#000000] px-3.5 text-xs font-bold text-white shadow-[4px_4px_0_#0A0A0A] hover:bg-[#6844BF]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Quick Create</span>
               </button>
 
               {quickCreateOpen && (
-                <div className="absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 bg-white p-1.5 text-xs font-semibold text-slate-700 shadow-lg">
+                <div className="absolute right-0 mt-2 w-48 rounded-xl  -slate-200 bg-white p-1.5 text-xs font-semibold text-slate-700 shadow-lg">
                   <Link
                     to="/admin/all-courses"
                     onClick={() => setQuickCreateOpen(false)}
-                    className="block rounded-lg px-3 py-2 hover:bg-[#F5F0FF] hover:text-[#7956CF]"
+                    className="block rounded-lg px-3 py-2 hover:bg-[#F6FDE8] hover:text-[#000000]"
                   >
                     + Create Course
                   </Link>
                   <Link
                     to="/admin/questions/create"
                     onClick={() => setQuickCreateOpen(false)}
-                    className="block rounded-lg px-3 py-2 hover:bg-[#F5F0FF] hover:text-[#7956CF]"
+                    className="block rounded-lg px-3 py-2 hover:bg-[#F6FDE8] hover:text-[#000000]"
                   >
                     + Create Question
                   </Link>
                   <Link
                     to="/admin/theory/create"
                     onClick={() => setQuickCreateOpen(false)}
-                    className="block rounded-lg px-3 py-2 hover:bg-[#F5F0FF] hover:text-[#7956CF]"
+                    className="block rounded-lg px-3 py-2 hover:bg-[#F6FDE8] hover:text-[#000000]"
                   >
                     + Create Theory
                   </Link>
                   <Link
                     to="/admin/lesson-sequence-builder"
                     onClick={() => setQuickCreateOpen(false)}
-                    className="block rounded-lg px-3 py-2 hover:bg-[#F5F0FF] hover:text-[#7956CF]"
+                    className="block rounded-lg px-3 py-2 hover:bg-[#F6FDE8] hover:text-[#000000]"
                   >
                     + Build Game Sequence
                   </Link>
@@ -328,7 +334,7 @@ export function AdminLayout() {
               type="button"
               onClick={() => setDarkMode((d) => !d)}
               aria-label="Toggle theme"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100"
+              className="flex h-9 w-9 items-center justify-center rounded-xl  -slate-200 text-slate-600 hover:bg-slate-100"
             >
               {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -336,13 +342,13 @@ export function AdminLayout() {
             <button
               type="button"
               aria-label="Admin notifications"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100"
+              className="flex h-9 w-9 items-center justify-center rounded-xl  -slate-200 text-slate-600 hover:bg-slate-100"
             >
               <Bell className="h-4 w-4" />
             </button>
 
-            <div className="hidden items-center gap-2 rounded-xl border border-slate-200 px-2.5 py-1 md:flex">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7956CF] text-[11px] font-extrabold text-white">
+            <div className="hidden items-center gap-2 rounded-xl  -slate-200 px-2.5 py-1 md:flex">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#000000] text-[11px] font-extrabold text-white">
                 AD
               </div>
               <div className="leading-tight">
@@ -358,7 +364,7 @@ export function AdminLayout() {
                 void navigate('/login');
               }}
               aria-label="Logout"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-rose-50 hover:text-[#EA596F]"
+              className="flex h-9 w-9 items-center justify-center rounded-xl  -slate-200 text-slate-600 hover:bg-rose-50 hover:text-[#EA596F]"
             >
               <LogOut className="h-4 w-4" />
             </button>

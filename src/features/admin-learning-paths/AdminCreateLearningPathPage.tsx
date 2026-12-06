@@ -51,7 +51,7 @@ interface ExamLevelOption {
   xpReward: number;
 }
 
-const COLOR_PRESETS = ['#7956CF', '#58CC02', '#0B5FFF', '#EA596F', '#F59E0B', '#FF7A00'] as const;
+const COLOR_PRESETS = ['#000000', '#58CC02', '#0B5FFF', '#EA596F', '#F59E0B', '#FF7A00'] as const;
 
 const OFFSET_PRESETS = [
   { label: 'Center', value: 0 },
@@ -173,7 +173,7 @@ export function AdminCreateLearningPathPage() {
   const [description, setDescription] = useState('');
   const [categoryId, setCategoryId] = useState('');
   const [subCategoryId, setSubCategoryId] = useState('');
-  const [themeColor, setThemeColor] = useState('#7956CF');
+  const [themeColor, setThemeColor] = useState('#000000');
   const [accentColor, setAccentColor] = useState('#58CC02');
   const [status, setStatus] = useState('PUBLISHED');
   const [isTemplate, setIsTemplate] = useState(false);
@@ -194,7 +194,7 @@ export function AdminCreateLearningPathPage() {
         setDescription(found.description ?? '');
         setCategoryId(found.categoryId ?? '');
         setSubCategoryId(found.subCategoryId ?? '');
-        setThemeColor(found.themeColor || '#7956CF');
+        setThemeColor(found.themeColor || '#000000');
         setAccentColor(found.accentColor || '#58CC02');
         setStatus(found.status ?? 'PUBLISHED');
         setIsTemplate(Boolean(found.isTemplate));
@@ -206,7 +206,7 @@ export function AdminCreateLearningPathPage() {
         setPathId('');
         setTitle(tpl.title.replace(/\s*\(Template\)$/i, ''));
         setDescription(tpl.description ?? '');
-        setThemeColor(tpl.themeColor || '#7956CF');
+        setThemeColor(tpl.themeColor || '#000000');
         setAccentColor(tpl.accentColor || '#58CC02');
         setIsTemplate(false);
         setNodes(
@@ -354,7 +354,7 @@ export function AdminCreateLearningPathPage() {
             type="button"
             onClick={() => saveMutation.mutate(false)}
             disabled={saveMutation.isPending}
-            className="rounded-xl bg-[#7956CF] text-xs font-bold text-white hover:bg-[#6844BF]"
+            className="rounded-xl bg-[#000000] text-xs font-bold text-white hover:bg-[#6844BF]"
           >
             <Save className="mr-1.5 h-4 w-4" />
             {saveMutation.isPending ? 'Saving...' : 'Save Learning Path'}
@@ -363,7 +363,7 @@ export function AdminCreateLearningPathPage() {
       </div>
 
       {savedNotice && (
-        <div className="flex items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-bold text-[#2E7D1B]">
+        <div className="flex items-center justify-between rounded-2xl  -emerald-200 bg-emerald-50 px-4 py-3 text-xs font-bold text-[#2E7D1B]">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>{savedNotice}</span>
@@ -379,22 +379,22 @@ export function AdminCreateLearningPathPage() {
       )}
 
       {saveError && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-700">
+        <div className="rounded-2xl  -rose-200 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-700">
           {saveError}
         </div>
       )}
 
       {/* Step 1: Course Binding & Colors */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
+      <div className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
             1. Bind Course Category, Sub-Category &amp; Path Colors
           </h2>
           {levelsForSub.length > 0 && (
             <button
               type="button"
               onClick={handleAutoImportLevels}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#EFE7FF] px-3 py-1.5 text-xs font-bold text-[#7956CF] hover:bg-[#E4D5FF]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#ADFF2F] px-3 py-1.5 text-xs font-bold text-[#000000] hover:bg-[#E4D5FF]"
             >
               <Wand2 className="h-3.5 w-3.5" />
               Auto-Import {levelsForSub.length} Exam Level(s)
@@ -408,7 +408,7 @@ export function AdminCreateLearningPathPage() {
             <select
               value={subCategoryId}
               onChange={(e) => handleSelectSubCategory(e.target.value)}
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
             >
               <option value="">-- Select Sub-Category --</option>
               {subCategoryOptions.map((sub) => (
@@ -425,7 +425,7 @@ export function AdminCreateLearningPathPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Japanese Language N5 Gamified Path"
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
             />
           </div>
 
@@ -434,7 +434,7 @@ export function AdminCreateLearningPathPage() {
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
             >
               <option value="PUBLISHED">PUBLISHED</option>
               <option value="DRAFT">DRAFT</option>
@@ -449,21 +449,21 @@ export function AdminCreateLearningPathPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Short motivation or overview for this path..."
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
 
           <div>
             <label className="text-xs font-bold text-slate-700">Primary Banner Color</label>
             <div className="mt-2 flex items-center gap-2">
-              <Palette className="h-4 w-4 text-[#7956CF]" />
+              <Palette className="h-4 w-4 text-[#000000]" />
               {COLOR_PRESETS.map((hex) => (
                 <button
                   key={hex}
                   type="button"
                   onClick={() => setThemeColor(hex)}
-                  className={`h-6 w-6 rounded-full border-2 ${
-                    themeColor === hex ? 'border-slate-900 scale-110' : 'border-white'
+                  className={`h-6 w-6 rounded-full -2 ${
+                    themeColor === hex ? '-slate-900 scale-110' : '-white'
                   }`}
                   style={{ backgroundColor: hex }}
                 />
@@ -472,7 +472,7 @@ export function AdminCreateLearningPathPage() {
                 type="color"
                 value={themeColor}
                 onChange={(e) => setThemeColor(e.target.value)}
-                className="h-7 w-8 cursor-pointer rounded border border-slate-200"
+                className="h-7 w-8 cursor-pointer rounded  -slate-200"
               />
             </div>
           </div>
@@ -488,8 +488,8 @@ export function AdminCreateLearningPathPage() {
                     setAccentColor(hex);
                     setDraftNode((prev) => ({ ...prev, nodeColor: hex }));
                   }}
-                  className={`h-6 w-6 rounded-full border-2 ${
-                    accentColor === hex ? 'border-slate-900 scale-110' : 'border-white'
+                  className={`h-6 w-6 rounded-full -2 ${
+                    accentColor === hex ? '-slate-900 scale-110' : '-white'
                   }`}
                   style={{ backgroundColor: hex }}
                 />
@@ -501,7 +501,7 @@ export function AdminCreateLearningPathPage() {
                   setAccentColor(e.target.value);
                   setDraftNode((prev) => ({ ...prev, nodeColor: e.target.value }));
                 }}
-                className="h-7 w-8 cursor-pointer rounded border border-slate-200"
+                className="h-7 w-8 cursor-pointer rounded  -slate-200"
               />
             </div>
           </div>
@@ -510,9 +510,9 @@ export function AdminCreateLearningPathPage() {
 
       {/* Step 2: Node Designer & Live Path Preview */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:col-span-5">
+        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               {editingNodeId ? '2. Edit Path Node' : '2. Add Path Node'}
             </h2>
             {editingNodeId && (
@@ -537,7 +537,7 @@ export function AdminCreateLearningPathPage() {
                 value={draftNode.title}
                 onChange={(e) => setDraftNode({ ...draftNode, title: e.target.value })}
                 placeholder="e.g. Particles は & が"
-                className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
 
@@ -553,7 +553,7 @@ export function AdminCreateLearningPathPage() {
                     levelNumber: Math.max(1, Number(e.target.value) || 1),
                   })
                 }
-                className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs font-bold"
+                className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs font-bold"
               />
             </div>
           </div>
@@ -569,7 +569,7 @@ export function AdminCreateLearningPathPage() {
                     nodeType: e.target.value as LearningPathNode['nodeType'],
                   })
                 }
-                className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-2 text-xs font-semibold"
+                className="mt-1 h-9 w-full rounded-xl  -slate-200 px-2 text-xs font-semibold"
               >
                 {NODE_TYPE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -588,7 +588,7 @@ export function AdminCreateLearningPathPage() {
                 onChange={(e) =>
                   setDraftNode({ ...draftNode, xp: Math.max(5, Number(e.target.value) || 15) })
                 }
-                className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs font-bold"
+                className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs font-bold"
               />
             </div>
 
@@ -597,7 +597,7 @@ export function AdminCreateLearningPathPage() {
               <select
                 value={draftNode.offsetPx}
                 onChange={(e) => setDraftNode({ ...draftNode, offsetPx: Number(e.target.value) })}
-                className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-2 text-xs font-semibold"
+                className="mt-1 h-9 w-full rounded-xl  -slate-200 px-2 text-xs font-semibold"
               >
                 {OFFSET_PRESETS.map((opt) => (
                   <option key={opt.label} value={opt.value}>
@@ -619,10 +619,10 @@ export function AdminCreateLearningPathPage() {
                     type="button"
                     onClick={() => setDraftNode({ ...draftNode, nodeIcon: key })}
                     title={label}
-                    className={`flex flex-col items-center justify-center gap-1 rounded-xl border py-2 text-[10px] font-bold transition ${
+                    className={`flex flex-col items-center justify-center gap-1 rounded-xl  py-2 text-[10px] font-bold transition ${
                       selected
-                        ? 'border-[#7956CF] bg-[#EFE7FF] text-[#7956CF]'
-                        : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                        ? ' bg-[#ADFF2F] text-[#000000]'
+                        : '-slate-200 bg-white text-slate-600 hover:-slate-300'
                     }`}
                   >
                     <PickerIcon className="h-4 w-4" />
@@ -641,8 +641,8 @@ export function AdminCreateLearningPathPage() {
                   key={hex}
                   type="button"
                   onClick={() => setDraftNode({ ...draftNode, nodeColor: hex })}
-                  className={`h-6 w-6 rounded-full border-2 ${
-                    draftNode.nodeColor === hex ? 'border-slate-900 scale-110' : 'border-white'
+                  className={`h-6 w-6 rounded-full -2 ${
+                    draftNode.nodeColor === hex ? '-slate-900 scale-110' : '-white'
                   }`}
                   style={{ backgroundColor: hex }}
                 />
@@ -651,7 +651,7 @@ export function AdminCreateLearningPathPage() {
                 type="color"
                 value={draftNode.nodeColor}
                 onChange={(e) => setDraftNode({ ...draftNode, nodeColor: e.target.value })}
-                className="h-7 w-8 cursor-pointer rounded border border-slate-200"
+                className="h-7 w-8 cursor-pointer rounded  -slate-200"
               />
             </div>
           </div>
@@ -667,9 +667,9 @@ export function AdminCreateLearningPathPage() {
         </div>
 
         {/* Live Colored Gamified Path Preview */}
-        <div className="rounded-3xl border border-purple-100 bg-gradient-to-b from-[#FAF8FF] to-white p-6 lg:col-span-7 space-y-6">
+        <div className="rounded-3xl  -black/10 bg-gradient-to-b from-[#F6FDE8] to-white p-6 lg:col-span-7 space-y-6">
           <div
-            className="flex items-center justify-between rounded-2xl p-5 text-white shadow-sm"
+            className="flex items-center justify-between rounded-2xl p-5 text-white shadow-[4px_4px_0_#0A0A0A]"
             style={{ backgroundColor: themeColor }}
           >
             <div>
@@ -685,7 +685,7 @@ export function AdminCreateLearningPathPage() {
           </div>
 
           {nodes.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">
+            <div className="rounded-2xl  -dashed -slate-300 bg-white p-8 text-center text-xs text-slate-500">
               Add nodes on the left (or click Auto-Import Exam Levels) to preview your snake path.
             </div>
           ) : (
@@ -700,7 +700,7 @@ export function AdminCreateLearningPathPage() {
                   >
                     <div className="flex items-center gap-2">
                       <div
-                        className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-white text-white shadow-md"
+                        className="flex h-14 w-14 items-center justify-center rounded-full -4 -white text-white shadow-md"
                         style={{ backgroundColor: node.nodeColor || accentColor }}
                       >
                         <Icon className="h-6 w-6" />
@@ -709,7 +709,7 @@ export function AdminCreateLearningPathPage() {
                         <button
                           type="button"
                           onClick={() => startEditNode(node)}
-                          className="rounded p-1 text-[#7956CF] hover:bg-purple-50"
+                          className="rounded p-1 text-[#000000] hover:bg-[#F6FDE8]"
                           aria-label="Edit node"
                         >
                           <Edit3 className="h-3 w-3" />

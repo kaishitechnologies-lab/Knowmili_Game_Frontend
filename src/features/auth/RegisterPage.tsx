@@ -37,6 +37,8 @@ export function RegisterPage() {
   } | null>(null);
   const [otpDigits, setOtpDigits] = useState<string[]>(['', '', '', '', '', '']);
   const [otpError, setOtpError] = useState<string | null>(null);
+  const [otpSubmitting, setOtpSubmitting] = useState(false);
+  const [resendMessage, setResendMessage] = useState<string | null>(null);
 
   const {
     register,
@@ -92,7 +94,7 @@ export function RegisterPage() {
         </p>
 
         {serverError && (
-          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">
+          <div className="mt-4 rounded-xl  -red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">
             {serverError}
           </div>
         )}
@@ -107,9 +109,9 @@ export function RegisterPage() {
               <input
                 id="reg-name"
                 type="text"
-                placeholder="Sahan Abeysinghe"
+                placeholder="John Doe"
                 {...register('displayName')}
-                className="h-10 w-full rounded-xl border border-slate-200 bg-[#FAF9FE] pr-4 pl-10 text-sm text-[#11183C] placeholder:text-slate-400 focus:border-[#6C2BD9] focus:bg-white focus:outline-none"
+                className="h-10 w-full rounded-xl  -slate-200 bg-[#F6FDE8] pr-4 pl-10 text-sm text-[#11183C] placeholder:text-slate-400 focus: focus:bg-white focus:outline-none"
               />
             </div>
             {errors.displayName && (
@@ -126,9 +128,9 @@ export function RegisterPage() {
               <input
                 id="reg-email"
                 type="email"
-                placeholder="you@example.com"
+                placeholder="john.doe@example.com"
                 {...register('email')}
-                className="h-10 w-full rounded-xl border border-slate-200 bg-[#FAF9FE] pr-4 pl-10 text-sm text-[#11183C] placeholder:text-slate-400 focus:border-[#6C2BD9] focus:bg-white focus:outline-none"
+                className="h-10 w-full rounded-xl  -slate-200 bg-[#F6FDE8] pr-4 pl-10 text-sm text-[#11183C] placeholder:text-slate-400 focus: focus:bg-white focus:outline-none"
               />
             </div>
             {errors.email && (
@@ -144,7 +146,7 @@ export function RegisterPage() {
               <select
                 id="reg-track"
                 {...register('targetTrack')}
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-[#FAF9FE] px-3 text-sm text-[#11183C] focus:border-[#6C2BD9] focus:bg-white focus:outline-none"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 bg-[#F6FDE8] px-3 text-sm text-[#11183C] focus: focus:bg-white focus:outline-none"
               >
                 <option value="JLPT_N5">JLPT N5</option>
                 <option value="JLPT_N4">JLPT N4</option>
@@ -160,7 +162,7 @@ export function RegisterPage() {
               <select
                 id="reg-locale"
                 {...register('locale')}
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-[#FAF9FE] px-3 text-sm text-[#11183C] focus:border-[#6C2BD9] focus:bg-white focus:outline-none"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 bg-[#F6FDE8] px-3 text-sm text-[#11183C] focus: focus:bg-white focus:outline-none"
               >
                 <option value="en">English</option>
                 <option value="si">Sinhala (සිංහල)</option>
@@ -184,7 +186,7 @@ export function RegisterPage() {
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Min. 8 chars"
                   {...register('password')}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-[#FAF9FE] pr-9 pl-10 text-sm text-[#11183C] placeholder:text-slate-400 focus:border-[#6C2BD9] focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl  -slate-200 bg-[#F6FDE8] pr-9 pl-10 text-sm text-[#11183C] placeholder:text-slate-400 focus: focus:bg-white focus:outline-none"
                 />
                 <button
                   type="button"
@@ -211,7 +213,7 @@ export function RegisterPage() {
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Repeat password"
                   {...register('confirmPassword')}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-[#FAF9FE] pr-3 pl-10 text-sm text-[#11183C] placeholder:text-slate-400 focus:border-[#6C2BD9] focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl  -slate-200 bg-[#F6FDE8] pr-3 pl-10 text-sm text-[#11183C] placeholder:text-slate-400 focus: focus:bg-white focus:outline-none"
                 />
               </div>
               {errors.confirmPassword && (
@@ -225,7 +227,7 @@ export function RegisterPage() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="mt-1 h-11 w-full rounded-full bg-[#3B5BDB] text-sm font-bold text-white shadow-sm shadow-blue-500/20 hover:bg-[#2F4AC0]"
+            className="mt-1 h-11 w-full rounded-full bg-black text-sm font-bold text-[#ADFF2F] shadow-[4px_4px_0_#0A0A0A] transition hover:bg-neutral-900"
           >
             {isSubmitting ? 'Creating Account...' : 'Create Free Account'}
             <ArrowRight className="ml-2 h-4 w-4" />
@@ -234,7 +236,10 @@ export function RegisterPage() {
 
         <p className="mt-5 text-center text-xs text-[#5A6282]">
           Already have an account?{' '}
-          <Link to="/login" className="font-bold text-[#3B5BDB] hover:underline">
+          <Link
+            to="/login"
+            className="font-bold text-black underline decoration-[#ADFF2F] decoration-2 underline-offset-4 hover:text-neutral-700"
+          >
             Sign in instead
           </Link>
         </p>
@@ -242,22 +247,26 @@ export function RegisterPage() {
 
       {/* Verification Code (OTP) Modal */}
       {pendingAuth && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm">
-          <div className="relative w-full max-w-md rounded-[28px] bg-white p-7 text-center shadow-2xl">
-            <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-[#E8EEF7]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+          <div className="relative w-full max-w-md overflow-hidden rounded-[28px] -2 -[#ADFF2F] bg-white p-7 text-center shadow-2xl">
+            <div className="mx-auto inline-flex items-center gap-1.5 rounded-full bg-[#ADFF2F] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-black">
+              Email Verification
+            </div>
+
+            <div className="mx-auto mt-4 flex h-24 w-24 items-center justify-center rounded-full -2 -[#ADFF2F] bg-[#F6FDE8]">
               <img
-                src="/images/mascot-jump.png"
+                src="/images_hero/Green Dog Waving Animation.gif"
                 alt="Knowmili Mascot"
                 className="h-20 w-auto object-contain"
               />
             </div>
 
-            <h3 className="mt-4 text-xl font-extrabold text-slate-900">
+            <h3 className="mt-4 text-2xl font-black tracking-tight text-black">
               Verify Your Email
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+            <p className="mt-1.5 text-xs leading-relaxed text-neutral-600">
               We sent a 6-digit verification code to{' '}
-              <strong className="text-slate-800">{pendingAuth.user.email}</strong>
+              <strong className="text-black">{pendingAuth.user.email}</strong>
             </p>
 
             <div className="mt-6 flex justify-center gap-2">
@@ -279,51 +288,102 @@ export function RegisterPage() {
                       document.getElementById(`otp-${index + 1}`)?.focus();
                     }
                   }}
+                  onPaste={(e) => {
+                    const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
+                    if (!pasted) return;
+                    e.preventDefault();
+                    const next = ['', '', '', '', '', ''];
+                    for (let i = 0; i < pasted.length; i++) {
+                      next[i] = pasted[i] ?? '';
+                    }
+                    setOtpDigits(next);
+                    setOtpError(null);
+                    const focusIdx = Math.min(pasted.length, 5);
+                    document.getElementById(`otp-${focusIdx}`)?.focus();
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === 'Backspace' && !otpDigits[index] && index > 0) {
                       document.getElementById(`otp-${index - 1}`)?.focus();
                     }
                   }}
-                  className="h-12 w-11 rounded-xl border border-slate-200 bg-[#F8FAFC] text-center text-lg font-extrabold text-slate-900 outline-none transition focus:border-[#3B5BDB] focus:ring-2 focus:ring-[#3B5BDB]/20"
+                  className="h-12 w-11 rounded-xl -2 -black/15 bg-[#F6FDE8] text-center text-lg font-extrabold text-black outline-none transition focus:-black focus:bg-white focus:ring-2 focus:ring-[#ADFF2F]"
                 />
               ))}
             </div>
 
-            {otpError && (
-              <p className="mt-3 text-xs font-semibold text-rose-600">{otpError}</p>
+            {otpError && <p className="mt-3 text-xs font-semibold text-rose-600">{otpError}</p>}
+            {resendMessage && (
+              <p className="mt-3 text-xs font-semibold text-emerald-700">{resendMessage}</p>
             )}
 
             <Button
               type="button"
-              onClick={() => {
-                if (otpDigits.join('').length < 6) {
+              disabled={otpSubmitting}
+              onClick={async () => {
+                const code = otpDigits.join('');
+                if (code.length < 6) {
                   setOtpError('Please enter all 6 digits of your verification code.');
                   return;
                 }
-                setSession(pendingAuth.user, pendingAuth.accessToken);
-                const redirect = searchParams.get('redirect');
-                if (redirect && redirect.startsWith('/')) {
-                  const finalPath = redirect.startsWith(`/${pendingAuth.user.id}/`)
-                    ? redirect
-                    : `/${pendingAuth.user.id}${redirect}`;
-                  void navigate(finalPath);
-                } else {
-                  void navigate(`/${pendingAuth.user.id}/dashboard`);
+                setOtpSubmitting(true);
+                setOtpError(null);
+                try {
+                  const res = await fetch(`${env.VITE_API_BASE_URL}/auth/verify-email`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: pendingAuth.user.email, code }),
+                  });
+                  const body = (await res.json()) as { message?: string };
+                  if (!res.ok) {
+                    setOtpError(body.message ?? 'Invalid verification code.');
+                    return;
+                  }
+                  setSession(pendingAuth.user, pendingAuth.accessToken);
+                  const redirect = searchParams.get('redirect');
+                  if (redirect && redirect.startsWith('/')) {
+                    const finalPath = redirect.startsWith(`/${pendingAuth.user.id}/`)
+                      ? redirect
+                      : `/${pendingAuth.user.id}${redirect}`;
+                    void navigate(finalPath);
+                  } else {
+                    void navigate(`/${pendingAuth.user.id}/dashboard`);
+                  }
+                } catch {
+                  setOtpError('Unable to verify email. Please try again.');
+                } finally {
+                  setOtpSubmitting(false);
                 }
               }}
-              className="mt-6 h-11 w-full rounded-full bg-[#3B5BDB] text-sm font-bold text-white hover:bg-[#2F4AC0]"
+              className="mt-6 h-11 w-full rounded-full bg-black text-sm font-bold text-[#ADFF2F] hover:bg-neutral-900"
             >
-              Verify &amp; Continue
+              {otpSubmitting ? 'Verifying...' : 'Verify & Continue'}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
 
             <button
               type="button"
-              onClick={() => {
+              onClick={async () => {
                 setOtpDigits(['', '', '', '', '', '']);
                 setOtpError(null);
+                setResendMessage(null);
+                try {
+                  const res = await fetch(`${env.VITE_API_BASE_URL}/auth/resend-verification`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: pendingAuth.user.email }),
+                  });
+                  if (res.ok) {
+                    setResendMessage(
+                      'A new 6-digit verification code has been sent to your email.',
+                    );
+                  } else {
+                    setOtpError('Failed to resend verification code.');
+                  }
+                } catch {
+                  setOtpError('Unable to resend verification code.');
+                }
               }}
-              className="mt-3 text-xs font-semibold text-slate-500 hover:text-[#3B5BDB]"
+              className="mt-3 text-xs font-semibold text-slate-500 hover:text-black"
             >
               Didn&apos;t receive a code? Resend
             </button>

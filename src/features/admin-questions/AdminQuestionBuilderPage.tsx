@@ -80,7 +80,7 @@ export function AdminQuestionBuilderPage() {
         <Button
           onClick={() => saveMutation.mutate()}
           disabled={saveMutation.isPending}
-          className="rounded-xl bg-[#7956CF] text-xs font-bold text-white hover:bg-[#6844BF]"
+          className="rounded-xl bg-[#000000] text-xs font-bold text-white hover:bg-[#6844BF]"
         >
           <Save className="mr-1.5 h-4 w-4" />
           {saveMutation.isPending ? 'Saving Draft...' : 'Save Draft'}
@@ -90,8 +90,8 @@ export function AdminQuestionBuilderPage() {
       {/* 3-Area Desktop Layout */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Left: Academic & Mechanic Configuration */}
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-3">
-          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 lg:col-span-3">
+          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
             A &amp; B. Config &amp; Mechanic
           </h2>
 
@@ -100,7 +100,7 @@ export function AdminQuestionBuilderPage() {
             <input
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
 
@@ -109,7 +109,7 @@ export function AdminQuestionBuilderPage() {
             <input
               value={courseCode}
               onChange={(e) => setCourseCode(e.target.value)}
-              className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
 
@@ -118,7 +118,7 @@ export function AdminQuestionBuilderPage() {
             <select
               value={questionType}
               onChange={(e) => setQuestionType(e.target.value)}
-              className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
             >
               {MVP_MECHANICS.map((m) => (
                 <option key={m} value={m}>
@@ -136,14 +136,14 @@ export function AdminQuestionBuilderPage() {
               max={5}
               value={difficulty}
               onChange={(e) => setDifficulty(Number(e.target.value))}
-              className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
         </div>
 
         {/* Center: Dynamic Content, Answer & Explanations */}
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5">
-          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 lg:col-span-5">
+          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
             C–F. Content, Answers &amp; Explanations
           </h2>
 
@@ -152,7 +152,7 @@ export function AdminQuestionBuilderPage() {
             <input
               value={instruction}
               onChange={(e) => setInstruction(e.target.value)}
-              className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
 
@@ -161,7 +161,7 @@ export function AdminQuestionBuilderPage() {
             <input
               value={promptTitle}
               onChange={(e) => setPromptTitle(e.target.value)}
-              className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
 
@@ -171,7 +171,7 @@ export function AdminQuestionBuilderPage() {
               <input
                 value={optionA}
                 onChange={(e) => setOptionA(e.target.value)}
-                className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
             <div>
@@ -179,7 +179,7 @@ export function AdminQuestionBuilderPage() {
               <input
                 value={optionB}
                 onChange={(e) => setOptionB(e.target.value)}
-                className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
           </div>
@@ -189,7 +189,7 @@ export function AdminQuestionBuilderPage() {
             <select
               value={correctKey}
               onChange={(e) => setCorrectKey(e.target.value)}
-              className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
             >
               <option value="A">Option A</option>
               <option value="B">Option B</option>
@@ -202,7 +202,7 @@ export function AdminQuestionBuilderPage() {
               <input
                 value={nativeEn}
                 onChange={(e) => setNativeEn(e.target.value)}
-                className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
             <div>
@@ -210,7 +210,7 @@ export function AdminQuestionBuilderPage() {
               <input
                 value={nativeSi}
                 onChange={(e) => setNativeSi(e.target.value)}
-                className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
           </div>
@@ -223,15 +223,15 @@ export function AdminQuestionBuilderPage() {
               rows={2}
               value={whyIncorrect}
               onChange={(e) => setWhyIncorrect(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs"
+              className="mt-1 w-full rounded-xl  -slate-200 p-3 text-xs"
             />
           </div>
         </div>
 
         {/* Right: Live Student Preview */}
-        <div className="rounded-2xl border border-purple-200 bg-[#FAF8FF] p-5 lg:col-span-4">
+        <div className="rounded-2xl  -black/15 bg-[#F6FDE8] p-5 lg:col-span-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               Live Student Preview
             </h2>
             <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-slate-500">
@@ -239,7 +239,7 @@ export function AdminQuestionBuilderPage() {
             </span>
           </div>
 
-          <div className="mt-4 rounded-2xl border border-purple-100 bg-white p-4">
+          <div className="mt-4 rounded-2xl  -black/10 bg-white p-4">
             <p className="text-sm font-extrabold text-[#11183C]">{instruction}</p>
             <p className="mt-2 rounded-xl bg-slate-50 p-3 text-base font-bold text-[#11183C]">
               {promptTitle}

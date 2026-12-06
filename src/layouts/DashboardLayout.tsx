@@ -1,12 +1,19 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import {
+  Link,
+  Navigate,
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigate,
+  useParams,
+} from 'react-router-dom';
 import {
   Award,
   BarChart3,
   Bell,
   BookOpen,
   Bookmark,
-  ChevronDown,
   ClipboardCheck,
   Flame,
   Gamepad2,
@@ -14,24 +21,42 @@ import {
   HelpCircle,
   LayoutDashboard,
   Layers,
+  LogOut,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   Settings,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { useAuthStore } from '@/stores/auth.store';
 
 export function DashboardLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const location = useLocation();
+  const navigate = useNavigate();
+  const params = useParams();
   const user = useAuthStore((state) => state.user);
-  const uid = user?.id ?? 'userID';
-  const displayName = user?.displayName ?? 'Sahan Abeysinghe';
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const logout = useAuthStore((state) => state.logout);
+
+  if (!accessToken || !user) {
+    return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname)}`} replace />;
+  }
+
+  if (params.userId && params.userId !== user.id) {
+    return <Navigate to={`/${user.id}/dashboard`} replace />;
+  }
+
+  const uid = user.id;
+  const displayName = user.displayName ?? 'John Doe';
   const initials = displayName
     .split(' ')
     .filter(Boolean)
     .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? '')
+    .map((p) => p[0]?.toUpperCase() ?? '')
     .join('');
 
   const primaryNav = [
@@ -41,7 +66,7 @@ export function DashboardLayout() {
     { label: 'Learning Guide', to: `/${uid}/dashboard/guide`, Icon: BookOpen },
     { label: 'Theory Library', to: `/${uid}/dashboard/theory`, Icon: Layers },
     { label: 'Mock Exams', to: `/${uid}/dashboard/mocks`, Icon: ClipboardCheck },
-    { label: 'Progress & Reports', to: `/${uid}/dashboard/progress`, Icon: BarChart3 },
+    { label: 'Progress', to: `/${uid}/dashboard/progress`, Icon: BarChart3 },
     { label: 'Bookmarks', to: `/${uid}/dashboard/bookmarks`, Icon: Bookmark },
     { label: 'Achievements', to: `/${uid}/dashboard/achievements`, Icon: Award },
   ];
@@ -51,34 +76,53 @@ export function DashboardLayout() {
     { label: 'Help & Support', to: `/${uid}/dashboard/help`, Icon: HelpCircle },
   ];
 
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return;
+    if (q.includes('mock') || q.includes('exam')) {
+      void navigate(`/${uid}/dashboard/mocks`);
+    } else if (q.includes('theory') || q.includes('grammar') || q.includes('kanji')) {
+      void navigate(`/${uid}/dashboard/theory`);
+    } else if (q.includes('guide')) {
+      void navigate(`/${uid}/dashboard/guide`);
+    } else if (q.includes('practice') || q.includes('game')) {
+      void navigate(`/${uid}/dashboard/practice`);
+    } else {
+      void navigate(`/${uid}/dashboard/courses`);
+    }
+    setSearchQuery('');
+  };
+
   return (
-    <div className="flex h-screen overflow-hidden bg-[#F6F4FC] text-[#11183C] antialiased">
+    <div className="flex h-screen w-full overflow-hidden bg-white text-black antialiased">
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
-      {/* Left Sidebar */}
+      {/* Mobile Drawer */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-60 shrink-0 flex-col justify-between overflow-y-auto border-r border-purple-100/80 bg-white px-4 py-5 transition-transform duration-200 lg:static lg:h-full lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col justify-between overflow-y-auto bg-white px-4 py-5 shadow-2xl transition-transform duration-200 lg:hidden ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div>
           <div className="flex items-center justify-between px-2 pb-6">
-            <Link to="/" className="flex items-center">
+            <Link to="/" className="flex items-center gap-2">
               <img
                 src="/images/knowmili-logo.jpg"
-                alt="Knowmili Learn"
-                className="h-14 w-auto object-contain"
+                alt="Knowmili"
+                className="h-9 w-9 rounded-full object-cover"
               />
+              <span className="text-base font-black tracking-tight">Knowmili</span>
             </Link>
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 lg:hidden"
+              className="rounded-lg p-1 text-neutral-500 hover:bg-neutral-100"
               aria-label="Close navigation"
             >
               <X className="h-5 w-5" />
@@ -86,19 +130,19 @@ export function DashboardLayout() {
           </div>
 
           <nav className="space-y-1">
-            {primaryNav.map((item) => {
+            {[...primaryNav, ...secondaryNav].map((item) => {
               const Icon = item.Icon;
               return (
                 <NavLink
                   key={item.label}
                   to={item.to}
-                  end={item.end}
+                  end={'end' in item ? Boolean(item.end) : false}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                       isActive
-                        ? 'bg-[#6C2BD9] text-white shadow-sm shadow-purple-500/25'
-                        : 'text-[#475073] hover:bg-[#F5F0FF] hover:text-[#6C2BD9]'
+                        ? 'bg-[#ADFF2F] font-bold text-black'
+                        : 'text-neutral-600 hover:bg-[#F6FDE8] hover:text-black'
                     }`
                   }
                 >
@@ -108,99 +152,225 @@ export function DashboardLayout() {
               );
             })}
           </nav>
+        </div>
 
-          <div className="mt-6 space-y-1 border-t border-slate-100 pt-4">
+        <button
+          type="button"
+          onClick={() => {
+            logout();
+            void navigate('/login');
+          }}
+          className="mt-4 flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-bold text-rose-600 hover:bg-rose-50"
+        >
+          <LogOut className="h-4 w-4" />
+          <span>Sign Out</span>
+        </button>
+      </aside>
+
+      {/* Main Full-Page Shell */}
+      <div className="flex h-full w-full overflow-hidden bg-white">
+        {/* Left Fixed Collapsible Sidebar (Desktop) */}
+        <aside
+          className={`hidden h-full shrink-0 flex-col justify-between bg-black py-5 text-white transition-all duration-200 lg:flex ${
+            sidebarOpen ? 'w-60 px-4' : 'w-[76px] items-center px-2'
+          }`}
+        >
+          <div className={`flex flex-col gap-4 ${sidebarOpen ? 'w-full' : 'items-center'}`}>
+            <div
+              className={`flex items-center ${sidebarOpen ? 'justify-between px-1' : 'justify-center'}`}
+            >
+              <Link to="/" title="Knowmili Home" className="flex items-center gap-2.5">
+                <img
+                  src="/images/knowmili-logo.jpg"
+                  alt="Knowmili"
+                  className="h-10 w-10 shrink-0 rounded-xl  -white/20 object-cover"
+                />
+                {sidebarOpen && (
+                  <span className="text-base font-black tracking-tight text-white">Knowmili</span>
+                )}
+              </Link>
+              {sidebarOpen && (
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(false)}
+                  title="Collapse sidebar"
+                  className="rounded-lg p-1.5 text-neutral-400 hover:bg-white/10 hover:text-white"
+                >
+                  <PanelLeftClose className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+
+            {!sidebarOpen && (
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(true)}
+                title="Expand sidebar"
+                className="flex h-9 w-9 items-center justify-center rounded-xl text-neutral-400 hover:bg-white/10 hover:text-white"
+              >
+                <PanelLeftOpen className="h-4 w-4" />
+              </button>
+            )}
+
+            <nav className={`mt-1 flex flex-col gap-1 ${sidebarOpen ? 'w-full' : 'items-center'}`}>
+              {primaryNav.map((item) => {
+                const Icon = item.Icon;
+                return (
+                  <NavLink
+                    key={item.label}
+                    to={item.to}
+                    end={item.end}
+                    title={item.label}
+                    className={({ isActive }) =>
+                      `flex items-center gap-3 rounded-xl transition ${
+                        sidebarOpen ? 'px-3.5 py-2.5 text-xs font-bold' : 'h-10 w-10 justify-center'
+                      } ${
+                        isActive
+                          ? 'bg-white text-black shadow-[4px_4px_0_#0A0A0A]'
+                          : 'text-neutral-400 hover:bg-white/10 hover:text-white'
+                      }`
+                    }
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    {sidebarOpen && <span>{item.label}</span>}
+                  </NavLink>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div
+            className={`flex flex-col gap-1 -t -white/10 pt-4 ${
+              sidebarOpen ? 'w-full' : 'items-center'
+            }`}
+          >
             {secondaryNav.map((item) => {
               const Icon = item.Icon;
               return (
                 <NavLink
                   key={item.label}
                   to={item.to}
-                  onClick={() => setMobileOpen(false)}
+                  title={item.label}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                    `flex items-center gap-3 rounded-xl transition ${
+                      sidebarOpen ? 'px-3.5 py-2.5 text-xs font-bold' : 'h-10 w-10 justify-center'
+                    } ${
                       isActive
-                        ? 'bg-[#6C2BD9] text-white shadow-sm shadow-purple-500/25'
-                        : 'text-[#475073] hover:bg-[#F5F0FF] hover:text-[#6C2BD9]'
+                        ? 'bg-white text-black'
+                        : 'text-neutral-400 hover:bg-white/10 hover:text-white'
                     }`
                   }
                 >
                   <Icon className="h-4 w-4 shrink-0" />
-                  <span>{item.label}</span>
+                  {sidebarOpen && <span>{item.label}</span>}
                 </NavLink>
               );
             })}
           </div>
-        </div>
+        </aside>
 
-        <div className="mt-6 rounded-2xl bg-gradient-to-br from-[#F3ECFF] to-[#EBF2FF] p-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#6C2BD9]">
-            <Sparkles className="h-4 w-4" />
-            <span>JLPT &amp; SSW Ready</span>
-          </div>
-          <p className="mt-1 text-xs leading-relaxed text-[#475073]">
-            Keep your 23-day streak alive with 15 mins of daily practice.
-          </p>
-        </div>
-      </aside>
+        {/* Right Main Content Column */}
+        <div className="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
+          {/* Top Header */}
+          <header className="flex flex-wrap items-center justify-between gap-3 -b -neutral-100 bg-white px-4 py-3.5 sm:px-7">
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                className="rounded-xl p-2 text-neutral-700 hover:bg-neutral-100 lg:hidden"
+                aria-label="Open navigation"
+              >
+                <Menu className="h-5 w-5" />
+              </button>
 
-      {/* Main Content Shell */}
-      <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-purple-100/80 bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6">
-          <div className="flex flex-1 items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
-              aria-label="Open navigation"
+              <nav className="hidden items-center gap-5 text-xs font-bold sm:flex">
+                <NavLink
+                  to={`/${uid}/dashboard`}
+                  end
+                  className={({ isActive }) =>
+                    isActive
+                      ? '-b-2 -[#ADFF2F] pb-1 text-black'
+                      : 'text-neutral-500 hover:text-black'
+                  }
+                >
+                  Dashboard
+                </NavLink>
+                <NavLink
+                  to={`/${uid}/dashboard/courses`}
+                  className={({ isActive }) =>
+                    isActive
+                      ? '-b-2 -[#ADFF2F] pb-1 text-black'
+                      : 'text-neutral-500 hover:text-black'
+                  }
+                >
+                  Courses
+                </NavLink>
+                <NavLink
+                  to={`/${uid}/dashboard/guide`}
+                  className={({ isActive }) =>
+                    isActive
+                      ? '-b-2 -[#ADFF2F] pb-1 text-black'
+                      : 'text-neutral-500 hover:text-black'
+                  }
+                >
+                  Learning Guide
+                </NavLink>
+              </nav>
+            </div>
+
+            {/* Search */}
+            <form
+              onSubmit={handleSearchSubmit}
+              className="relative hidden max-w-xs flex-1 md:block"
             >
-              <Menu className="h-5 w-5" />
-            </button>
-
-            <div className="relative w-full max-w-md">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
               <input
                 type="search"
-                placeholder="Search courses, lessons, or practice..."
-                className="h-10 w-full rounded-xl border border-slate-200/80 bg-[#F7F6FB] pr-4 pl-10 text-sm text-[#11183C] placeholder:text-slate-400 focus:border-[#6C2BD9] focus:bg-white focus:outline-none"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search courses, mocks, or theory..."
+                className="h-9 w-full rounded-full  -neutral-200 bg-[#F6FDE8]/50 pr-4 pl-9 text-xs text-black placeholder:text-neutral-400 focus:-neutral-400 focus:bg-white focus:outline-none"
               />
-            </div>
-          </div>
+            </form>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-orange-50 to-rose-50 px-3.5 py-1.5 ring-1 ring-orange-200/70 sm:flex">
-              <Flame className="h-4 w-4 fill-[#FF7A00] text-[#FF7A00]" />
-              <div className="leading-none">
-                <span className="text-xs font-extrabold text-[#11183C]">23 Days</span>
-                <span className="ml-1 text-[11px] font-medium text-[#5A6282]">Streak</span>
+            {/* Right Actions */}
+            <div className="flex items-center gap-2.5">
+              <div className="hidden items-center gap-1.5 rounded-full bg-[#ADFF2F] px-3 py-1.5 text-xs font-extrabold text-black sm:flex">
+                <Flame className="h-3.5 w-3.5" />
+                <span>23 Days</span>
               </div>
+
+              <Link
+                to={`/${uid}/dashboard/settings`}
+                className="relative flex h-9 w-9 items-center justify-center rounded-full  -neutral-200 bg-white text-neutral-700 hover:-neutral-300"
+                aria-label="Notifications"
+              >
+                <Bell className="h-4 w-4" />
+                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#ADFF2F]" />
+              </Link>
+
+              <Link
+                to={`/${uid}/dashboard/courses`}
+                className="hidden rounded-full bg-black px-4 py-2 text-xs font-bold text-[#ADFF2F] transition hover:bg-neutral-900 sm:inline-flex"
+              >
+                + Start Practice
+              </Link>
+
+              <Link
+                to={`/${uid}/dashboard/settings`}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-black text-xs font-extrabold text-[#ADFF2F]"
+                title={displayName}
+              >
+                {initials || 'JD'}
+              </Link>
             </div>
+          </header>
 
-            <button
-              type="button"
-              aria-label="Notifications"
-              className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-600 hover:bg-slate-50"
-            >
-              <Bell className="h-4 w-4" />
-              <span className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-[#FF7A00]" />
-            </button>
-
-            <div className="flex items-center gap-2.5 rounded-xl py-1 pr-2 pl-1 hover:bg-slate-50">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#6C2BD9] to-[#0B5FFF] text-xs font-extrabold text-white">
-                {initials || 'U'}
-              </div>
-              <div className="hidden text-left leading-tight md:block">
-                <p className="text-xs font-bold text-[#11183C]">{displayName}</p>
-                <p className="text-[11px] font-medium text-[#5A6282]">Learner</p>
-              </div>
-              <ChevronDown className="hidden h-3.5 w-3.5 text-slate-400 md:block" />
-            </div>
-          </div>
-        </header>
-
-        <main className="flex-1 p-4 sm:p-6">
-          <Outlet />
-        </main>
+          {/* Main Content */}
+          <main className="flex-1 overflow-y-auto bg-[#FAFAFA] p-4 sm:p-7">
+            <Outlet />
+          </main>
+        </div>
       </div>
     </div>
   );

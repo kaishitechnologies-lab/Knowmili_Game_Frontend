@@ -91,15 +91,15 @@ export function AdminStudentsPage() {
 
       {/* KPIs */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
           <div className="flex items-center justify-between text-xs font-bold text-slate-500">
             <span>Total Students</span>
-            <Users className="h-4 w-4 text-[#7956CF]" />
+            <Users className="h-4 w-4 text-[#000000]" />
           </div>
           <p className="mt-2 text-2xl font-extrabold text-slate-900">{students.length}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
           <div className="flex items-center justify-between text-xs font-bold text-slate-500">
             <span>Active Accounts</span>
             <UserCheck className="h-4 w-4 text-[#63BF47]" />
@@ -107,7 +107,7 @@ export function AdminStudentsPage() {
           <p className="mt-2 text-2xl font-extrabold text-slate-900">{activeCount}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
           <div className="flex items-center justify-between text-xs font-bold text-slate-500">
             <span>Total Student XP</span>
             <CheckCircle2 className="h-4 w-4 text-[#F59E0B]" />
@@ -117,20 +117,20 @@ export function AdminStudentsPage() {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search students by name, email, or track..."
-            className="h-9 w-full rounded-xl border border-slate-200 pr-3 pl-9 text-xs"
+            className="h-9 w-full rounded-xl  -slate-200 pr-3 pl-9 text-xs"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as 'ALL' | 'ACTIVE' | 'SUSPENDED')}
-          className="h-9 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-700"
+          className="h-9 rounded-xl  -slate-200 px-3 text-xs font-semibold text-slate-700"
         >
           <option value="ALL">All Statuses</option>
           <option value="ACTIVE">Active</option>
@@ -139,7 +139,7 @@ export function AdminStudentsPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+      <div className="overflow-x-auto rounded-2xl  -slate-200 bg-white shadow-[4px_4px_0_#0A0A0A]">
         {isLoading ? (
           <div className="p-10 text-center text-xs text-slate-500">Loading students...</div>
         ) : filtered.length === 0 ? (
@@ -148,7 +148,7 @@ export function AdminStudentsPage() {
           </div>
         ) : (
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+            <thead className="-b -slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="px-4 py-3">Student</th>
                 <th className="px-4 py-3">Target Track</th>
@@ -174,7 +174,7 @@ export function AdminStudentsPage() {
                           patch: { targetTrack: e.target.value },
                         })
                       }
-                      className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold"
+                      className="h-8 rounded-lg  -slate-200 bg-white px-2 text-xs font-semibold"
                     >
                       {TRACKS.map((t) => (
                         <option key={t} value={t}>
@@ -184,7 +184,7 @@ export function AdminStudentsPage() {
                     </select>
                   </td>
                   <td className="px-4 py-3 font-bold text-slate-700">{student.coursesCount}</td>
-                  <td className="px-4 py-3 font-extrabold text-[#7956CF]">{student.totalXp} XP</td>
+                  <td className="px-4 py-3 font-extrabold text-[#000000]">{student.totalXp} XP</td>
                   <td className="px-4 py-3">
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
@@ -205,7 +205,7 @@ export function AdminStudentsPage() {
                           patch: { isActive: !student.isActive },
                         })
                       }
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100"
+                      className="inline-flex items-center gap-1 rounded-lg  -slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100"
                     >
                       <ShieldAlert className="h-3.5 w-3.5" />
                       {student.isActive ? 'Suspend' : 'Activate'}

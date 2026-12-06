@@ -45,7 +45,7 @@ interface CategoryPageConfig {
   status: string;
 }
 
-const COLOR_PRESETS = ['#63BF47', '#F59E0B', '#EA596F', '#7956CF', '#0B5FFF', '#FF7A00'] as const;
+const COLOR_PRESETS = ['#63BF47', '#F59E0B', '#EA596F', '#000000', '#0B5FFF', '#FF7A00'] as const;
 
 const EMPTY_SUB_CARD: Omit<SubCategoryCard, 'id'> = {
   title: '',
@@ -258,7 +258,7 @@ export function AdminCourseLevelsPage() {
         <div className="flex items-center gap-2.5">
           <Link
             to={normalizeRoute(targetRoute)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 hover:border-[#7956CF] hover:text-[#7956CF]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl  -slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 hover: hover:text-[#000000]"
           >
             <span>Open Page</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -266,7 +266,7 @@ export function AdminCourseLevelsPage() {
           <Button
             onClick={() => saveMutation.mutate()}
             disabled={saveMutation.isPending}
-            className="rounded-xl bg-[#7956CF] text-xs font-bold text-white hover:bg-[#6844BF]"
+            className="rounded-xl bg-[#000000] text-xs font-bold text-white hover:bg-[#6844BF]"
           >
             <Save className="mr-1.5 h-4 w-4" />
             {saveMutation.isPending ? 'Saving Page...' : 'Save Page Design'}
@@ -275,7 +275,7 @@ export function AdminCourseLevelsPage() {
       </div>
 
       {savedNotice && (
-        <div className="flex items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-bold text-[#2E7D1B]">
+        <div className="flex items-center justify-between rounded-2xl  -emerald-200 bg-emerald-50 px-4 py-3 text-xs font-bold text-[#2E7D1B]">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>Saved! Your sub-category cards are now live at {savedNotice}.</span>
@@ -287,15 +287,15 @@ export function AdminCourseLevelsPage() {
       )}
 
       {saveError && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-700">
+        <div className="rounded-2xl  -rose-200 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-700">
           {saveError}
         </div>
       )}
 
       {/* Category & Page Header Designer */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:col-span-6">
-          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-6">
+          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
             1. Select Category &amp; Page Header
           </h2>
 
@@ -305,7 +305,7 @@ export function AdminCourseLevelsPage() {
               <select
                 value={selectedCategoryId}
                 onChange={(e) => handleSelectCategory(e.target.value)}
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
               >
                 <option value="">-- Choose a Category Card --</option>
                 {categories.map((cat) => (
@@ -322,7 +322,7 @@ export function AdminCourseLevelsPage() {
                 value={targetRoute}
                 onChange={(e) => setTargetRoute(e.target.value)}
                 placeholder="/jlpt-n3"
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-mono"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-mono"
               />
             </div>
           </div>
@@ -334,7 +334,7 @@ export function AdminCourseLevelsPage() {
                 value={welcomeMessage}
                 onChange={(e) => setWelcomeMessage(e.target.value)}
                 placeholder="Welcome to JLPT N3"
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
 
@@ -343,7 +343,7 @@ export function AdminCourseLevelsPage() {
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
               >
                 <option value="PUBLISHED">PUBLISHED</option>
                 <option value="DRAFT">DRAFT</option>
@@ -357,7 +357,7 @@ export function AdminCourseLevelsPage() {
               value={heading}
               onChange={(e) => setHeading(e.target.value)}
               placeholder="Master JLPT N3 Step by Step"
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
 
@@ -367,15 +367,15 @@ export function AdminCourseLevelsPage() {
               rows={2}
               value={subheading}
               onChange={(e) => setSubheading(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs"
+              className="mt-1 w-full rounded-xl  -slate-200 p-3 text-xs"
             />
           </div>
         </div>
 
         {/* Add / Edit Sub-Category Card Form */}
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:col-span-6">
+        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-6">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               {editingCardId ? '2. Edit Sub-Category Card' : '2. Add Sub-Category Card'}
             </h2>
             {editingCardId && (
@@ -397,7 +397,7 @@ export function AdminCourseLevelsPage() {
                 value={newCard.title}
                 onChange={(e) => setNewCard({ ...newCard, title: e.target.value })}
                 placeholder="e.g. Kanji & Vocabulary"
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
             <div>
@@ -406,7 +406,7 @@ export function AdminCourseLevelsPage() {
                 value={newCard.badgeLabel}
                 onChange={(e) => setNewCard({ ...newCard, badgeLabel: e.target.value })}
                 placeholder="e.g. Unit 1"
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
           </div>
@@ -418,7 +418,7 @@ export function AdminCourseLevelsPage() {
               value={newCard.description}
               onChange={(e) => setNewCard({ ...newCard, description: e.target.value })}
               placeholder="Sub-category card description..."
-              className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs"
+              className="mt-1 w-full rounded-xl  -slate-200 p-3 text-xs"
             />
           </div>
 
@@ -428,7 +428,7 @@ export function AdminCourseLevelsPage() {
               value={newCard.ctaText}
               onChange={(e) => setNewCard({ ...newCard, ctaText: e.target.value })}
               placeholder="e.g. Start Unit"
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
 
@@ -436,14 +436,14 @@ export function AdminCourseLevelsPage() {
             <label className="text-xs font-bold text-slate-700">Accent Color</label>
             <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Palette className="h-4 w-4 text-[#7956CF]" />
+                <Palette className="h-4 w-4 text-[#000000]" />
                 {COLOR_PRESETS.map((hex) => (
                   <button
                     key={hex}
                     type="button"
                     onClick={() => setNewCard({ ...newCard, accentColor: hex })}
-                    className={`h-6 w-6 rounded-full border-2 ${
-                      newCard.accentColor === hex ? 'border-slate-900 scale-110' : 'border-white'
+                    className={`h-6 w-6 rounded-full -2 ${
+                      newCard.accentColor === hex ? '-slate-900 scale-110' : '-white'
                     }`}
                     style={{ backgroundColor: hex }}
                   />
@@ -452,7 +452,7 @@ export function AdminCourseLevelsPage() {
                   type="color"
                   value={newCard.accentColor}
                   onChange={(e) => setNewCard({ ...newCard, accentColor: e.target.value })}
-                  className="h-7 w-8 cursor-pointer rounded border border-slate-200 bg-white"
+                  className="h-7 w-8 cursor-pointer rounded  -slate-200 bg-white"
                 />
               </div>
 
@@ -479,9 +479,9 @@ export function AdminCourseLevelsPage() {
       </div>
 
       {/* Live Page Preview */}
-      <div className="rounded-3xl border border-purple-100 bg-gradient-to-b from-[#F5F0FF] to-white p-6 sm:p-8">
-        <div className="mb-6 flex items-center justify-between border-b border-purple-100 pb-4">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+      <div className="rounded-3xl  -black/10 bg-gradient-to-b from-[#F6FDE8] to-white p-6 sm:p-8">
+        <div className="mb-6 flex items-center justify-between -b -black/10 pb-4">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
             Live Preview — {targetRoute}
           </span>
           <span className="rounded-full bg-white px-3 py-1 text-[11px] font-bold text-slate-600">
@@ -489,7 +489,7 @@ export function AdminCourseLevelsPage() {
           </span>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#EFE7FF] px-3.5 py-1.5 text-xs font-bold text-[#7956CF]">
+        <div className="inline-flex items-center gap-2 rounded-full bg-[#ADFF2F] px-3.5 py-1.5 text-xs font-bold text-[#000000]">
           <Sparkles className="h-3.5 w-3.5" />
           <span>{welcomeMessage || 'Welcome Message'}</span>
         </div>
@@ -502,8 +502,8 @@ export function AdminCourseLevelsPage() {
           {subCategories.map((card, idx) => (
             <div key={card.id} className="space-y-2">
               <div
-                className={`flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs ${
-                  editingCardId === card.id ? 'ring-2 ring-[#7956CF]' : ''
+                className={`flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] ${
+                  editingCardId === card.id ? 'ring-2 ring-[#000000]' : ''
                 }`}
                 style={{ borderTopWidth: '4px', borderTopColor: card.accentColor }}
               >
@@ -524,7 +524,7 @@ export function AdminCourseLevelsPage() {
                     {card.description}
                   </p>
                 </div>
-                <div className="mt-4 inline-flex items-center text-xs font-bold text-[#7956CF]">
+                <div className="mt-4 inline-flex items-center text-xs font-bold text-[#000000]">
                   <span>{card.ctaText}</span>
                   <ArrowRight className="ml-1 h-3.5 w-3.5" />
                 </div>
@@ -534,7 +534,7 @@ export function AdminCourseLevelsPage() {
                 <button
                   type="button"
                   onClick={() => startEditSubCard(card)}
-                  className="rounded p-1 text-[#7956CF] hover:bg-white"
+                  className="rounded p-1 text-[#000000] hover:bg-white"
                   aria-label="Edit sub-category"
                 >
                   <Edit3 className="h-3.5 w-3.5" />

@@ -94,7 +94,7 @@ export function AdminCurriculumPage({
     const isOpen = expanded[node.id] ?? false;
     return (
       <div key={node.id} style={{ marginLeft: depth * 18 }} className="mt-1.5">
-        <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs">
+        <div className="flex items-center justify-between rounded-xl  -slate-200 bg-white px-3.5 py-2.5 text-xs">
           <div className="flex items-center gap-2">
             {node.children.length > 0 ? (
               <button type="button" onClick={() => toggle(node.id)} className="text-slate-500">
@@ -107,7 +107,7 @@ export function AdminCurriculumPage({
             ) : (
               <span className="w-4" />
             )}
-            <span className="rounded bg-[#F5F0FF] px-2 py-0.5 text-[10px] font-bold text-[#7956CF]">
+            <span className="rounded bg-[#F6FDE8] px-2 py-0.5 text-[10px] font-bold text-[#000000]">
               {node.level}
             </span>
             <span className="font-bold text-slate-900">{node.title}</span>
@@ -147,7 +147,7 @@ export function AdminCurriculumPage({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[#7956CF]">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#000000]">
             <FolderTree className="h-4 w-4" />
             <span>Hierarchical Curriculum Tree</span>
           </div>
@@ -157,7 +157,7 @@ export function AdminCurriculumPage({
           </p>
         </div>
 
-        <Button className="rounded-xl bg-[#7956CF] text-xs font-bold text-white">
+        <Button className="rounded-xl bg-[#000000] text-xs font-bold text-white">
           <Plus className="mr-1.5 h-4 w-4" />
           Add Curriculum Node
         </Button>

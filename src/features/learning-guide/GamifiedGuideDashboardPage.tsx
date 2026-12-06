@@ -310,7 +310,7 @@ export function GamifiedGuideDashboardPage() {
   return (
     <div className="mx-auto grid max-w-[1440px] gap-6 xl:grid-cols-12">
       {/* Center Winding Level Path */}
-      <div className="rounded-3xl border border-purple-100/80 bg-white p-5 shadow-xs sm:p-8 xl:col-span-8">
+      <div className="rounded-3xl  -black/10/80 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] sm:p-8 xl:col-span-8">
         <div className="mx-auto max-w-xl">
           {activeCustomPath ? (
             <>
@@ -323,12 +323,12 @@ export function GamifiedGuideDashboardPage() {
                       onClick={() => setActivePathIdx(idx)}
                       className={`rounded-full px-3.5 py-1 text-xs font-extrabold transition ${
                         idx === activePathIdx
-                          ? 'text-white shadow-xs'
-                          : 'border border-slate-200 bg-white text-slate-700'
+                          ? 'text-white shadow-[4px_4px_0_#0A0A0A]'
+                          : ' -slate-200 bg-white text-slate-700'
                       }`}
                       style={
                         idx === activePathIdx
-                          ? { backgroundColor: p.themeColor || '#7956CF' }
+                          ? { backgroundColor: p.themeColor || '#000000' }
                           : undefined
                       }
                     >
@@ -341,7 +341,7 @@ export function GamifiedGuideDashboardPage() {
               {/* Custom Colored Banner */}
               <div
                 className="flex items-center justify-between gap-4 rounded-2xl p-5 text-white shadow-md"
-                style={{ backgroundColor: activeCustomPath.themeColor || '#7956CF' }}
+                style={{ backgroundColor: activeCustomPath.themeColor || '#000000' }}
               >
                 <div>
                   <Link
@@ -358,7 +358,7 @@ export function GamifiedGuideDashboardPage() {
 
                 <Link
                   to={`/${uid}/exam/${activeCustomPath.subCategoryId}`}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/25 bg-white/15 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-white backdrop-blur-xs transition hover:bg-white/25"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-xl  -white/25 bg-white/15 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-white backdrop-blur-xs transition hover:bg-white/25"
                 >
                   <BookOpen className="h-4 w-4" />
                   <span>Play Exam</span>
@@ -383,7 +383,7 @@ export function GamifiedGuideDashboardPage() {
                       style={{ transform: `translateX(${node.offsetPx ?? 0}px)` }}
                     >
                       {isActive && (
-                        <div className="mb-2 animate-bounce rounded-xl border border-purple-200 bg-white px-3 py-1 text-[11px] font-extrabold tracking-wider text-[#7956CF] shadow-sm">
+                        <div className="mb-2 animate-bounce rounded-xl  -black/15 bg-white px-3 py-1 text-[11px] font-extrabold tracking-wider text-[#000000] shadow-[4px_4px_0_#0A0A0A]">
                           START
                         </div>
                       )}
@@ -397,12 +397,12 @@ export function GamifiedGuideDashboardPage() {
                           )
                         }
                         aria-label={`Level ${node.levelNumber}: ${node.title}`}
-                        className={`relative flex h-16 w-16 items-center justify-center rounded-full border-b-4 transition active:translate-y-0.5 active:border-b-0 ${
+                        className={`relative flex h-16 w-16 items-center justify-center rounded-full -b-4 transition active:translate-y-0.5 active:-b-0 ${
                           isCompleted
-                            ? 'border-[#4D9B34] bg-[#63BF47] shadow-md hover:brightness-105'
+                            ? '-[#4D9B34] bg-[#63BF47] shadow-md hover:brightness-105'
                             : isActive
-                              ? 'ring-8 ring-[#EFE7FF] shadow-lg hover:brightness-105'
-                              : 'cursor-not-allowed border-slate-300 bg-slate-200'
+                              ? 'ring-8 ring-[#ADFF2F] shadow-lg hover:brightness-105'
+                              : 'cursor-not-allowed -slate-300 bg-slate-200'
                         }`}
                         style={
                           !isCompleted && isUnlocked
@@ -434,7 +434,7 @@ export function GamifiedGuideDashboardPage() {
           ) : (
             <>
               {/* Unit Header Banner */}
-              <div className="flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0B5FFF] to-[#7956CF] p-5 text-white shadow-md shadow-purple-500/15">
+              <div className="flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0B5FFF] to-[#000000] p-5 text-white shadow-md shadow-purple-500/15">
                 <div>
                   <Link
                     to={`/${uid}/dashboard`}
@@ -451,7 +451,7 @@ export function GamifiedGuideDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setGuidebookOpen(true)}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/25 bg-white/15 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-white backdrop-blur-xs transition hover:bg-white/25"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-xl  -white/25 bg-white/15 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-white backdrop-blur-xs transition hover:bg-white/25"
                 >
                   <BookOpen className="h-4 w-4" />
                   <span>Guidebook</span>
@@ -472,7 +472,7 @@ export function GamifiedGuideDashboardPage() {
                       style={{ transform: `translateX(${node.offsetPx}px)` }}
                     >
                       {isActive && (
-                        <div className="mb-2 animate-bounce rounded-xl border border-purple-200 bg-white px-3 py-1 text-[11px] font-extrabold tracking-wider text-[#7956CF] shadow-sm">
+                        <div className="mb-2 animate-bounce rounded-xl  -black/15 bg-white px-3 py-1 text-[11px] font-extrabold tracking-wider text-[#000000] shadow-[4px_4px_0_#0A0A0A]">
                           START
                         </div>
                       )}
@@ -482,12 +482,12 @@ export function GamifiedGuideDashboardPage() {
                         disabled={isLocked}
                         onClick={() => openLevelTask(node)}
                         aria-label={`Level ${node.id}: ${node.title}`}
-                        className={`relative flex h-16 w-16 items-center justify-center rounded-full border-b-4 transition active:translate-y-0.5 active:border-b-0 ${
+                        className={`relative flex h-16 w-16 items-center justify-center rounded-full -b-4 transition active:translate-y-0.5 active:-b-0 ${
                           isCompleted
-                            ? 'border-[#4D9B34] bg-[#63BF47] shadow-md shadow-emerald-500/20 hover:brightness-105'
+                            ? '-[#4D9B34] bg-[#63BF47] shadow-md shadow-emerald-500/20 hover:brightness-105'
                             : isActive
-                              ? 'border-[#5B3BA8] bg-[#7956CF] ring-8 ring-[#EFE7FF] shadow-lg shadow-purple-500/25 hover:brightness-105'
-                              : 'cursor-not-allowed border-slate-300 bg-slate-200'
+                              ? '-[#5B3BA8] bg-[#000000] ring-8 ring-[#ADFF2F] shadow-lg shadow-black/15 hover:brightness-105'
+                              : 'cursor-not-allowed -slate-300 bg-slate-200'
                         }`}
                       >
                         {isCompleted ? (
@@ -515,7 +515,7 @@ export function GamifiedGuideDashboardPage() {
 
       {/* Right Rail: Stats, Pro Card, Leaderboards & Daily Quests (Zero Images) */}
       <div className="space-y-5 xl:col-span-4">
-        <div className="flex items-center justify-between rounded-2xl border border-purple-100/80 bg-white px-4 py-3 text-xs font-extrabold shadow-xs">
+        <div className="flex items-center justify-between rounded-2xl  -black/10/80 bg-white px-4 py-3 text-xs font-extrabold shadow-[4px_4px_0_#0A0A0A]">
           <div className="flex items-center gap-1.5 text-[#11183C]">
             <span className="rounded bg-[#0B5FFF] px-1.5 py-0.5 text-[10px] text-white">JP</span>
             <span>{completedLevels.length}/9</span>
@@ -534,10 +534,10 @@ export function GamifiedGuideDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-purple-100/80 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl  -black/10/80 bg-white p-5 shadow-[4px_4px_0_#0A0A0A]">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="inline-block rounded-md bg-gradient-to-r from-[#7956CF] to-[#0B5FFF] px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-white">
+              <span className="inline-block rounded-md bg-gradient-to-r from-[#000000] to-[#0B5FFF] px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-white">
                 KNOWMILI PRO
               </span>
               <h2 className="mt-2 text-base font-extrabold text-[#11183C]">Try Pro for free</h2>
@@ -545,7 +545,7 @@ export function GamifiedGuideDashboardPage() {
                 No ads, personalized practice, and unlimited SSW &amp; JLPT mock tests!
               </p>
             </div>
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F3ECFF] text-[#7956CF]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F6FDE8] text-[#000000]">
               <Sparkles className="h-5 w-5" />
             </div>
           </div>
@@ -557,7 +557,7 @@ export function GamifiedGuideDashboardPage() {
           </Button>
         </div>
 
-        <div className="rounded-2xl border border-purple-100/80 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl  -black/10/80 bg-white p-5 shadow-[4px_4px_0_#0A0A0A]">
           <h2 className="text-sm font-extrabold text-[#11183C]">
             {lessonsLeftForLeaderboard === 0 ? 'Leaderboards Unlocked!' : 'Unlock Leaderboards!'}
           </h2>
@@ -583,7 +583,7 @@ export function GamifiedGuideDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-purple-100/80 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl  -black/10/80 bg-white p-5 shadow-[4px_4px_0_#0A0A0A]">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-extrabold text-[#11183C]">Daily Quests</h2>
             <Link
@@ -648,10 +648,10 @@ export function GamifiedGuideDashboardPage() {
       {/* Level Task Modal */}
       {activeTask && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-purple-100 bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div className="w-full max-w-lg rounded-3xl  -black/10 bg-white p-6 shadow-2xl">
+            <div className="flex items-center justify-between -b -slate-100 pb-4">
               <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#7956CF]">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#000000]">
                   Level {activeTask.id} • +{activeTask.xp} XP
                 </span>
                 <h2 className="text-lg font-extrabold text-[#11183C]">{activeTask.title}</h2>
@@ -677,10 +677,10 @@ export function GamifiedGuideDashboardPage() {
                     setSelectedOption(idx);
                     setTaskFeedback(null);
                   }}
-                  className={`flex w-full items-center justify-between rounded-2xl border-2 p-3.5 text-left text-sm font-bold transition ${
+                  className={`flex w-full items-center justify-between rounded-2xl -2 p-3.5 text-left text-sm font-bold transition ${
                     selectedOption === idx
-                      ? 'border-[#7956CF] bg-[#F5F0FF] text-[#7956CF]'
-                      : 'border-slate-200 bg-white text-[#11183C] hover:border-slate-300'
+                      ? ' bg-[#F6FDE8] text-[#000000]'
+                      : '-slate-200 bg-white text-[#11183C] hover:-slate-300'
                   }`}
                 >
                   <span>{opt}</span>
@@ -718,7 +718,7 @@ export function GamifiedGuideDashboardPage() {
                 <Button
                   onClick={submitLevelTask}
                   disabled={selectedOption === null}
-                  className="h-11 rounded-2xl bg-[#7956CF] px-6 font-extrabold text-white hover:bg-[#6844BF]"
+                  className="h-11 rounded-2xl bg-[#000000] px-6 font-extrabold text-white hover:bg-[#6844BF]"
                 >
                   Check Answer
                 </Button>
@@ -733,7 +733,7 @@ export function GamifiedGuideDashboardPage() {
         <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/35 backdrop-blur-xs">
           <div className="flex h-full w-full max-w-md flex-col justify-between bg-white p-6 shadow-2xl">
             <div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div className="flex items-center justify-between -b -slate-100 pb-4">
                 <h2 className="text-lg font-extrabold text-[#11183C]">Unit 1 Guidebook</h2>
                 <button
                   type="button"
@@ -744,13 +744,13 @@ export function GamifiedGuideDashboardPage() {
                 </button>
               </div>
               <div className="mt-4 space-y-4 text-sm text-[#475073]">
-                <div className="rounded-2xl bg-[#FAF8FF] p-4">
-                  <p className="font-extrabold text-[#7956CF]">Key Pattern: A は B です</p>
+                <div className="rounded-2xl bg-[#F6FDE8] p-4">
+                  <p className="font-extrabold text-[#000000]">Key Pattern: A は B です</p>
                   <p className="mt-1 text-xs">
                     Use は (pronounced &ldquo;wa&rdquo;) to introduce the topic of your sentence.
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#FAF8FF] p-4">
+                <div className="rounded-2xl bg-[#F6FDE8] p-4">
                   <p className="font-extrabold text-[#0B5FFF]">Essential Greetings</p>
                   <p className="mt-1 text-xs">
                     はじめまして (Nice to meet you) • いらっしゃいませ (Welcome) • おつかれさまです
@@ -761,7 +761,7 @@ export function GamifiedGuideDashboardPage() {
             </div>
             <Button
               onClick={() => setGuidebookOpen(false)}
-              className="h-11 w-full rounded-2xl bg-[#7956CF] font-bold text-white"
+              className="h-11 w-full rounded-2xl bg-[#000000] font-bold text-white"
             >
               Back to Learning Path
             </Button>

@@ -89,30 +89,30 @@ export function AdminTheoryEditorPage() {
         <Button
           onClick={() => saveMutation.mutate()}
           disabled={saveMutation.isPending}
-          className="rounded-xl bg-[#7956CF] text-xs font-bold text-white"
+          className="rounded-xl bg-[#000000] text-xs font-bold text-white"
         >
           <Save className="mr-1.5 h-4 w-4" />
           {saveMutation.isPending ? 'Saving...' : 'Save Theory Draft'}
         </Button>
       </div>
 
-      <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:grid-cols-3">
+      <div className="grid gap-4 rounded-2xl  -slate-200 bg-white p-5 sm:grid-cols-3">
         <input
           value={code}
           onChange={(e) => setCode(e.target.value)}
           placeholder="Theory Code"
-          className="h-10 rounded-xl border border-slate-200 px-3 text-xs"
+          className="h-10 rounded-xl  -slate-200 px-3 text-xs"
         />
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Theory Title"
-          className="h-10 rounded-xl border border-slate-200 px-3 text-xs"
+          className="h-10 rounded-xl  -slate-200 px-3 text-xs"
         />
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="h-10 rounded-xl border border-slate-200 px-3 text-xs"
+          className="h-10 rounded-xl  -slate-200 px-3 text-xs"
         >
           <option value="GRAMMAR">GRAMMAR</option>
           <option value="VOCABULARY">VOCABULARY</option>
@@ -129,7 +129,7 @@ export function AdminTheoryEditorPage() {
             key={bt}
             type="button"
             onClick={() => addBlock(bt)}
-            className="inline-flex items-center gap-1 rounded-full border border-purple-200 bg-white px-3 py-1.5 text-xs font-bold text-[#7956CF] hover:bg-[#F5F0FF]"
+            className="inline-flex items-center gap-1 rounded-full  -black/15 bg-white px-3 py-1.5 text-xs font-bold text-[#000000] hover:bg-[#F6FDE8]"
           >
             <Plus className="h-3.5 w-3.5" />
             {bt}
@@ -141,10 +141,10 @@ export function AdminTheoryEditorPage() {
         {blocks.map((block, idx) => (
           <div
             key={block.id}
-            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs"
+            className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]"
           >
             <div className="mb-2 flex items-center justify-between">
-              <span className="rounded bg-[#F5F0FF] px-2 py-0.5 text-[10px] font-bold text-[#7956CF]">
+              <span className="rounded bg-[#F6FDE8] px-2 py-0.5 text-[10px] font-bold text-[#000000]">
                 {block.type}
               </span>
               <div className="flex items-center gap-1">
@@ -179,7 +179,7 @@ export function AdminTheoryEditorPage() {
                   prev.map((b) => (b.id === block.id ? { ...b, content: e.target.value } : b)),
                 )
               }
-              className="w-full rounded-xl border border-slate-200 p-2.5 text-xs"
+              className="w-full rounded-xl  -slate-200 p-2.5 text-xs"
             />
           </div>
         ))}

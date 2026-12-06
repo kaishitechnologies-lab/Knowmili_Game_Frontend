@@ -18,9 +18,9 @@ export function AdminSectionWorkspace({
 }: AdminSectionWorkspaceProps) {
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl  -slate-200 bg-white p-6 shadow-[4px_4px_0_#0A0A0A]">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F0FF] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#7956CF]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F6FDE8] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#000000]">
             <Layers className="h-3.5 w-3.5" />
             {group}
           </span>
@@ -31,7 +31,7 @@ export function AdminSectionWorkspace({
         {primaryAction && (
           <Link
             to={primaryAction.to}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#7956CF] px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#6844BF]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#000000] px-4 py-2.5 text-xs font-bold text-white shadow-[4px_4px_0_#0A0A0A] hover:bg-[#6844BF]"
           >
             <span>{primaryAction.label}</span>
             <ArrowRight className="h-4 w-4" />
@@ -43,7 +43,7 @@ export function AdminSectionWorkspace({
         {capabilities.map((cap) => (
           <div
             key={cap}
-            className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs"
+            className="flex items-start gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]"
           >
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#63BF47]" />
             <div>

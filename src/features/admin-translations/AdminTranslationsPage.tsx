@@ -31,7 +31,7 @@ export function AdminTranslationsPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[#7956CF]">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#000000]">
             <Languages className="h-4 w-4" />
             <span>Multilingual Localization</span>
           </div>
@@ -51,7 +51,7 @@ export function AdminTranslationsPage({
         <select
           value={locale}
           onChange={(e) => setLocale(e.target.value)}
-          className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold"
+          className="h-10 rounded-xl  -slate-200 bg-white px-3 text-xs font-bold"
         >
           <option value="si">Sinhala (සිංහල)</option>
           <option value="ja">Japanese (日本語)</option>
@@ -63,7 +63,7 @@ export function AdminTranslationsPage({
         {TRANSLATION_ROWS.map((row) => (
           <div
             key={row.key}
-            className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-12"
+            className="grid gap-4 rounded-2xl  -slate-200 bg-white p-5 md:grid-cols-12"
           >
             <div className="md:col-span-5">
               <span className="text-[10px] font-bold text-slate-400">{row.key}</span>
@@ -74,7 +74,7 @@ export function AdminTranslationsPage({
                 value={drafts[row.key] ?? ''}
                 onChange={(e) => setDrafts((p) => ({ ...p, [row.key]: e.target.value }))}
                 placeholder={`Enter ${locale.toUpperCase()} translation...`}
-                className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
             <div className="flex items-center justify-end md:col-span-2">

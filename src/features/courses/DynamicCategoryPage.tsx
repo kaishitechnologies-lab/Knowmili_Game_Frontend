@@ -134,10 +134,10 @@ export function DynamicCategoryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#F5F0FF] via-[#FAF8FF] to-white pb-20">
+    <div className="min-h-screen bg-gradient-to-b from-[#F6FDE8] via-[#F6FDE8] to-white pb-20">
       <section className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
         {pageConfig.welcomeMessage && (
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#EFE7FF] px-3.5 py-1.5 text-xs font-bold text-[#7956CF]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#ADFF2F] px-3.5 py-1.5 text-xs font-bold text-[#000000]">
             <Sparkles className="h-3.5 w-3.5" />
             <span>{pageConfig.welcomeMessage}</span>
           </div>
@@ -161,14 +161,14 @@ export function DynamicCategoryPage() {
             return (
               <div
                 key={card.id}
-                className={`flex flex-col justify-between rounded-2xl border p-5 shadow-xs transition ${
+                className={`flex flex-col justify-between rounded-2xl  p-5 shadow-[4px_4px_0_#0A0A0A] transition ${
                   isFinished
-                    ? 'border-emerald-200 bg-slate-50/90'
-                    : 'border-slate-200 bg-white hover:-translate-y-0.5 hover:shadow-md'
+                    ? '-emerald-200 bg-slate-50/90'
+                    : '-slate-200 bg-white hover:-translate-y-0.5 hover:shadow-md'
                 }`}
                 style={{
                   borderTopWidth: '4px',
-                  borderTopColor: isFinished ? '#58CC02' : card.accentColor || '#7956CF',
+                  borderTopColor: isFinished ? '#58CC02' : card.accentColor || '#000000',
                 }}
               >
                 <div>
@@ -183,8 +183,8 @@ export function DynamicCategoryPage() {
                       <span
                         className="rounded-full px-3 py-1 text-xs font-bold"
                         style={{
-                          backgroundColor: `${card.accentColor || '#7956CF'}1A`,
-                          color: card.accentColor || '#7956CF',
+                          backgroundColor: `${card.accentColor || '#000000'}1A`,
+                          color: card.accentColor || '#000000',
                         }}
                       >
                         {card.badgeLabel}
@@ -195,7 +195,7 @@ export function DynamicCategoryPage() {
                 </div>
 
                 {isFinished ? (
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-3">
+                  <div className="mt-5 flex items-center justify-between gap-3 -t -slate-200 pt-3">
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-[#2E7D1B]">
                       <CheckCircle2 className="h-4 w-4" />
                       All {totalLevels} level{totalLevels > 1 ? 's' : ''} completed
@@ -203,7 +203,7 @@ export function DynamicCategoryPage() {
                     <button
                       type="button"
                       onClick={() => void handleUnlockAndRedo(card)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#7956CF] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#6844BF]"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#000000] px-3.5 py-2 text-xs font-extrabold text-white shadow-[4px_4px_0_#0A0A0A] transition hover:bg-[#6844BF]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       <span>Unlock &amp; Redo</span>
@@ -212,7 +212,7 @@ export function DynamicCategoryPage() {
                 ) : (
                   <Link
                     to={getTargetPath(card)}
-                    className="mt-5 inline-flex items-center text-sm font-bold text-[#7956CF] hover:underline"
+                    className="mt-5 inline-flex items-center text-sm font-bold text-[#000000] hover:underline"
                   >
                     <span>{card.ctaText || 'Start Practice'}</span>
                     <ArrowRight className="ml-1.5 h-4 w-4" />

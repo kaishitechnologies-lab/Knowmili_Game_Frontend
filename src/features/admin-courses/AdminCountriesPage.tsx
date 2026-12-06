@@ -20,7 +20,7 @@ export interface CountryRecord {
 }
 
 const ACCENT_PRESETS = [
-  { label: 'Purple', hex: '#7956CF' },
+  { label: 'Purple', hex: '#000000' },
   { label: 'Blue', hex: '#0B5FFF' },
   { label: 'Emerald', hex: '#10B981' },
   { label: 'Amber', hex: '#F59E0B' },
@@ -34,7 +34,7 @@ const EMPTY_FORM = {
   nativeName: '',
   tagline: '',
   flagEmoji: '',
-  accentColor: '#7956CF',
+  accentColor: '#000000',
   isLocked: false,
   status: 'PUBLISHED',
   displayOrder: 1,
@@ -188,7 +188,7 @@ export function AdminCountriesPage() {
       nativeName: country.nativeName ?? '',
       tagline: country.tagline ?? '',
       flagEmoji: country.flagEmoji ?? '',
-      accentColor: country.accentColor || '#7956CF',
+      accentColor: country.accentColor || '#000000',
       isLocked: country.isLocked,
       status: country.status || 'PUBLISHED',
       displayOrder: country.displayOrder || 1,
@@ -216,7 +216,7 @@ export function AdminCountriesPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1 text-[11px] font-bold tracking-wide text-[#7956CF] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F6FDE8] px-3 py-1 text-[11px] font-bold tracking-wide text-[#000000] uppercase">
             <Globe2 className="h-3.5 w-3.5" />
             Course Management • Country Control
           </span>
@@ -237,7 +237,7 @@ export function AdminCountriesPage() {
           <span className="rounded-xl bg-amber-50 px-3 py-1.5 text-amber-700">
             Locked: {stats.locked}
           </span>
-          <span className="rounded-xl bg-purple-50 px-3 py-1.5 text-[#7956CF]">
+          <span className="rounded-xl bg-[#F6FDE8] px-3 py-1.5 text-[#000000]">
             Published: {stats.published}
           </span>
         </div>
@@ -245,10 +245,10 @@ export function AdminCountriesPage() {
 
       {feedback && (
         <div
-          className={`flex items-center justify-between rounded-xl border px-4 py-3 text-xs font-semibold ${
+          className={`flex items-center justify-between rounded-xl  px-4 py-3 text-xs font-semibold ${
             feedback.type === 'success'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-              : 'border-rose-200 bg-rose-50 text-rose-700'
+              ? '-emerald-200 bg-emerald-50 text-emerald-800'
+              : '-rose-200 bg-rose-50 text-rose-700'
           }`}
         >
           <span>{feedback.text}</span>
@@ -262,7 +262,7 @@ export function AdminCountriesPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs lg:col-span-7"
+          className="space-y-4 rounded-2xl  -slate-200 bg-white p-6 shadow-[4px_4px_0_#0A0A0A] lg:col-span-7"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-extrabold text-slate-900">
@@ -289,7 +289,7 @@ export function AdminCountriesPage() {
                 onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })}
                 placeholder="e.g. JP, KR, SG"
                 maxLength={10}
-                className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-bold uppercase"
+                className="h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-bold uppercase"
               />
             </div>
 
@@ -301,7 +301,7 @@ export function AdminCountriesPage() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="e.g. Japan"
-                className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+                className="h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
               />
             </div>
           </div>
@@ -315,7 +315,7 @@ export function AdminCountriesPage() {
                 value={form.nativeName}
                 onChange={(e) => setForm({ ...form, nativeName: e.target.value })}
                 placeholder="e.g. 日本, 대한민국"
-                className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
 
@@ -327,7 +327,7 @@ export function AdminCountriesPage() {
                 value={form.flagEmoji}
                 onChange={(e) => setForm({ ...form, flagEmoji: e.target.value })}
                 placeholder="e.g. 🇯🇵"
-                className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
           </div>
@@ -340,7 +340,7 @@ export function AdminCountriesPage() {
               value={form.tagline}
               onChange={(e) => setForm({ ...form, tagline: e.target.value })}
               placeholder="e.g. JLPT, JFT-Basic & SSW Skill Tests"
-              className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
 
@@ -355,10 +355,10 @@ export function AdminCountriesPage() {
                   type="button"
                   onClick={() => setForm({ ...form, accentColor: preset.hex })}
                   title={preset.label}
-                  className={`h-7 w-7 rounded-full border-2 transition ${
+                  className={`h-7 w-7 rounded-full -2 transition ${
                     form.accentColor === preset.hex
-                      ? 'scale-110 border-slate-900'
-                      : 'border-white shadow-xs'
+                      ? 'scale-110 -slate-900'
+                      : '-white shadow-[4px_4px_0_#0A0A0A]'
                   }`}
                   style={{ backgroundColor: preset.hex }}
                 />
@@ -368,7 +368,7 @@ export function AdminCountriesPage() {
                 value={form.accentColor}
                 onChange={(e) => setForm({ ...form, accentColor: e.target.value })}
                 aria-label="Custom color"
-                className="h-8 w-10 cursor-pointer rounded-lg border border-slate-200 bg-white p-0.5"
+                className="h-8 w-10 cursor-pointer rounded-lg  -slate-200 bg-white p-0.5"
               />
               <span className="font-mono text-xs font-semibold text-slate-500">
                 {form.accentColor}
@@ -386,7 +386,7 @@ export function AdminCountriesPage() {
                 min={1}
                 value={form.displayOrder}
                 onChange={(e) => setForm({ ...form, displayOrder: Number(e.target.value) || 1 })}
-                className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+                className="h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
               />
             </div>
 
@@ -397,7 +397,7 @@ export function AdminCountriesPage() {
               <select
                 value={form.isLocked ? 'LOCKED' : 'OPEN'}
                 onChange={(e) => setForm({ ...form, isLocked: e.target.value === 'LOCKED' })}
-                className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+                className="h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
               >
                 <option value="OPEN">Open (Unlocked)</option>
                 <option value="LOCKED">Locked</option>
@@ -411,7 +411,7 @@ export function AdminCountriesPage() {
               <select
                 value={form.status}
                 onChange={(e) => setForm({ ...form, status: e.target.value })}
-                className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+                className="h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
               >
                 <option value="PUBLISHED">PUBLISHED</option>
                 <option value="DRAFT">DRAFT</option>
@@ -422,7 +422,7 @@ export function AdminCountriesPage() {
               <Button
                 type="submit"
                 disabled={saveMutation.isPending}
-                className="h-10 w-full rounded-xl bg-[#7956CF] text-xs font-bold text-white hover:bg-[#6844BF]"
+                className="h-10 w-full rounded-xl bg-[#000000] text-xs font-bold text-white hover:bg-[#6844BF]"
               >
                 <Plus className="mr-1.5 h-4 w-4" />
                 {saveMutation.isPending ? 'Saving...' : editingId ? 'Update' : 'Add Country'}
@@ -432,16 +432,16 @@ export function AdminCountriesPage() {
         </form>
 
         {/* Live Card Preview */}
-        <div className="flex flex-col justify-center rounded-2xl border border-purple-100 bg-[#FAF8FF] p-6 lg:col-span-5">
-          <span className="text-[11px] font-bold tracking-wide text-[#7956CF] uppercase">
+        <div className="flex flex-col justify-center rounded-2xl  -black/10 bg-[#F6FDE8] p-6 lg:col-span-5">
+          <span className="text-[11px] font-bold tracking-wide text-[#000000] uppercase">
             Live Public Selector Preview
           </span>
-          <div className="mt-4 rounded-2xl border-2 border-[#7956CF] bg-white p-4 shadow-md shadow-purple-500/10">
+          <div className="mt-4 rounded-2xl -2  bg-white p-4 shadow-md shadow-black/10">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3.5">
                 <div
                   className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold text-white"
-                  style={{ backgroundColor: form.accentColor || '#7956CF' }}
+                  style={{ backgroundColor: form.accentColor || '#000000' }}
                 >
                   {form.flagEmoji ? `${form.flagEmoji} ` : ''}
                   {form.code || 'XX'}
@@ -485,21 +485,21 @@ export function AdminCountriesPage() {
       </div>
 
       {/* Search & Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by country name, code, native name, or tagline..."
-            className="h-9 w-full rounded-xl border border-slate-200 pr-3 pl-9 text-xs"
+            className="h-9 w-full rounded-xl  -slate-200 pr-3 pl-9 text-xs"
           />
         </div>
 
         <select
           value={lockFilter}
           onChange={(e) => setLockFilter(e.target.value as 'ALL' | 'OPEN' | 'LOCKED')}
-          className="h-9 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-700"
+          className="h-9 rounded-xl  -slate-200 px-3 text-xs font-semibold text-slate-700"
         >
           <option value="ALL">All Lock States</option>
           <option value="OPEN">Open Only</option>
@@ -509,7 +509,7 @@ export function AdminCountriesPage() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as 'ALL' | 'PUBLISHED' | 'DRAFT')}
-          className="h-9 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-700"
+          className="h-9 rounded-xl  -slate-200 px-3 text-xs font-semibold text-slate-700"
         >
           <option value="ALL">All Statuses</option>
           <option value="PUBLISHED">PUBLISHED</option>
@@ -519,11 +519,11 @@ export function AdminCountriesPage() {
 
       {/* Countries Table / List */}
       {isLoading ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-xs text-slate-500">
+        <div className="rounded-2xl  -slate-200 bg-white p-10 text-center text-xs text-slate-500">
           Loading countries...
         </div>
       ) : filteredCountries.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-xs text-slate-500">
+        <div className="rounded-2xl  -dashed -slate-300 bg-white p-10 text-center text-xs text-slate-500">
           No countries match your current filters.
         </div>
       ) : (
@@ -531,8 +531,8 @@ export function AdminCountriesPage() {
           {filteredCountries.map((country) => (
             <div
               key={country.id}
-              className={`flex flex-col justify-between gap-4 rounded-2xl border bg-white p-5 shadow-2xs transition ${
-                country.isLocked ? 'border-slate-200 bg-slate-50/40' : 'border-purple-100'
+              className={`flex flex-col justify-between gap-4 rounded-2xl  bg-white p-5 shadow-[4px_4px_0_#0A0A0A] transition ${
+                country.isLocked ? '-slate-200 bg-slate-50/40' : '-black/10'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
@@ -542,7 +542,7 @@ export function AdminCountriesPage() {
                     style={{
                       backgroundColor: country.isLocked
                         ? '#94A3B8'
-                        : country.accentColor || '#7956CF',
+                        : country.accentColor || '#000000',
                     }}
                   >
                     {country.flagEmoji ? `${country.flagEmoji} ` : ''}
@@ -587,7 +587,7 @@ export function AdminCountriesPage() {
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                       country.status === 'PUBLISHED'
-                        ? 'bg-purple-100 text-[#7956CF]'
+                        ? 'bg-[#ADFF2F]/30 text-[#000000]'
                         : 'bg-slate-200 text-slate-600'
                     }`}
                   >
@@ -596,7 +596,7 @@ export function AdminCountriesPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 -t -slate-100 pt-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <Button
                     type="button"
@@ -611,8 +611,8 @@ export function AdminCountriesPage() {
                     }
                     className={`h-8 rounded-lg text-xs font-bold ${
                       country.isLocked
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                        : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
+                        ? '-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                        : '-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
                     }`}
                   >
                     {country.isLocked ? (
@@ -668,7 +668,7 @@ export function AdminCountriesPage() {
                         deleteMutation.mutate(country.id);
                       }
                     }}
-                    className="h-8 rounded-lg border-rose-200 text-xs font-bold text-rose-600 hover:bg-rose-50"
+                    className="h-8 rounded-lg -rose-200 text-xs font-bold text-rose-600 hover:bg-rose-50"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </Button>

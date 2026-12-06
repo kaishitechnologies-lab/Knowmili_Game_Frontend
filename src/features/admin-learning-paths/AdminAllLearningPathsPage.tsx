@@ -113,7 +113,7 @@ export function AdminAllLearningPathsPage() {
         </div>
 
         <Link to="/admin/create-learning-path">
-          <Button className="rounded-xl bg-[#7956CF] text-xs font-bold text-white hover:bg-[#6844BF]">
+          <Button className="rounded-xl bg-[#000000] text-xs font-bold text-white hover:bg-[#6844BF]">
             <Plus className="mr-1.5 h-4 w-4" />
             Create Learning Path
           </Button>
@@ -121,21 +121,21 @@ export function AdminAllLearningPathsPage() {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by path title, category, or sub-category..."
-            className="h-9 w-full rounded-xl border border-slate-200 pr-3 pl-9 text-xs"
+            className="h-9 w-full rounded-xl  -slate-200 pr-3 pl-9 text-xs"
           />
         </div>
 
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-9 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-700"
+          className="h-9 rounded-xl  -slate-200 px-3 text-xs font-semibold text-slate-700"
         >
           <option value="ALL">All Statuses</option>
           <option value="PUBLISHED">PUBLISHED</option>
@@ -144,19 +144,19 @@ export function AdminAllLearningPathsPage() {
       </div>
 
       {isLoading ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-xs text-slate-500">
+        <div className="rounded-2xl  -slate-200 bg-white p-10 text-center text-xs text-slate-500">
           Loading learning paths...
         </div>
       ) : learningPaths.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center space-y-3">
-          <Route className="mx-auto h-8 w-8 text-[#7956CF]" />
+        <div className="rounded-2xl  -dashed -slate-300 bg-white p-10 text-center space-y-3">
+          <Route className="mx-auto h-8 w-8 text-[#000000]" />
           <h2 className="text-base font-extrabold text-slate-900">No Learning Paths Created Yet</h2>
           <p className="text-xs text-slate-500">
             Design a unique color-coded learning path for any course sub-category so students can
             play through it step by step.
           </p>
           <Link to="/admin/create-learning-path" className="inline-block">
-            <Button className="rounded-xl bg-[#7956CF] text-xs font-bold text-white hover:bg-[#6844BF]">
+            <Button className="rounded-xl bg-[#000000] text-xs font-bold text-white hover:bg-[#6844BF]">
               <Plus className="mr-1.5 h-4 w-4" />
               Create First Learning Path
             </Button>
@@ -167,8 +167,8 @@ export function AdminAllLearningPathsPage() {
           {learningPaths.map((path) => (
             <div
               key={path.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4"
-              style={{ borderTopWidth: '4px', borderTopColor: path.themeColor || '#7956CF' }}
+              className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4"
+              style={{ borderTopWidth: '4px', borderTopColor: path.themeColor || '#000000' }}
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
@@ -176,7 +176,7 @@ export function AdminAllLearningPathsPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
-                        style={{ backgroundColor: path.themeColor || '#7956CF' }}
+                        style={{ backgroundColor: path.themeColor || '#000000' }}
                       >
                         <Sparkles className="h-3 w-3" />
                         {path.subCategoryTitle || 'Unlinked Sub-Category'}
@@ -229,7 +229,7 @@ export function AdminAllLearningPathsPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 -t -slate-100 pt-3">
                 <div className="flex items-center gap-2 text-[11px] font-bold text-slate-500">
                   <BookOpen className="h-3.5 w-3.5" />
                   <span>{path.nodes?.length ?? 0} Nodes</span>
@@ -239,14 +239,14 @@ export function AdminAllLearningPathsPage() {
                   <button
                     type="button"
                     onClick={() => saveAsTemplateMutation.mutate(path)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50"
+                    className="inline-flex items-center gap-1 rounded-lg  -slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50"
                   >
                     <Copy className="h-3.5 w-3.5" />
                     Template
                   </button>
                   <Link
                     to={`/admin/create-learning-path?id=${path.id}`}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#EFE7FF] px-3 py-1.5 text-xs font-bold text-[#7956CF] hover:bg-[#E4D5FF]"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#ADFF2F] px-3 py-1.5 text-xs font-bold text-[#000000] hover:bg-[#E4D5FF]"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
                     Edit

@@ -73,7 +73,7 @@ export function AdminQuestionsPage({
             <Upload className="mr-1.5 h-4 w-4" />
             Bulk Import (CSV / JSON)
           </Button>
-          <Button asChild className="rounded-xl bg-[#7956CF] text-xs font-bold text-white">
+          <Button asChild className="rounded-xl bg-[#000000] text-xs font-bold text-white">
             <Link to="/admin/questions/create">
               <Plus className="mr-1.5 h-4 w-4" />
               Create Question
@@ -83,7 +83,7 @@ export function AdminQuestionsPage({
       </div>
 
       {importOpen && (
-        <div className="rounded-2xl border border-purple-200 bg-white p-5 shadow-2xs">
+        <div className="rounded-2xl  -black/15 bg-white p-5 shadow-[4px_4px_0_#0A0A0A]">
           <h2 className="text-sm font-extrabold text-slate-900">
             Bulk Import Preview (Imported items enter DRAFT state)
           </h2>
@@ -91,7 +91,7 @@ export function AdminQuestionsPage({
             rows={4}
             value={csvText}
             onChange={(e) => setCsvText(e.target.value)}
-            className="mt-3 w-full rounded-xl border border-slate-200 p-3 font-mono text-xs"
+            className="mt-3 w-full rounded-xl  -slate-200 p-3 font-mono text-xs"
           />
           <p className="mt-2 text-[11px] text-slate-500">
             Detected {Math.max(0, csvText.trim().split('\n').length - 1)} data row(s) ready for
@@ -107,13 +107,13 @@ export function AdminQuestionsPage({
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by ID, instruction, or mechanic..."
-          className="h-9 w-full rounded-xl border border-slate-200 bg-white pr-3 pl-9 text-xs"
+          className="h-9 w-full rounded-xl  -slate-200 bg-white pr-3 pl-9 text-xs"
         />
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs">
+      <div className="overflow-hidden rounded-2xl  -slate-200 bg-white shadow-[4px_4px_0_#0A0A0A]">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-slate-200 bg-slate-50 font-bold text-slate-600">
+          <thead className="-b -slate-200 bg-slate-50 font-bold text-slate-600">
             <tr>
               <th className="px-4 py-3">Code</th>
               <th className="px-4 py-3">Question Preview</th>
@@ -146,7 +146,7 @@ export function AdminQuestionsPage({
                   <td className="px-4 py-3">{q.courseCode}</td>
                   <td className="px-4 py-3">{q.difficulty}</td>
                   <td className="px-4 py-3">
-                    <span className="rounded-full bg-[#F5F0FF] px-2.5 py-0.5 text-[10px] font-bold text-[#7956CF]">
+                    <span className="rounded-full bg-[#F6FDE8] px-2.5 py-0.5 text-[10px] font-bold text-[#000000]">
                       {q.status}
                     </span>
                   </td>

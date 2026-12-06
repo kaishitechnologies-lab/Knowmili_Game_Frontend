@@ -157,7 +157,7 @@ export function AdminExamManagementPage() {
           categoryPageRoute: page.targetRoute,
           categoryHeading: page.heading || page.targetRoute,
           examPath,
-          accentColor: sub.accentColor || '#7956CF',
+          accentColor: sub.accentColor || '#000000',
         });
       }
     }
@@ -454,7 +454,7 @@ export function AdminExamManagementPage() {
           {selectedSubCat && (
             <Link
               to={selectedSubCat.examPath}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 hover:border-[#7956CF] hover:text-[#7956CF]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl  -slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 hover: hover:text-[#000000]"
             >
               <span>Open Exam Page</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -463,7 +463,7 @@ export function AdminExamManagementPage() {
           <Button
             onClick={() => saveLevelMutation.mutate()}
             disabled={saveLevelMutation.isPending || !selectedSubCat}
-            className="rounded-xl bg-[#7956CF] text-xs font-bold text-white hover:bg-[#6844BF]"
+            className="rounded-xl bg-[#000000] text-xs font-bold text-white hover:bg-[#6844BF]"
           >
             <Save className="mr-1.5 h-4 w-4" />
             {saveLevelMutation.isPending ? 'Saving Exam Level...' : 'Save Exam Level'}
@@ -472,29 +472,29 @@ export function AdminExamManagementPage() {
       </div>
 
       {savedNotice && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-bold text-[#2E7D1B]">
+        <div className="flex items-center gap-2 rounded-2xl  -emerald-200 bg-emerald-50 px-4 py-3 text-xs font-bold text-[#2E7D1B]">
           <CheckCircle2 className="h-4 w-4" />
           <span>{savedNotice}</span>
         </div>
       )}
 
       {saveError && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-700">
+        <div className="rounded-2xl  -rose-200 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-700">
           {saveError}
         </div>
       )}
 
       {/* Step 1: Select Sub-Category & Level */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
+      <div className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
             1. Select Sub-Category Card &amp; Exam Level
           </h2>
           {selectedSubCat && (
             <button
               type="button"
               onClick={handleNewLevel}
-              className="inline-flex items-center gap-1 rounded-xl border border-[#7956CF]/30 bg-[#F5F0FF] px-3 py-1.5 text-xs font-bold text-[#7956CF] hover:bg-[#EFE7FF]"
+              className="inline-flex items-center gap-1 rounded-xl  /30 bg-[#F6FDE8] px-3 py-1.5 text-xs font-bold text-[#000000] hover:bg-[#ADFF2F]"
             >
               <Plus className="h-3.5 w-3.5" />
               New Level
@@ -508,7 +508,7 @@ export function AdminExamManagementPage() {
             <select
               value={selectedSubCatId}
               onChange={(e) => handleSelectSubCategory(e.target.value)}
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
             >
               <option value="">-- Select Sub-Category Card --</option>
               {subCategoryOptions.map((sub) => (
@@ -518,7 +518,7 @@ export function AdminExamManagementPage() {
               ))}
             </select>
             {selectedSubCat && (
-              <p className="mt-1.5 text-[11px] font-mono text-[#7956CF]">
+              <p className="mt-1.5 text-[11px] font-mono text-[#000000]">
                 Sub-Category Exam Path: <span className="font-bold">{selectedSubCat.examPath}</span>
               </p>
             )}
@@ -531,7 +531,7 @@ export function AdminExamManagementPage() {
               min={1}
               value={levelNumber}
               onChange={(e) => handleLevelNumberChange(Number(e.target.value))}
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-bold"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-bold"
             />
           </div>
 
@@ -541,7 +541,7 @@ export function AdminExamManagementPage() {
               value={levelTitle}
               onChange={(e) => setLevelTitle(e.target.value)}
               placeholder="Level 1 — Core Grammar"
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
 
@@ -553,7 +553,7 @@ export function AdminExamManagementPage() {
                 min={1}
                 value={xpReward}
                 onChange={(e) => setXpReward(Math.max(1, Number(e.target.value) || 15))}
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-bold"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-bold"
               />
             </div>
             <div>
@@ -561,7 +561,7 @@ export function AdminExamManagementPage() {
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-2 text-xs font-semibold"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 px-2 text-xs font-semibold"
               >
                 <option value="PUBLISHED">PUBLISHED</option>
                 <option value="DRAFT">DRAFT</option>
@@ -581,10 +581,10 @@ export function AdminExamManagementPage() {
               return (
                 <div
                   key={lvl.id ?? lvl.levelNumber}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-full  px-3 py-1 text-xs font-bold transition ${
                     active
-                      ? 'border-[#7956CF] bg-[#EFE7FF] text-[#7956CF]'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#7956CF]'
+                      ? ' bg-[#ADFF2F] text-[#000000]'
+                      : '-slate-200 bg-slate-50 text-slate-700 hover:'
                   }`}
                 >
                   <button type="button" onClick={() => loadLevelIntoEditor(lvl)}>
@@ -610,9 +610,9 @@ export function AdminExamManagementPage() {
       {/* Step 2: Question Builder & Live Preview */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Manual Question Builder */}
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:col-span-6">
+        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-6">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               {editingQuestionId ? '2. Edit Question' : '2. Add Question'}
             </h2>
             {editingQuestionId && (
@@ -641,10 +641,10 @@ export function AdminExamManagementPage() {
                   key={item.value}
                   type="button"
                   onClick={() => setDraftQ({ ...draftQ, structure: item.value })}
-                  className={`rounded-xl border p-2.5 text-left transition ${
+                  className={`rounded-xl  p-2.5 text-left transition ${
                     selected
-                      ? 'border-[#7956CF] bg-[#F5F0FF] text-[#7956CF]'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                      ? ' bg-[#F6FDE8] text-[#000000]'
+                      : '-slate-200 bg-white text-slate-700 hover:-slate-300'
                   }`}
                 >
                   <div className="text-xs font-extrabold">{item.label}</div>
@@ -664,7 +664,7 @@ export function AdminExamManagementPage() {
                   ? 'Listen and select what you hear'
                   : 'Choose the correct particle for this sentence'
               }
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
 
@@ -676,13 +676,13 @@ export function AdminExamManagementPage() {
               value={draftQ.japaneseText ?? ''}
               onChange={(e) => setDraftQ({ ...draftQ, japaneseText: e.target.value })}
               placeholder="わたし（　）学生です。"
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
 
           {draftQ.structure === 'LISTENING' && (
-            <div className="rounded-xl border border-purple-100 bg-[#FAF8FF] p-3 space-y-2">
-              <label className="flex items-center gap-1.5 text-xs font-bold text-[#7956CF]">
+            <div className="rounded-xl  -black/10 bg-[#F6FDE8] p-3 space-y-2">
+              <label className="flex items-center gap-1.5 text-xs font-bold text-[#000000]">
                 <Headphones className="h-3.5 w-3.5" />
                 Spoken Japanese Audio Text
               </label>
@@ -691,7 +691,7 @@ export function AdminExamManagementPage() {
                   value={draftQ.audioText ?? ''}
                   onChange={(e) => setDraftQ({ ...draftQ, audioText: e.target.value })}
                   placeholder="おはようございます"
-                  className="h-9 flex-1 rounded-xl border border-slate-200 bg-white px-3 text-xs"
+                  className="h-9 flex-1 rounded-xl  -slate-200 bg-white px-3 text-xs"
                 />
                 <Button
                   type="button"
@@ -723,8 +723,8 @@ export function AdminExamManagementPage() {
                 return (
                   <div
                     key={idx}
-                    className={`flex items-center gap-2 rounded-xl border p-1.5 transition ${
-                      isCorrect ? 'border-[#63BF47] bg-emerald-50/50' : 'border-slate-200 bg-white'
+                    className={`flex items-center gap-2 rounded-xl  p-1.5 transition ${
+                      isCorrect ? '-[#63BF47] bg-emerald-50/50' : '-slate-200 bg-white'
                     }`}
                   >
                     <input
@@ -755,7 +755,7 @@ export function AdminExamManagementPage() {
           )}
 
           {draftQ.structure === 'SENTENCE_BUILDER' && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div className="space-y-3 rounded-xl  -slate-200 bg-slate-50 p-3">
               <div>
                 <label className="text-xs font-bold text-slate-700">
                   Correct Word Tiles (comma-separated in exact order)
@@ -764,7 +764,7 @@ export function AdminExamManagementPage() {
                   value={tilesInput}
                   onChange={(e) => setTilesInput(e.target.value)}
                   placeholder="わたし, は, 学生, です"
-                  className="mt-1 h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs"
+                  className="mt-1 h-9 w-full rounded-xl  -slate-200 bg-white px-3 text-xs"
                 />
               </div>
               <div>
@@ -775,14 +775,14 @@ export function AdminExamManagementPage() {
                   value={distractorInput}
                   onChange={(e) => setDistractorInput(e.target.value)}
                   placeholder="を, 先生"
-                  className="mt-1 h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs"
+                  className="mt-1 h-9 w-full rounded-xl  -slate-200 bg-white px-3 text-xs"
                 />
               </div>
             </div>
           )}
 
           {draftQ.structure === 'MATCHING_PAIRS' && (
-            <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div className="space-y-2 rounded-xl  -slate-200 bg-slate-50 p-3">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-slate-700">Matching Pairs</label>
                 <button
@@ -790,7 +790,7 @@ export function AdminExamManagementPage() {
                   onClick={() =>
                     setDraftQ({ ...draftQ, pairs: [...draftQ.pairs, { left: '', right: '' }] })
                   }
-                  className="text-xs font-bold text-[#7956CF] hover:underline"
+                  className="text-xs font-bold text-[#000000] hover:underline"
                 >
                   + Add Pair
                 </button>
@@ -805,7 +805,7 @@ export function AdminExamManagementPage() {
                       setDraftQ({ ...draftQ, pairs: nextPairs });
                     }}
                     placeholder="Japanese (e.g. 水)"
-                    className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs"
+                    className="h-9 rounded-xl  -slate-200 bg-white px-3 text-xs"
                   />
                   <input
                     value={pair.right}
@@ -815,7 +815,7 @@ export function AdminExamManagementPage() {
                       setDraftQ({ ...draftQ, pairs: nextPairs });
                     }}
                     placeholder="Meaning (e.g. Water)"
-                    className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs"
+                    className="h-9 rounded-xl  -slate-200 bg-white px-3 text-xs"
                   />
                 </div>
               ))}
@@ -830,10 +830,10 @@ export function AdminExamManagementPage() {
                   key={String(val)}
                   type="button"
                   onClick={() => setDraftQ({ ...draftQ, correctBoolean: val })}
-                  className={`rounded-xl border px-4 py-1.5 text-xs font-bold ${
+                  className={`rounded-xl  px-4 py-1.5 text-xs font-bold ${
                     draftQ.correctBoolean === val
-                      ? 'border-[#63BF47] bg-emerald-50 text-[#2E7D1B]'
-                      : 'border-slate-200 text-slate-600'
+                      ? '-[#63BF47] bg-emerald-50 text-[#2E7D1B]'
+                      : '-slate-200 text-slate-600'
                   }`}
                 >
                   {val ? 'True' : 'False'}
@@ -850,7 +850,7 @@ export function AdminExamManagementPage() {
               value={draftQ.explanation ?? ''}
               onChange={(e) => setDraftQ({ ...draftQ, explanation: e.target.value })}
               placeholder="Explain why this answer is correct..."
-              className="mt-1 h-9 w-full rounded-xl border border-slate-200 px-3 text-xs"
+              className="mt-1 h-9 w-full rounded-xl  -slate-200 px-3 text-xs"
             />
           </div>
 
@@ -874,10 +874,10 @@ export function AdminExamManagementPage() {
         </div>
 
         {/* Duolingo-Style Level Questions Preview */}
-        <div className="space-y-4 rounded-3xl border border-purple-100 bg-gradient-to-b from-[#F5F0FF] to-white p-5 sm:p-6 lg:col-span-6">
-          <div className="flex items-center justify-between border-b border-purple-100 pb-3">
+        <div className="space-y-4 rounded-3xl  -black/10 bg-gradient-to-b from-[#F6FDE8] to-white p-5 sm:p-6 lg:col-span-6">
+          <div className="flex items-center justify-between -b -black/10 pb-3">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#000000]">
                 <Layers className="h-3.5 w-3.5" />
                 {levelTitle || `Level ${levelNumber}`}
               </span>
@@ -885,13 +885,13 @@ export function AdminExamManagementPage() {
                 Interactive Duolingo-style preview ({questions.length} question(s))
               </p>
             </div>
-            <span className="rounded-full bg-[#EFE7FF] px-3 py-1 text-xs font-extrabold text-[#7956CF]">
+            <span className="rounded-full bg-[#ADFF2F] px-3 py-1 text-xs font-extrabold text-[#000000]">
               +{xpReward} XP
             </span>
           </div>
 
           {questions.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-purple-200 bg-white/80 p-8 text-center text-xs text-slate-500">
+            <div className="rounded-2xl  -dashed -black/15 bg-white/80 p-8 text-center text-xs text-slate-500">
               No questions in Level {levelNumber} yet. Use the builder on the left to add Listening,
               Grammar, Word Tile, or Matching questions.
             </div>
@@ -913,14 +913,14 @@ export function AdminExamManagementPage() {
                 return (
                   <div
                     key={q.id}
-                    className={`rounded-2xl border bg-white p-4 shadow-xs space-y-3 ${
-                      editingQuestionId === q.id ? 'ring-2 ring-[#7956CF]' : 'border-slate-200'
+                    className={`rounded-2xl  bg-white p-4 shadow-[4px_4px_0_#0A0A0A] space-y-3 ${
+                      editingQuestionId === q.id ? 'ring-2 ring-[#000000]' : '-slate-200'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-slate-600">
                         {q.structure === 'LISTENING' ? (
-                          <Headphones className="h-3 w-3 text-[#7956CF]" />
+                          <Headphones className="h-3 w-3 text-[#000000]" />
                         ) : q.structure === 'SENTENCE_BUILDER' ? (
                           <Puzzle className="h-3 w-3 text-[#0B5FFF]" />
                         ) : (
@@ -933,7 +933,7 @@ export function AdminExamManagementPage() {
                         <button
                           type="button"
                           onClick={() => startEditQuestion(q)}
-                          className="rounded p-1 text-[#7956CF] hover:bg-purple-50"
+                          className="rounded p-1 text-[#000000] hover:bg-[#F6FDE8]"
                           aria-label="Edit question"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
@@ -976,7 +976,7 @@ export function AdminExamManagementPage() {
                       <button
                         type="button"
                         onClick={() => speakJapanese(q.audioText || q.japaneseText || '')}
-                        className="inline-flex items-center gap-2 rounded-2xl border-2 border-[#1CB0F6] bg-[#E8F7FF] px-4 py-2 text-xs font-extrabold text-[#0B5FFF]"
+                        className="inline-flex items-center gap-2 rounded-2xl -2 -[#1CB0F6] bg-[#E8F7FF] px-4 py-2 text-xs font-extrabold text-[#0B5FFF]"
                       >
                         <Volume2 className="h-4 w-4" />
                         Tap to Listen
@@ -995,10 +995,10 @@ export function AdminExamManagementPage() {
                               setPreviewSelected({ ...previewSelected, [q.id]: optIdx });
                               setPreviewChecked({ ...previewChecked, [q.id]: false });
                             }}
-                            className={`flex items-center justify-between gap-2 rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition ${
+                            className={`flex items-center justify-between gap-2 rounded-xl -2 px-3 py-2 text-left text-xs font-bold transition ${
                               picked === optIdx
-                                ? 'border-[#7956CF] bg-[#F5F0FF] text-[#7956CF]'
-                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                                ? ' bg-[#F6FDE8] text-[#000000]'
+                                : '-slate-200 bg-white text-slate-700 hover:-slate-300'
                             }`}
                           >
                             <span>{opt}</span>
@@ -1014,7 +1014,7 @@ export function AdminExamManagementPage() {
 
                     {q.structure === 'SENTENCE_BUILDER' && (
                       <div className="space-y-2">
-                        <div className="min-h-10 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-2 flex flex-wrap gap-1.5">
+                        <div className="min-h-10 rounded-xl  -dashed -slate-300 bg-slate-50 p-2 flex flex-wrap gap-1.5">
                           {builtTiles.map((tile, tIdx) => (
                             <button
                               key={`${tile}-${tIdx}`}
@@ -1025,7 +1025,7 @@ export function AdminExamManagementPage() {
                                   [q.id]: builtTiles.filter((_, i) => i !== tIdx),
                                 })
                               }
-                              className="rounded-lg border border-[#7956CF] bg-white px-2.5 py-1 text-xs font-bold text-[#7956CF]"
+                              className="rounded-lg   bg-white px-2.5 py-1 text-xs font-bold text-[#000000]"
                             >
                               {tile}
                             </button>
@@ -1042,7 +1042,7 @@ export function AdminExamManagementPage() {
                                   [q.id]: [...builtTiles, tile],
                                 })
                               }
-                              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 shadow-2xs hover:border-[#7956CF]"
+                              className="rounded-lg  -slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 shadow-[4px_4px_0_#0A0A0A] hover:"
                             >
                               {tile}
                             </button>
@@ -1056,10 +1056,10 @@ export function AdminExamManagementPage() {
                         {q.pairs.map((pair, pIdx) => (
                           <div
                             key={pIdx}
-                            className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold"
+                            className="flex items-center justify-between rounded-xl  -slate-200 bg-slate-50 px-3 py-2 text-xs font-bold"
                           >
                             <span className="text-[#11183C]">{pair.left}</span>
-                            <span className="text-[#7956CF]">{pair.right}</span>
+                            <span className="text-[#000000]">{pair.right}</span>
                           </div>
                         ))}
                       </div>
@@ -1075,10 +1075,10 @@ export function AdminExamManagementPage() {
                               setPreviewSelected({ ...previewSelected, [q.id]: val });
                               setPreviewChecked({ ...previewChecked, [q.id]: false });
                             }}
-                            className={`rounded-xl border-2 py-2 text-xs font-bold ${
+                            className={`rounded-xl -2 py-2 text-xs font-bold ${
                               picked === val
-                                ? 'border-[#7956CF] bg-[#F5F0FF] text-[#7956CF]'
-                                : 'border-slate-200 bg-white text-slate-700'
+                                ? ' bg-[#F6FDE8] text-[#000000]'
+                                : '-slate-200 bg-white text-slate-700'
                             }`}
                           >
                             {val ? 'True' : 'False'}

@@ -22,22 +22,24 @@ export function StudentLayout() {
 
   const navLinkClass = (active: boolean) =>
     active
-      ? 'rounded-full bg-[#3B5BDB] px-4 py-1.5 text-white shadow-xs transition-all'
-      : 'rounded-full px-4 py-1.5 text-slate-600 transition-colors hover:text-slate-950';
+      ? 'rounded-full bg-[#ADFF2F] px-4 py-1.5 font-bold text-black shadow-[4px_4px_0_#0A0A0A] transition-all'
+      : 'rounded-full px-4 py-1.5 text-neutral-600 transition-colors hover:text-black';
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#E8EEF7] text-[#0F172A] antialiased">
+    <div
+      className={`flex min-h-screen flex-col antialiased ${
+        isHome ? 'bg-[#F6FDE8] text-black' : 'bg-white text-black'
+      }`}
+    >
       <header className="sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
-        <div className="mx-auto flex max-w-[1520px] items-center justify-between rounded-full border border-white/60 bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur-md sm:px-6">
+        <div className="mx-auto flex max-w-[1520px] items-center justify-between rounded-full  -white/60 bg-white/90 px-4 py-2.5 shadow-[4px_4px_0_#0A0A0A] backdrop-blur-md sm:px-6">
           <Link to="/" className="flex items-center gap-2">
             <img
-              src="/images/knowmili-k-logo.png"
+              src="/images/knowmili-logo.jpg"
               alt="Knowmili"
-              className="h-8 w-8 object-contain"
+              className="h-8 w-8 rounded-full object-cover"
             />
-            <span className="text-base font-extrabold tracking-tight text-slate-900">
-              Knowmili
-            </span>
+            <span className="text-base font-extrabold tracking-tight text-slate-900">Knowmili</span>
           </Link>
 
           <nav className="hidden items-center gap-1 rounded-full bg-[#F1F5F9] p-1 text-xs font-semibold lg:flex">
@@ -73,36 +75,36 @@ export function StudentLayout() {
                 <button
                   type="button"
                   onClick={() => setMenuOpen((open) => !open)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-purple-200 bg-[#FAF8FF] py-1.5 pr-3 pl-2 text-sm font-bold text-[#11183C] shadow-2xs transition hover:border-[#6C2BD9] hover:bg-[#F3ECFF]"
+                  className="inline-flex items-center gap-2 rounded-xl  -black/15 bg-[#F6FDE8] py-1.5 pr-3 pl-2 text-sm font-bold text-[#11183C] shadow-[4px_4px_0_#0A0A0A] transition hover: hover:bg-[#F6FDE8]"
                 >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#6C2BD9] to-[#0B5FFF] text-[11px] font-extrabold text-white">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#000000] to-[#0B5FFF] text-[11px] font-extrabold text-white">
                     {initials || 'U'}
                   </span>
                   <span>Hello, {user.displayName}</span>
-                  <ChevronDown className="h-4 w-4 text-[#6C2BD9]" />
+                  <ChevronDown className="h-4 w-4 text-[#000000]" />
                 </button>
 
                 {menuOpen && (
-                  <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-purple-100 bg-white p-1.5 shadow-xl shadow-purple-900/10">
+                  <div className="absolute right-0 mt-2 w-52 rounded-2xl  -black/10 bg-white p-1.5 shadow-xl shadow-black/10">
                     <Link
                       to={`/${user.id}/dashboard`}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#11183C] hover:bg-[#F5F0FF] hover:text-[#6C2BD9]"
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#11183C] hover:bg-[#F6FDE8] hover:text-[#000000]"
                     >
-                      <LayoutDashboard className="h-4 w-4 text-[#6C2BD9]" />
+                      <LayoutDashboard className="h-4 w-4 text-[#000000]" />
                       <span>My Dashboard</span>
                     </Link>
 
                     <Link
                       to={`/${user.id}/dashboard/settings`}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#11183C] hover:bg-[#F5F0FF] hover:text-[#6C2BD9]"
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#11183C] hover:bg-[#F6FDE8] hover:text-[#000000]"
                     >
                       <Settings className="h-4 w-4 text-[#5A6282]" />
                       <span>Settings</span>
                     </Link>
 
-                    <div className="my-1 border-t border-slate-100" />
+                    <div className="my-1 -t -slate-100" />
 
                     <button
                       type="button"
@@ -125,7 +127,7 @@ export function StudentLayout() {
                   variant="outline"
                   size="sm"
                   asChild
-                  className="rounded-xl border-slate-200 bg-white px-4 font-semibold text-[#11183C] hover:bg-slate-50"
+                  className="rounded-xl -slate-200 bg-white px-4 font-semibold text-[#11183C] hover:bg-slate-50"
                 >
                   <Link to="/login">Log In</Link>
                 </Button>
@@ -133,7 +135,7 @@ export function StudentLayout() {
                 <Button
                   size="sm"
                   asChild
-                  className="hidden rounded-full bg-[#3B5BDB] px-5 font-semibold text-white shadow-sm shadow-blue-500/20 hover:bg-[#2F4AC0] sm:inline-flex"
+                  className="hidden rounded-full bg-black px-5 font-semibold text-[#ADFF2F] shadow-[4px_4px_0_#0A0A0A] transition hover:bg-neutral-900 sm:inline-flex"
                 >
                   <Link to="/register">Get Started Free</Link>
                 </Button>
@@ -152,13 +154,9 @@ export function StudentLayout() {
         </div>
 
         {mobileNavOpen && (
-          <div className="mx-auto mt-2 max-w-[1520px] rounded-3xl border border-white/60 bg-white/95 p-3 shadow-lg backdrop-blur-md lg:hidden">
+          <div className="mx-auto mt-2 max-w-[1520px] rounded-3xl  -white/60 bg-white/95 p-3 shadow-lg backdrop-blur-md lg:hidden">
             <nav className="flex flex-col gap-1 text-xs font-semibold">
-              <Link
-                to="/"
-                onClick={() => setMobileNavOpen(false)}
-                className={navLinkClass(isHome)}
-              >
+              <Link to="/" onClick={() => setMobileNavOpen(false)} className={navLinkClass(isHome)}>
                 Home
               </Link>
               <Link

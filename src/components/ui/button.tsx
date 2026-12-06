@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: 'bg-blue-600 text-white hover:bg-blue-700',
-        outline: 'border border-slate-300 bg-white hover:bg-slate-100 text-slate-900',
+        outline: ' -slate-300 bg-white hover:bg-slate-100 text-slate-900',
         ghost: 'hover:bg-slate-100 text-slate-900',
       },
       size: {

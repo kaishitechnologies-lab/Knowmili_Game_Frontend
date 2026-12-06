@@ -83,14 +83,14 @@ export function AdminRolesPermissionsPage() {
       </div>
 
       {savedRole && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-bold text-[#2E7D1B]">
+        <div className="flex items-center gap-2 rounded-2xl  -emerald-200 bg-emerald-50 px-4 py-3 text-xs font-bold text-[#2E7D1B]">
           <CheckCircle2 className="h-4 w-4" />
           <span>Saved permissions for {savedRole}!</span>
         </div>
       )}
 
       {isLoading ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-xs text-slate-500">
+        <div className="rounded-2xl  -slate-200 bg-white p-10 text-center text-xs text-slate-500">
           Loading role policies...
         </div>
       ) : (
@@ -100,14 +100,14 @@ export function AdminRolesPermissionsPage() {
             return (
               <div
                 key={policy.role}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4"
+                className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4"
               >
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 -b -slate-100 pb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <ShieldCheck className="h-4 w-4 text-[#7956CF]" />
+                      <ShieldCheck className="h-4 w-4 text-[#000000]" />
                       <h2 className="text-base font-extrabold text-[#11183C]">{policy.label}</h2>
-                      <span className="rounded-full bg-[#EFE7FF] px-2.5 py-0.5 text-[11px] font-bold text-[#7956CF]">
+                      <span className="rounded-full bg-[#ADFF2F] px-2.5 py-0.5 text-[11px] font-bold text-[#000000]">
                         {policy.role}
                       </span>
                     </div>
@@ -120,7 +120,7 @@ export function AdminRolesPermissionsPage() {
                     type="button"
                     onClick={() => saveMutation.mutate(policy)}
                     disabled={saveMutation.isPending}
-                    className="h-9 rounded-xl bg-[#7956CF] text-xs font-bold text-white hover:bg-[#6844BF]"
+                    className="h-9 rounded-xl bg-[#000000] text-xs font-bold text-white hover:bg-[#6844BF]"
                   >
                     <Save className="mr-1.5 h-3.5 w-3.5" />
                     Save {policy.role}
@@ -133,10 +133,10 @@ export function AdminRolesPermissionsPage() {
                     return (
                       <label
                         key={perm.key}
-                        className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                        className={`flex cursor-pointer items-center gap-2 rounded-xl  px-3 py-2 text-xs font-semibold transition ${
                           checked
-                            ? 'border-[#7956CF] bg-[#F5F0FF] text-[#11183C]'
-                            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                            ? ' bg-[#F6FDE8] text-[#11183C]'
+                            : '-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                         }`}
                       >
                         <input
@@ -145,7 +145,7 @@ export function AdminRolesPermissionsPage() {
                           onChange={() =>
                             togglePermission(policy.role, policy.permissions ?? [], perm.key)
                           }
-                          className="h-4 w-4 accent-[#7956CF]"
+                          className="h-4 w-4 accent-[#000000]"
                         />
                         <span>{perm.label}</span>
                       </label>

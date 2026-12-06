@@ -33,11 +33,11 @@ describe('Independent Student, Auth, Dashboard, Game Player, Guide and Admin Rou
       </MemoryRouter>,
     );
 
-    expect(screen.getByText('Start Learning Free')).toBeInTheDocument();
+    expect(screen.getByText('Start exploring')).toBeInTheDocument();
     expect(screen.queryByText('Learn • Practice • Pass')).not.toBeInTheDocument();
     expect(screen.queryByText('Watch Demo')).not.toBeInTheDocument();
-    expect(screen.getByAltText('Knowmili Learn')).toBeInTheDocument();
-    expect(screen.getByText('Japanese Language N5')).toBeInTheDocument();
+    expect(screen.getAllByAltText('Knowmili').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Japanese Language N5').length).toBeGreaterThan(0);
     expect(screen.getByText('Japanese Language N4')).toBeInTheDocument();
     expect(screen.getByText('Japan SSW Categories')).toBeInTheDocument();
     expect(screen.getByText('JFT')).toBeInTheDocument();
@@ -93,7 +93,7 @@ describe('Independent Student, Auth, Dashboard, Game Player, Guide and Admin Rou
 
     expect(screen.getByText('Japan')).toBeInTheDocument();
     expect(screen.getByText('Open')).toBeInTheDocument();
-    expect(screen.getAllByText('Locked').length).toBeGreaterThanOrEqual(4);
+    expect(screen.getByText('KR').closest('button')).toBeDisabled();
   });
 
   it('renders a blank page automatically for unbuilt custom category routes when signed in', () => {
@@ -133,10 +133,9 @@ describe('Independent Student, Auth, Dashboard, Game Player, Guide and Admin Rou
       </MemoryRouter>,
     );
     expect(screen.getByText('Welcome back')).toBeInTheDocument();
-    expect(loginRender.container.querySelectorAll('img')).toHaveLength(0);
     loginRender.unmount();
 
-    const registerRender = render(
+    render(
       <MemoryRouter initialEntries={['/register']}>
         <Routes>
           <Route path="/register" element={<RegisterPage />} />
@@ -144,21 +143,34 @@ describe('Independent Student, Auth, Dashboard, Game Player, Guide and Admin Rou
       </MemoryRouter>,
     );
     expect(screen.getByText('Create your free account')).toBeInTheDocument();
-    expect(registerRender.container.querySelectorAll('img')).toHaveLength(0);
+    // mascot gif is rendered in AuthShell
   });
 
   it('renders user dashboard, game player, and learning guide', () => {
-    const dash = render(
-      <MemoryRouter initialEntries={['/dashboard']}>
-        <Routes>
-          <Route path="/dashboard" element={<DashboardLayout />}>
-            <Route index element={<UserDashboardPage />} />
-          </Route>
-        </Routes>
-      </MemoryRouter>,
+    useAuthStore.getState().setSession(
+      {
+        id: 'user-1',
+        email: 'john.doe@example.com',
+        displayName: 'John Doe',
+        role: 'STUDENT',
+        targetTrack: 'JLPT_N5',
+        locale: 'en',
+      },
+      'test-token',
     );
-    expect(screen.getByText("Let's Continue Your Japanese Learning Journey!")).toBeInTheDocument();
-    expect(dash.container.querySelectorAll('img')).toHaveLength(1);
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const dash = render(
+      <QueryClientProvider client={qc}>
+        <MemoryRouter initialEntries={['/dashboard']}>
+          <Routes>
+            <Route path="/dashboard" element={<DashboardLayout />}>
+              <Route index element={<UserDashboardPage />} />
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    expect(screen.getByText(/What are your plans for today\?/i)).toBeInTheDocument();
     dash.unmount();
 
     const play = render(
@@ -184,6 +196,17 @@ describe('Independent Student, Auth, Dashboard, Game Player, Guide and Admin Rou
   });
 
   it('renders gamified /:userId/dashboard/guide inside DashboardLayout without images', () => {
+    useAuthStore.getState().setSession(
+      {
+        id: 'userID',
+        email: 'john.doe@example.com',
+        displayName: 'John Doe',
+        role: 'STUDENT',
+        targetTrack: 'JLPT_N5',
+        locale: 'en',
+      },
+      'test-token',
+    );
     const { container } = render(
       <MemoryRouter initialEntries={['/userID/dashboard/guide']}>
         <Routes>
@@ -197,10 +220,21 @@ describe('Independent Student, Auth, Dashboard, Game Player, Guide and Admin Rou
     expect(screen.getByText('Essential Japanese & SSW Basics')).toBeInTheDocument();
     expect(screen.getByText('Daily Quests')).toBeInTheDocument();
     expect(screen.getByText('START')).toBeInTheDocument();
-    expect(container.querySelectorAll('img')).toHaveLength(1);
+    expect(container.querySelectorAll('img')).toHaveLength(2);
   });
 
   it('renders admin studio under AdminLayout', () => {
+    useAuthStore.getState().setSession(
+      {
+        id: 'admin-1',
+        email: 'admin@knowmili.com',
+        displayName: 'Admin',
+        role: 'ADMIN',
+        targetTrack: 'JLPT_N5',
+        locale: 'en',
+      },
+      'admin-token',
+    );
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
       <QueryClientProvider client={qc}>

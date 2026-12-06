@@ -88,7 +88,7 @@ export function AdminHomePage() {
               <Link
                 key={action.label}
                 to={action.to}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-2xs transition hover:border-[#7956CF] hover:text-[#7956CF]"
+                className="inline-flex items-center gap-1.5 rounded-xl  -slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-[4px_4px_0_#0A0A0A] transition hover: hover:text-[#000000]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <Icon className="h-3.5 w-3.5" />
@@ -100,7 +100,7 @@ export function AdminHomePage() {
       </div>
 
       {isError && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs font-semibold text-[#EA596F]">
+        <div className="rounded-2xl  -rose-200 bg-rose-50 p-4 text-xs font-semibold text-[#EA596F]">
           Unable to load live statistics from backend (`/api/v1/admin/overview`). Ensure the API
           server is running.
         </div>
@@ -113,11 +113,11 @@ export function AdminHomePage() {
           return (
             <div
               key={kpi.label}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"
+              className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A]"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-500">{kpi.label}</span>
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F5F0FF] text-[#7956CF]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F6FDE8] text-[#000000]">
                   <Icon className="h-4 w-4" />
                 </div>
               </div>
@@ -131,7 +131,7 @@ export function AdminHomePage() {
 
       {/* Publishing Workflow & Recent Activity */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs lg:col-span-5">
+        <div className="rounded-2xl  -slate-200 bg-white p-6 shadow-[4px_4px_0_#0A0A0A] lg:col-span-5">
           <h2 className="text-sm font-extrabold text-slate-900">
             Immutable Versioned Publishing Workflow
           </h2>
@@ -142,7 +142,7 @@ export function AdminHomePage() {
             {['DRAFT', 'IN_REVIEW', 'APPROVED', 'PUBLISHED', 'ARCHIVED'].map((state) => (
               <span
                 key={state}
-                className="rounded-full border border-purple-200 bg-[#F5F0FF] px-3 py-1 text-[11px] font-bold text-[#7956CF]"
+                className="rounded-full  -black/15 bg-[#F6FDE8] px-3 py-1 text-[11px] font-bold text-[#000000]"
               >
                 {state}
               </span>
@@ -150,7 +150,7 @@ export function AdminHomePage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs lg:col-span-7">
+        <div className="rounded-2xl  -slate-200 bg-white p-6 shadow-[4px_4px_0_#0A0A0A] lg:col-span-7">
           <h2 className="text-sm font-extrabold text-slate-900">Recent Admin Activities</h2>
           {!data?.recentActivities?.length ? (
             <p className="mt-4 text-xs text-slate-500">

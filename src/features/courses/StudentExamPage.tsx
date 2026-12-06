@@ -125,8 +125,8 @@ function TheoryDocumentCard({
   const hasContent = theory && (theory.title || theory.summary || (theory.blocks?.length ?? 0) > 0);
   if (!hasContent) {
     return (
-      <div className="rounded-2xl border border-purple-200 bg-[#FAF8FF] p-5 space-y-2">
-        <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#7956CF]">
+      <div className="rounded-2xl  -black/15 bg-[#F6FDE8] p-5 space-y-2">
+        <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#000000]">
           <BookOpen className="h-3.5 w-3.5" />
           Theory Guide
         </div>
@@ -138,9 +138,9 @@ function TheoryDocumentCard({
   }
 
   return (
-    <div className="rounded-2xl border border-purple-200 bg-[#FAF8FF] p-5 space-y-4">
+    <div className="rounded-2xl  -black/15 bg-[#F6FDE8] p-5 space-y-4">
       <div>
-        <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#7956CF]">
+        <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#000000]">
           <BookOpen className="h-3.5 w-3.5" />
           Theory Guide
         </div>
@@ -167,11 +167,8 @@ function TheoryDocumentCard({
         }
         if (block.type === 'callout') {
           return (
-            <div
-              key={block.id}
-              className="rounded-xl border border-purple-200 bg-white p-3 space-y-1"
-            >
-              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#7956CF]">
+            <div key={block.id} className="rounded-xl  -black/15 bg-white p-3 space-y-1">
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#000000]">
                 {block.label || 'Note'}
               </p>
               <p className="whitespace-pre-line text-xs text-[#11183C]">{block.text}</p>
@@ -183,9 +180,9 @@ function TheoryDocumentCard({
             {block.title && (
               <h4 className="text-xs font-extrabold text-[#11183C]">{block.title}</h4>
             )}
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <div className="overflow-x-auto rounded-xl  -slate-200 bg-white">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#EFE7FF] text-[#11183C]">
+                <thead className="bg-[#ADFF2F] text-[#11183C]">
                   <tr>
                     {block.headers.map((h, i) => (
                       <th key={i} className="px-3 py-2 font-extrabold">
@@ -469,7 +466,7 @@ export function StudentExamPage() {
         </p>
         <Link
           to="/courses"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#7956CF] px-4 py-2 text-xs font-bold text-white"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#000000] px-4 py-2 text-xs font-bold text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Courses
@@ -486,7 +483,7 @@ export function StudentExamPage() {
       : 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#F5F0FF] via-white to-white py-10 px-4">
+    <div className="min-h-screen bg-gradient-to-b from-[#F6FDE8] via-white to-white py-10 px-4">
       <div className="mx-auto max-w-3xl space-y-6">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -496,7 +493,7 @@ export function StudentExamPage() {
                 ? `/${storageUserId}${activeLevel.categoryPageRoute}`
                 : `/${storageUserId}/courses`
             }
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7956CF] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#000000] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to {activeLevel?.subCategoryTitle || 'Sub-Categories'}
@@ -531,10 +528,10 @@ export function StudentExamPage() {
                 }
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
                   idx === activeLevelIdx
-                    ? 'bg-[#7956CF] text-white shadow-xs'
+                    ? 'bg-[#000000] text-white shadow-[4px_4px_0_#0A0A0A]'
                     : isUnlocked
-                      ? 'border border-slate-200 bg-white text-slate-700 hover:border-[#7956CF]'
-                      : 'cursor-not-allowed border border-slate-200 bg-slate-100 text-slate-400'
+                      ? ' -slate-200 bg-white text-slate-700 hover:'
+                      : 'cursor-not-allowed  -slate-200 bg-slate-100 text-slate-400'
                 }`}
               >
                 {!isUnlocked ? (
@@ -552,7 +549,7 @@ export function StudentExamPage() {
 
         {/* Phase Banner */}
         {!levelCompleted && phase === 'theory_review' && (
-          <div className="flex items-center gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-800">
+          <div className="flex items-center gap-2.5 rounded-2xl  -amber-200 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-800">
             <BookOpen className="h-4 w-4 shrink-0" />
             <span>
               Guided Theory Review ({activeQuestions.length} missed question
@@ -563,7 +560,7 @@ export function StudentExamPage() {
         )}
 
         {!levelCompleted && phase === 'blind_retry' && (
-          <div className="flex items-center gap-2.5 rounded-2xl border border-purple-200 bg-[#EFE7FF] px-4 py-3 text-xs font-bold text-[#6844BF]">
+          <div className="flex items-center gap-2.5 rounded-2xl  -black/15 bg-[#ADFF2F] px-4 py-3 text-xs font-bold text-[#6844BF]">
             <RotateCcw className="h-4 w-4 shrink-0" />
             <span>
               Final Mastery Check (No Theory) — Answer all {activeQuestions.length} question
@@ -582,7 +579,7 @@ export function StudentExamPage() {
         </div>
 
         {levelCompleted ? (
-          <div className="rounded-3xl border border-emerald-200 bg-white p-8 text-center shadow-sm space-y-4">
+          <div className="rounded-3xl  -emerald-200 bg-white p-8 text-center shadow-[4px_4px_0_#0A0A0A] space-y-4">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-[#58CC02]">
               <Trophy className="h-8 w-8" />
             </div>
@@ -605,7 +602,7 @@ export function StudentExamPage() {
             </div>
           </div>
         ) : currentQ ? (
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="rounded-3xl  -slate-200 bg-white p-6 sm:p-8 shadow-[4px_4px_0_#0A0A0A] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-400">
               <span>
                 {phase === 'main'
@@ -624,7 +621,7 @@ export function StudentExamPage() {
                     <button
                       type="button"
                       onClick={() => setShowTheory((prev) => !prev)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#7956CF]/30 bg-[#F5F0FF] px-3 py-1 text-xs font-extrabold text-[#7956CF] hover:bg-[#EFE7FF]"
+                      className="inline-flex items-center gap-1.5 rounded-full  /30 bg-[#F6FDE8] px-3 py-1 text-xs font-extrabold text-[#000000] hover:bg-[#ADFF2F]"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
                       {showTheory ? 'Hide Theory' : 'View Theory'}
@@ -644,7 +641,7 @@ export function StudentExamPage() {
                   <Button
                     type="button"
                     onClick={() => setGuidedStep('answer')}
-                    className="rounded-xl bg-[#7956CF] px-6 text-xs font-extrabold uppercase text-white hover:bg-[#6844BF]"
+                    className="rounded-xl bg-[#000000] px-6 text-xs font-extrabold uppercase text-white hover:bg-[#6844BF]"
                   >
                     Let&apos;s do the question &rarr;
                   </Button>
@@ -659,7 +656,7 @@ export function StudentExamPage() {
                 <h2 className="text-xl font-extrabold text-[#11183C]">{currentQ.prompt}</h2>
 
                 {currentQ.japaneseText && (
-                  <div className="rounded-2xl bg-[#FAF8FF] border border-purple-100 px-5 py-4 text-lg font-bold text-[#11183C]">
+                  <div className="rounded-2xl bg-[#F6FDE8]  -black/10 px-5 py-4 text-lg font-bold text-[#11183C]">
                     {currentQ.japaneseText}
                   </div>
                 )}
@@ -668,7 +665,7 @@ export function StudentExamPage() {
                   <button
                     type="button"
                     onClick={() => speakJapanese(currentQ.audioText || currentQ.japaneseText || '')}
-                    className="inline-flex items-center gap-2 rounded-2xl border-2 border-[#1CB0F6] bg-[#E8F7FF] px-5 py-3 text-sm font-extrabold text-[#0B5FFF]"
+                    className="inline-flex items-center gap-2 rounded-2xl -2 -[#1CB0F6] bg-[#E8F7FF] px-5 py-3 text-sm font-extrabold text-[#0B5FFF]"
                   >
                     <Headphones className="h-5 w-5" />
                     <Volume2 className="h-4 w-4" />
@@ -686,10 +683,10 @@ export function StudentExamPage() {
                         type="button"
                         disabled={checkedResult !== null}
                         onClick={() => setSelectedOption(idx)}
-                        className={`rounded-2xl border-2 p-4 text-left text-sm font-bold transition ${
+                        className={`rounded-2xl -2 p-4 text-left text-sm font-bold transition ${
                           selectedOption === idx
-                            ? 'border-[#7956CF] bg-[#F5F0FF] text-[#7956CF]'
-                            : 'border-slate-200 bg-white text-[#11183C] hover:border-slate-300'
+                            ? ' bg-[#F6FDE8] text-[#000000]'
+                            : '-slate-200 bg-white text-[#11183C] hover:-slate-300'
                         }`}
                       >
                         {opt}
@@ -700,14 +697,14 @@ export function StudentExamPage() {
 
                 {currentQ.structure === 'SENTENCE_BUILDER' && (
                   <div className="space-y-4">
-                    <div className="min-h-14 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-3 flex flex-wrap gap-2">
+                    <div className="min-h-14 rounded-2xl -2 -dashed -slate-300 bg-slate-50 p-3 flex flex-wrap gap-2">
                       {pickedTiles.map((tile, idx) => (
                         <button
                           key={`${tile}-${idx}`}
                           type="button"
                           disabled={checkedResult !== null}
                           onClick={() => setPickedTiles(pickedTiles.filter((_, i) => i !== idx))}
-                          className="rounded-xl border border-[#7956CF] bg-white px-3 py-1.5 text-sm font-bold text-[#7956CF]"
+                          className="rounded-xl   bg-white px-3 py-1.5 text-sm font-bold text-[#000000]"
                         >
                           {tile}
                         </button>
@@ -720,7 +717,7 @@ export function StudentExamPage() {
                           type="button"
                           disabled={checkedResult !== null}
                           onClick={() => setPickedTiles([...pickedTiles, tile])}
-                          className="rounded-xl border-2 border-slate-200 bg-white px-3.5 py-2 text-sm font-bold text-[#11183C] hover:border-[#7956CF]"
+                          className="rounded-xl -2 -slate-200 bg-white px-3.5 py-2 text-sm font-bold text-[#11183C] hover:"
                         >
                           {tile}
                         </button>
@@ -733,7 +730,7 @@ export function StudentExamPage() {
                   <div className="space-y-2.5">
                     {shuffledPairs.map((pair, idx) => (
                       <div key={idx} className="grid grid-cols-2 gap-3 items-center">
-                        <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-bold text-[#11183C]">
+                        <div className="rounded-xl  -slate-200 bg-slate-50 px-4 py-2.5 text-sm font-bold text-[#11183C]">
                           {pair.left}
                         </div>
                         <select
@@ -742,7 +739,7 @@ export function StudentExamPage() {
                           onChange={(e) =>
                             setMatchedPairs({ ...matchedPairs, [idx]: e.target.value })
                           }
-                          className="h-10 rounded-xl border border-slate-200 px-3 text-sm font-semibold"
+                          className="h-10 rounded-xl  -slate-200 px-3 text-sm font-semibold"
                         >
                           <option value="">-- Match meaning --</option>
                           {rightOptions.map((opt) => (
@@ -764,10 +761,10 @@ export function StudentExamPage() {
                         type="button"
                         disabled={checkedResult !== null}
                         onClick={() => setSelectedOption(val)}
-                        className={`rounded-2xl border-2 py-4 text-sm font-extrabold ${
+                        className={`rounded-2xl -2 py-4 text-sm font-extrabold ${
                           selectedOption === val
-                            ? 'border-[#7956CF] bg-[#F5F0FF] text-[#7956CF]'
-                            : 'border-slate-200 bg-white text-[#11183C]'
+                            ? ' bg-[#F6FDE8] text-[#000000]'
+                            : '-slate-200 bg-white text-[#11183C]'
                         }`}
                       >
                         {val ? 'True' : 'False'}
@@ -812,7 +809,7 @@ export function StudentExamPage() {
                     <Button
                       type="button"
                       onClick={handleNext}
-                      className="rounded-xl bg-[#7956CF] px-6 text-xs font-extrabold uppercase text-white hover:bg-[#6844BF]"
+                      className="rounded-xl bg-[#000000] px-6 text-xs font-extrabold uppercase text-white hover:bg-[#6844BF]"
                     >
                       Continue &rarr;
                     </Button>

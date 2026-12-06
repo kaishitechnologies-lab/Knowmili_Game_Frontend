@@ -32,8 +32,8 @@ export function AdminMediaPage({
         {MEDIA_TYPES.map((mt) => {
           const Icon = mt.Icon;
           return (
-            <div key={mt.label} className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F0FF] text-[#7956CF]">
+            <div key={mt.label} className="rounded-2xl  -slate-200 bg-white p-5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F6FDE8] text-[#000000]">
                 <Icon className="h-5 w-5" />
               </div>
               <h2 className="mt-3 text-sm font-extrabold text-slate-900">{mt.label}</h2>

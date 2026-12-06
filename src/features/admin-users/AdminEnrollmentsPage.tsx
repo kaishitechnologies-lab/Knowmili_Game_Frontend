@@ -64,19 +64,19 @@ export function AdminEnrollmentsPage() {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+      <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
         <div className="relative max-w-md">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by student name, email, or course..."
-            className="h-9 w-full rounded-xl border border-slate-200 pr-3 pl-9 text-xs"
+            className="h-9 w-full rounded-xl  -slate-200 pr-3 pl-9 text-xs"
           />
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+      <div className="overflow-x-auto rounded-2xl  -slate-200 bg-white shadow-[4px_4px_0_#0A0A0A]">
         {isLoading ? (
           <div className="p-10 text-center text-xs text-slate-500">Loading enrollments...</div>
         ) : filtered.length === 0 ? (
@@ -85,7 +85,7 @@ export function AdminEnrollmentsPage() {
           </div>
         ) : (
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+            <thead className="-b -slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="px-4 py-3">Student</th>
                 <th className="px-4 py-3">Course / Sub-Category</th>
@@ -124,7 +124,7 @@ export function AdminEnrollmentsPage() {
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#EFE7FF] px-2.5 py-0.5 text-[11px] font-bold text-[#7956CF]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#ADFF2F] px-2.5 py-0.5 text-[11px] font-bold text-[#000000]">
                         <Trophy className="h-3 w-3" />
                         Level {item.lastLevelNumber}
                       </span>
@@ -140,7 +140,7 @@ export function AdminEnrollmentsPage() {
                         type="button"
                         onClick={() => resetMutation.mutate(item.id)}
                         disabled={resetMutation.isPending}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100"
+                        className="inline-flex items-center gap-1 rounded-lg  -slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100"
                       >
                         <RotateCcw className="h-3 w-3" />
                         Reset

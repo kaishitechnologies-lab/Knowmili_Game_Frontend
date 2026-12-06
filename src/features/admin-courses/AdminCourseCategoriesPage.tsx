@@ -22,7 +22,7 @@ const COLOR_PRESETS = [
   { name: 'Emerald Green', hex: '#63BF47' },
   { name: 'Amber Gold', hex: '#F59E0B' },
   { name: 'Coral Red', hex: '#EA596F' },
-  { name: 'Knowmili Purple', hex: '#7956CF' },
+  { name: 'Knowmili Purple', hex: '#000000' },
   { name: 'Electric Blue', hex: '#0B5FFF' },
   { name: 'Vibrant Orange', hex: '#FF7A00' },
 ] as const;
@@ -52,7 +52,7 @@ function CategoryCardVisual({
 }) {
   return (
     <div
-      className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md"
+      className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] transition hover:-translate-y-0.5 hover:shadow-md"
       style={{ borderTopWidth: '4px', borderTopColor: card.accentColor }}
     >
       <div>
@@ -74,7 +74,7 @@ function CategoryCardVisual({
         </p>
       </div>
 
-      <div className="mt-5 inline-flex items-center text-sm font-bold text-[#7956CF]">
+      <div className="mt-5 inline-flex items-center text-sm font-bold text-[#000000]">
         <span>{card.ctaText || 'Start Course'}</span>
         <ArrowRight className="ml-1.5 h-4 w-4" />
       </div>
@@ -176,10 +176,10 @@ export function AdminCourseCategoriesPage() {
             e.preventDefault();
             saveMutation.mutate();
           }}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:col-span-7"
+          className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-7"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               {editingId ? 'Edit Category Card' : 'Create Category Card'}
             </h2>
             {editingId && (
@@ -204,7 +204,7 @@ export function AdminCourseCategoriesPage() {
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
                 placeholder="e.g. JLPT N3"
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
             <div>
@@ -214,7 +214,7 @@ export function AdminCourseCategoriesPage() {
                 value={form.badgeLabel}
                 onChange={(e) => setForm({ ...form, badgeLabel: e.target.value })}
                 placeholder="e.g. Intermediate"
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
           </div>
@@ -227,7 +227,7 @@ export function AdminCourseCategoriesPage() {
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               placeholder="e.g. 650+ Kanji, everyday reading & natural listening"
-              className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs"
+              className="mt-1 w-full rounded-xl  -slate-200 p-3 text-xs"
             />
           </div>
 
@@ -239,7 +239,7 @@ export function AdminCourseCategoriesPage() {
                 value={form.ctaText}
                 onChange={(e) => setForm({ ...form, ctaText: e.target.value })}
                 placeholder="e.g. Start JLPT N3"
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
             </div>
             <div>
@@ -248,7 +248,7 @@ export function AdminCourseCategoriesPage() {
                 value={form.ctaLink}
                 onChange={(e) => setForm({ ...form, ctaLink: e.target.value })}
                 placeholder="/jlpt-n3"
-                className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs"
+                className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs"
               />
               <p className="mt-1 text-[10px] text-slate-400">
                 New routes automatically open as a blank page if not yet built.
@@ -259,7 +259,7 @@ export function AdminCourseCategoriesPage() {
           {/* Color Picker */}
           <div>
             <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-              <Palette className="h-3.5 w-3.5 text-[#7956CF]" />
+              <Palette className="h-3.5 w-3.5 text-[#000000]" />
               <span>Card Accent &amp; Badge Color</span>
             </label>
             <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -269,10 +269,10 @@ export function AdminCourseCategoriesPage() {
                   type="button"
                   onClick={() => setForm({ ...form, accentColor: preset.hex })}
                   title={preset.name}
-                  className={`h-8 w-8 rounded-full border-2 transition ${
+                  className={`h-8 w-8 rounded-full -2 transition ${
                     form.accentColor.toLowerCase() === preset.hex.toLowerCase()
-                      ? 'scale-110 border-slate-900 ring-2 ring-purple-200'
-                      : 'border-white shadow-xs'
+                      ? 'scale-110 -slate-900 ring-2 ring-purple-200'
+                      : '-white shadow-[4px_4px_0_#0A0A0A]'
                   }`}
                   style={{ backgroundColor: preset.hex }}
                 />
@@ -282,7 +282,7 @@ export function AdminCourseCategoriesPage() {
                 value={form.accentColor}
                 onChange={(e) => setForm({ ...form, accentColor: e.target.value })}
                 aria-label="Custom color"
-                className="h-8 w-10 cursor-pointer rounded-lg border border-slate-200 bg-white p-0.5"
+                className="h-8 w-10 cursor-pointer rounded-lg  -slate-200 bg-white p-0.5"
               />
               <span className="text-xs font-mono font-semibold text-slate-500">
                 {form.accentColor}
@@ -294,7 +294,7 @@ export function AdminCourseCategoriesPage() {
             <select
               value={form.countryCode}
               onChange={(e) => setForm({ ...form, countryCode: e.target.value })}
-              className="h-10 rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+              className="h-10 rounded-xl  -slate-200 px-3 text-xs font-semibold"
             >
               {countries.length > 0 ? (
                 countries.map((c) => (
@@ -314,7 +314,7 @@ export function AdminCourseCategoriesPage() {
             <select
               value={form.status}
               onChange={(e) => setForm({ ...form, status: e.target.value })}
-              className="h-10 rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+              className="h-10 rounded-xl  -slate-200 px-3 text-xs font-semibold"
             >
               <option value="PUBLISHED">PUBLISHED</option>
               <option value="DRAFT">DRAFT</option>
@@ -323,7 +323,7 @@ export function AdminCourseCategoriesPage() {
             <Button
               type="submit"
               disabled={saveMutation.isPending}
-              className="h-10 rounded-xl bg-[#7956CF] text-xs font-bold text-white hover:bg-[#6844BF]"
+              className="h-10 rounded-xl bg-[#000000] text-xs font-bold text-white hover:bg-[#6844BF]"
             >
               <Plus className="mr-1.5 h-4 w-4" />
               {saveMutation.isPending ? 'Saving...' : editingId ? 'Update Card' : 'Add Card'}
@@ -332,8 +332,8 @@ export function AdminCourseCategoriesPage() {
         </form>
 
         {/* Live Card Preview */}
-        <div className="flex flex-col justify-center rounded-2xl border border-purple-100 bg-[#FAF8FF] p-6 lg:col-span-5">
-          <p className="mb-3 text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+        <div className="flex flex-col justify-center rounded-2xl  -black/10 bg-[#F6FDE8] p-6 lg:col-span-5">
+          <p className="mb-3 text-xs font-extrabold uppercase tracking-wider text-[#000000]">
             Live Card Preview
           </p>
           <CategoryCardVisual card={form} />
@@ -349,7 +349,7 @@ export function AdminCourseCategoriesPage() {
         {isLoading ? (
           <p className="text-xs text-slate-500">Loading category cards...</p>
         ) : cards.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">
+          <div className="rounded-2xl  -dashed -slate-300 bg-white p-8 text-center text-xs text-slate-500">
             No category cards saved yet. Use the builder above to create your first card.
           </div>
         ) : (
@@ -365,7 +365,7 @@ export function AdminCourseCategoriesPage() {
                     <button
                       type="button"
                       onClick={() => startEdit(card)}
-                      className="inline-flex items-center gap-1 text-[#7956CF] hover:underline"
+                      className="inline-flex items-center gap-1 text-[#000000] hover:underline"
                     >
                       <Edit3 className="h-3 w-3" /> Edit
                     </button>

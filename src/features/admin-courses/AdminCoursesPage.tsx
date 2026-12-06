@@ -187,23 +187,23 @@ export function AdminCoursesPage() {
           </p>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600">
-          <Lock className="h-3.5 w-3.5 text-[#7956CF]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full  -slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600">
+          <Lock className="h-3.5 w-3.5 text-[#000000]" />
           Read-Only View
         </span>
       </div>
 
       {/* KPI Summary */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">Course Categories</span>
-            <BookOpen className="h-4 w-4 text-[#7956CF]" />
+            <BookOpen className="h-4 w-4 text-[#000000]" />
           </div>
           <p className="mt-2 text-2xl font-extrabold text-slate-900">{stats.categories}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">Sub-Categories</span>
             <FolderTree className="h-4 w-4 text-[#0B5FFF]" />
@@ -211,7 +211,7 @@ export function AdminCoursesPage() {
           <p className="mt-2 text-2xl font-extrabold text-slate-900">{stats.subCategories}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">Exam Levels</span>
             <Layers className="h-4 w-4 text-[#63BF47]" />
@@ -219,7 +219,7 @@ export function AdminCoursesPage() {
           <p className="mt-2 text-2xl font-extrabold text-slate-900">{stats.examLevels}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">Total Questions</span>
             <FileQuestion className="h-4 w-4 text-[#F59E0B]" />
@@ -229,21 +229,21 @@ export function AdminCoursesPage() {
       </div>
 
       {/* Search & Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search categories, routes, or sub-categories..."
-            className="h-9 w-full rounded-xl border border-slate-200 pr-3 pl-9 text-xs"
+            className="h-9 w-full rounded-xl  -slate-200 pr-3 pl-9 text-xs"
           />
         </div>
 
         <select
           value={countryFilter}
           onChange={(e) => setCountryFilter(e.target.value)}
-          className="h-9 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-700"
+          className="h-9 rounded-xl  -slate-200 px-3 text-xs font-semibold text-slate-700"
         >
           {countryOptions.map((c) => (
             <option key={c.code} value={c.code}>
@@ -255,7 +255,7 @@ export function AdminCoursesPage() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-9 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-700"
+          className="h-9 rounded-xl  -slate-200 px-3 text-xs font-semibold text-slate-700"
         >
           <option value="ALL">All Statuses</option>
           <option value="PUBLISHED">PUBLISHED</option>
@@ -265,11 +265,11 @@ export function AdminCoursesPage() {
 
       {/* Course Details List */}
       {isLoading ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-xs text-slate-500">
+        <div className="rounded-2xl  -slate-200 bg-white p-10 text-center text-xs text-slate-500">
           Loading course details...
         </div>
       ) : filteredCategories.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-xs text-slate-500">
+        <div className="rounded-2xl  -dashed -slate-300 bg-white p-10 text-center text-xs text-slate-500">
           No courses found matching your filters.
         </div>
       ) : (
@@ -284,19 +284,19 @@ export function AdminCoursesPage() {
             return (
               <div
                 key={cat.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4"
-                style={{ borderTopWidth: '4px', borderTopColor: cat.accentColor || '#7956CF' }}
+                className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4"
+                style={{ borderTopWidth: '4px', borderTopColor: cat.accentColor || '#000000' }}
               >
                 {/* Category Header */}
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-3 -b -slate-100 pb-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-lg font-extrabold text-[#11183C]">{cat.title}</h2>
                       <span
                         className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
                         style={{
-                          backgroundColor: `${cat.accentColor || '#7956CF'}1A`,
-                          color: cat.accentColor || '#7956CF',
+                          backgroundColor: `${cat.accentColor || '#000000'}1A`,
+                          color: cat.accentColor || '#000000',
                         }}
                       >
                         {cat.badgeLabel}
@@ -316,7 +316,7 @@ export function AdminCoursesPage() {
                       </span>
                     </div>
                     <p className="text-xs text-slate-600">{cat.description}</p>
-                    <p className="text-[11px] font-mono text-[#7956CF]">
+                    <p className="text-[11px] font-mono text-[#000000]">
                       Target Route: <span className="font-bold">{route}</span>
                     </p>
                   </div>
@@ -335,8 +335,8 @@ export function AdminCoursesPage() {
 
                 {/* Page Heading Info */}
                 {page && (
-                  <div className="rounded-xl bg-[#FAF8FF] border border-purple-100 px-4 py-3 space-y-1">
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#7956CF]">
+                  <div className="rounded-xl bg-[#F6FDE8]  -black/10 px-4 py-3 space-y-1">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#000000]">
                       <Sparkles className="h-3 w-3" />
                       <span>{page.welcomeMessage || 'Welcome Message'}</span>
                     </div>
@@ -364,7 +364,7 @@ export function AdminCoursesPage() {
                       return (
                         <div
                           key={sub.id}
-                          className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-3"
+                          className="rounded-xl  -slate-200 bg-slate-50/60 p-4 space-y-3"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div>
@@ -375,15 +375,15 @@ export function AdminCoursesPage() {
                                 <span
                                   className="rounded-full px-2 py-0.5 text-[10px] font-bold"
                                   style={{
-                                    backgroundColor: `${sub.accentColor || '#7956CF'}1A`,
-                                    color: sub.accentColor || '#7956CF',
+                                    backgroundColor: `${sub.accentColor || '#000000'}1A`,
+                                    color: sub.accentColor || '#000000',
                                   }}
                                 >
                                   {sub.badgeLabel}
                                 </span>
                               </div>
                               <p className="mt-1 text-xs text-slate-500">{sub.description}</p>
-                              <p className="mt-1 text-[11px] font-mono text-[#7956CF]">
+                              <p className="mt-1 text-[11px] font-mono text-[#000000]">
                                 Exam Path: {subExamPath}
                               </p>
                             </div>
@@ -399,7 +399,7 @@ export function AdminCoursesPage() {
                               {subLevels.map((lvl) => (
                                 <div
                                   key={lvl.id}
-                                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs"
+                                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg  -slate-200 bg-white px-3 py-2 text-xs"
                                 >
                                   <div>
                                     <span className="font-extrabold text-[#11183C]">
@@ -413,7 +413,7 @@ export function AdminCoursesPage() {
                                     <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700">
                                       {lvl.questions?.length ?? 0} Qs
                                     </span>
-                                    <span className="rounded bg-[#EFE7FF] px-2 py-0.5 text-[#7956CF]">
+                                    <span className="rounded bg-[#ADFF2F] px-2 py-0.5 text-[#000000]">
                                       +{lvl.xpReward ?? 15} XP
                                     </span>
                                     <span

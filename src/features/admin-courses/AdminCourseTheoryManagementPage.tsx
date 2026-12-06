@@ -246,7 +246,7 @@ export function AdminCourseTheoryManagementPage() {
         <Button
           onClick={() => saveMutation.mutate(theory)}
           disabled={saveMutation.isPending || !selectedQuestionId}
-          className="rounded-xl bg-[#7956CF] text-xs font-bold text-white hover:bg-[#6844BF]"
+          className="rounded-xl bg-[#000000] text-xs font-bold text-white hover:bg-[#6844BF]"
         >
           <Save className="mr-1.5 h-4 w-4" />
           {saveMutation.isPending ? 'Saving Theory...' : 'Save Theory Document'}
@@ -254,21 +254,21 @@ export function AdminCourseTheoryManagementPage() {
       </div>
 
       {savedNotice && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-bold text-[#2E7D1B]">
+        <div className="flex items-center gap-2 rounded-2xl  -emerald-200 bg-emerald-50 px-4 py-3 text-xs font-bold text-[#2E7D1B]">
           <CheckCircle2 className="h-4 w-4" />
           <span>{savedNotice}</span>
         </div>
       )}
 
       {saveError && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-700">
+        <div className="rounded-2xl  -rose-200 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-700">
           {saveError}
         </div>
       )}
 
       {/* Step 1: Select Exam Level & Question */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
-        <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+      <div className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4">
+        <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
           1. Select Exam Level &amp; Question
         </h2>
 
@@ -278,7 +278,7 @@ export function AdminCourseTheoryManagementPage() {
             <select
               value={selectedLevelId}
               onChange={(e) => handleSelectLevel(e.target.value)}
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
             >
               <option value="">-- Select Exam Level --</option>
               {examLevels.map((lvl) => (
@@ -295,7 +295,7 @@ export function AdminCourseTheoryManagementPage() {
             <select
               value={selectedQuestionId}
               onChange={(e) => handleSelectQuestion(e.target.value)}
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
             >
               <option value="">-- Select Question --</option>
               {levelQuestions.map((q, idx) => {
@@ -314,8 +314,8 @@ export function AdminCourseTheoryManagementPage() {
         </div>
 
         {selectedQuestion && (
-          <div className="rounded-xl border border-purple-100 bg-[#FAF8FF] px-4 py-3 text-xs">
-            <span className="font-extrabold text-[#7956CF]">Selected Question: </span>
+          <div className="rounded-xl  -black/10 bg-[#F6FDE8] px-4 py-3 text-xs">
+            <span className="font-extrabold text-[#000000]">Selected Question: </span>
             <span className="font-bold text-[#11183C]">{selectedQuestion.prompt}</span>
             {selectedQuestion.japaneseText && (
               <span className="ml-2 rounded bg-white px-2 py-0.5 font-bold text-slate-700">
@@ -329,30 +329,30 @@ export function AdminCourseTheoryManagementPage() {
       {/* Step 2: Document Builder & Live Preview */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Document Builder */}
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:col-span-6">
+        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               2. Build Theory Document
             </h2>
             <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
                 onClick={addParagraphBlock}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-[#7956CF] hover:text-[#7956CF]"
+                className="inline-flex items-center gap-1 rounded-lg  -slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover: hover:text-[#000000]"
               >
                 <FileText className="h-3 w-3" />+ Paragraph
               </button>
               <button
                 type="button"
                 onClick={addTableBlock}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-[#7956CF] hover:text-[#7956CF]"
+                className="inline-flex items-center gap-1 rounded-lg  -slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover: hover:text-[#000000]"
               >
                 <Table2 className="h-3 w-3" />+ Table
               </button>
               <button
                 type="button"
                 onClick={addCalloutBlock}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-[#7956CF] hover:text-[#7956CF]"
+                className="inline-flex items-center gap-1 rounded-lg  -slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover: hover:text-[#000000]"
               >
                 <Lightbulb className="h-3 w-3" />+ Example / Note
               </button>
@@ -365,7 +365,7 @@ export function AdminCourseTheoryManagementPage() {
               value={theory.title}
               onChange={(e) => setTheory({ ...theory, title: e.target.value })}
               placeholder="e.g. Topic Particle は (wa) — Complete Guide"
-              className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-semibold"
+              className="mt-1 h-10 w-full rounded-xl  -slate-200 px-3 text-xs font-semibold"
             />
           </div>
 
@@ -376,25 +376,22 @@ export function AdminCourseTheoryManagementPage() {
               value={theory.summary ?? ''}
               onChange={(e) => setTheory({ ...theory, summary: e.target.value })}
               placeholder="Short 1-2 line overview shown at the top of the theory card..."
-              className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs"
+              className="mt-1 w-full rounded-xl  -slate-200 p-3 text-xs"
             />
           </div>
 
           {/* Blocks */}
           {theory.blocks.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs text-slate-500">
+            <div className="rounded-xl  -dashed -slate-300 bg-slate-50 p-6 text-center text-xs text-slate-500">
               Click <strong>+ Paragraph</strong>, <strong>+ Table</strong>, or{' '}
               <strong>+ Example / Note</strong> above to compose your theory document.
             </div>
           ) : (
             <div className="space-y-4">
               {theory.blocks.map((block, idx) => (
-                <div
-                  key={block.id}
-                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3"
-                >
+                <div key={block.id} className="rounded-xl  -slate-200 bg-slate-50/70 p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#7956CF]">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#000000]">
                       {block.type === 'paragraph'
                         ? 'Paragraph Block'
                         : block.type === 'table'
@@ -439,7 +436,7 @@ export function AdminCourseTheoryManagementPage() {
                           )
                         }
                         placeholder="Section Heading (optional)"
-                        className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold"
+                        className="h-9 w-full rounded-lg  -slate-200 bg-white px-3 text-xs font-bold"
                       />
                       <textarea
                         rows={4}
@@ -450,7 +447,7 @@ export function AdminCourseTheoryManagementPage() {
                           )
                         }
                         placeholder="Write detailed explanation paragraph..."
-                        className="w-full rounded-lg border border-slate-200 bg-white p-3 text-xs leading-relaxed"
+                        className="w-full rounded-lg  -slate-200 bg-white p-3 text-xs leading-relaxed"
                       />
                     </div>
                   )}
@@ -465,7 +462,7 @@ export function AdminCourseTheoryManagementPage() {
                           )
                         }
                         placeholder="Label (e.g. Example, Important Rule)"
-                        className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold"
+                        className="h-9 w-full rounded-lg  -slate-200 bg-white px-3 text-xs font-bold"
                       />
                       <textarea
                         rows={3}
@@ -476,7 +473,7 @@ export function AdminCourseTheoryManagementPage() {
                           )
                         }
                         placeholder="Example sentence or memory tip..."
-                        className="w-full rounded-lg border border-slate-200 bg-white p-3 text-xs"
+                        className="w-full rounded-lg  -slate-200 bg-white p-3 text-xs"
                       />
                     </div>
                   )}
@@ -492,7 +489,7 @@ export function AdminCourseTheoryManagementPage() {
                             )
                           }
                           placeholder="Table Title"
-                          className="h-8 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-bold"
+                          className="h-8 flex-1 rounded-lg  -slate-200 bg-white px-2.5 text-xs font-bold"
                         />
                         <button
                           type="button"
@@ -506,7 +503,7 @@ export function AdminCourseTheoryManagementPage() {
                               };
                             })
                           }
-                          className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-[#7956CF]"
+                          className="rounded-lg  -slate-200 bg-white px-2 py-1 text-[11px] font-bold text-[#000000]"
                         >
                           + Col
                         </button>
@@ -521,13 +518,13 @@ export function AdminCourseTheoryManagementPage() {
                               };
                             })
                           }
-                          className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-[#0B5FFF]"
+                          className="rounded-lg  -slate-200 bg-white px-2 py-1 text-[11px] font-bold text-[#0B5FFF]"
                         >
                           <Plus className="inline h-3 w-3" /> Row
                         </button>
                       </div>
 
-                      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                      <div className="overflow-x-auto rounded-lg  -slate-200 bg-white">
                         <table className="w-full text-xs">
                           <thead className="bg-slate-100">
                             <tr>
@@ -543,7 +540,7 @@ export function AdminCourseTheoryManagementPage() {
                                         return { ...b, headers: nextHeaders };
                                       })
                                     }
-                                    className="h-7 w-full rounded border border-slate-200 bg-white px-2 text-[11px] font-bold"
+                                    className="h-7 w-full rounded  -slate-200 bg-white px-2 text-[11px] font-bold"
                                   />
                                 </th>
                               ))}
@@ -552,7 +549,7 @@ export function AdminCourseTheoryManagementPage() {
                           </thead>
                           <tbody>
                             {block.rows.map((row, rIdx) => (
-                              <tr key={rIdx} className="border-t border-slate-100">
+                              <tr key={rIdx} className="-t -slate-100">
                                 {row.map((cell, cIdx) => (
                                   <td key={cIdx} className="p-1.5">
                                     <input
@@ -570,7 +567,7 @@ export function AdminCourseTheoryManagementPage() {
                                           return { ...b, rows: nextRows };
                                         })
                                       }
-                                      className="h-7 w-full rounded border border-slate-200 px-2 text-[11px]"
+                                      className="h-7 w-full rounded  -slate-200 px-2 text-[11px]"
                                     />
                                   </td>
                                 ))}
@@ -606,15 +603,15 @@ export function AdminCourseTheoryManagementPage() {
         </div>
 
         {/* Live Student Theory Document Preview */}
-        <div className="space-y-4 rounded-3xl border border-purple-100 bg-gradient-to-b from-[#F5F0FF] to-white p-6 lg:col-span-6">
-          <div className="flex items-center justify-between border-b border-purple-100 pb-3">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#7956CF]">
+        <div className="space-y-4 rounded-3xl  -black/10 bg-gradient-to-b from-[#F6FDE8] to-white p-6 lg:col-span-6">
+          <div className="flex items-center justify-between -b -black/10 pb-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               <BookOpen className="h-4 w-4" />
               Student Theory Document Preview
             </span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
+          <div className="rounded-2xl  -slate-200 bg-white p-6 shadow-[4px_4px_0_#0A0A0A] space-y-5">
             <div>
               <h3 className="text-xl font-extrabold text-[#11183C]">
                 {theory.title || 'Theory Document Title'}
@@ -642,9 +639,9 @@ export function AdminCourseTheoryManagementPage() {
                 return (
                   <div
                     key={block.id}
-                    className="rounded-xl border border-purple-200 bg-[#FAF8FF] p-3.5 space-y-1"
+                    className="rounded-xl  -black/15 bg-[#F6FDE8] p-3.5 space-y-1"
                   >
-                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#7956CF]">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#000000]">
                       {block.label || 'Note'}
                     </p>
                     <p className="whitespace-pre-line text-xs text-[#11183C]">{block.text}</p>
@@ -657,9 +654,9 @@ export function AdminCourseTheoryManagementPage() {
                   {block.title && (
                     <h4 className="text-xs font-extrabold text-[#11183C]">{block.title}</h4>
                   )}
-                  <div className="overflow-x-auto rounded-xl border border-slate-200">
+                  <div className="overflow-x-auto rounded-xl  -slate-200">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#EFE7FF] text-[#11183C]">
+                      <thead className="bg-[#ADFF2F] text-[#11183C]">
                         <tr>
                           {block.headers.map((h, i) => (
                             <th key={i} className="px-3 py-2 font-extrabold">
