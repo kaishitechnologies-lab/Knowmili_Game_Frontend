@@ -6,6 +6,8 @@ import {
   ChevronRight,
   FileCheck2,
   HardHat,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 
 function ToriiIcon({ className }: { className?: string }) {
@@ -85,6 +87,7 @@ const TRACKS = [
 
 export function StudentHomePage() {
   const [activeTrackIndex, setActiveTrackIndex] = useState(0);
+  const [isVideoMuted, setIsVideoMuted] = useState(true);
   const activeTrack = TRACKS[activeTrackIndex] ?? TRACKS[0];
 
   const handlePrevTrack = () => {
@@ -537,19 +540,33 @@ export function StudentHomePage() {
               </div>
             </div>
 
-            {/* Right Column: Visual Card with Read More Pill */}
+            {/* Right Column: Video Card with Read More Pill */}
             <div className="lg:col-span-4">
               <div className="relative h-56 overflow-hidden rounded-2xl bg-[#F1F5F9] p-4 sm:h-60">
-                <img
-                  src="/images/knowmili-3d-bg.png"
-                  alt="Knowmili Learning"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
+                <video
+                  src="/images_hero/Character_brand_introduction_vid…_aad657ff.mp4"
+                  autoPlay
+                  muted={isVideoMuted}
+                  playsInline
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="relative z-10 flex h-full flex-col justify-between">
-                  <div>
+                  <div className="flex items-center justify-between">
                     <span className="inline-block rounded-full border border-white/60 bg-white/80 px-3 py-1 text-[10px] font-bold text-slate-900 backdrop-blur-sm">
                       JLPT • JFT • SSW
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => setIsVideoMuted((prev) => !prev)}
+                      aria-label={isVideoMuted ? 'Unmute video' : 'Mute video'}
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-slate-900 shadow-sm backdrop-blur-sm transition hover:bg-white"
+                    >
+                      {isVideoMuted ? (
+                        <VolumeX className="h-4 w-4" />
+                      ) : (
+                        <Volume2 className="h-4 w-4" />
+                      )}
+                    </button>
                   </div>
 
                   <div className="flex items-center justify-between">

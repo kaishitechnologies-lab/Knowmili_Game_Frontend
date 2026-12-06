@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, Globe, LayoutDashboard, LogOut, Settings } from 'lucide-react';
+import { ChevronDown, Globe, LayoutDashboard, LogOut, Menu, Settings, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuthStore } from '@/stores/auth.store';
 
@@ -11,6 +11,7 @@ export function StudentLayout() {
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const initials = (user?.displayName ?? 'U')
     .split(' ')
@@ -132,14 +133,58 @@ export function StudentLayout() {
                 <Button
                   size="sm"
                   asChild
-                  className="rounded-full bg-[#3B5BDB] px-5 font-semibold text-white shadow-sm shadow-blue-500/20 hover:bg-[#2F4AC0]"
+                  className="hidden rounded-full bg-[#3B5BDB] px-5 font-semibold text-white shadow-sm shadow-blue-500/20 hover:bg-[#2F4AC0] sm:inline-flex"
                 >
                   <Link to="/register">Get Started Free</Link>
                 </Button>
               </>
             )}
+
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F1F5F9] text-slate-700 transition hover:bg-slate-200 lg:hidden"
+            >
+              {mobileNavOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
           </div>
         </div>
+
+        {mobileNavOpen && (
+          <div className="mx-auto mt-2 max-w-[1520px] rounded-3xl border border-white/60 bg-white/95 p-3 shadow-lg backdrop-blur-md lg:hidden">
+            <nav className="flex flex-col gap-1 text-xs font-semibold">
+              <Link
+                to="/"
+                onClick={() => setMobileNavOpen(false)}
+                className={navLinkClass(isHome)}
+              >
+                Home
+              </Link>
+              <Link
+                to="/courses"
+                onClick={() => setMobileNavOpen(false)}
+                className={navLinkClass(pathname.startsWith('/courses'))}
+              >
+                Courses
+              </Link>
+              <Link
+                to="/learning-guide"
+                onClick={() => setMobileNavOpen(false)}
+                className={navLinkClass(pathname.startsWith('/learning-guide'))}
+              >
+                Learning Guide
+              </Link>
+              <Link
+                to="/#tracks"
+                onClick={() => setMobileNavOpen(false)}
+                className={navLinkClass(false)}
+              >
+                Pricing
+              </Link>
+            </nav>
+          </div>
+        )}
       </header>
 
       <main className="flex-1">

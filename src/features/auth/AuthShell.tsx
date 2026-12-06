@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Globe2, GraduationCap, Sparkles, Trophy } from 'lucide-react';
+import { CheckCircle2, Globe2, GraduationCap, Trophy } from 'lucide-react';
 
 interface AuthShellProps {
   mode: 'login' | 'register';
@@ -14,44 +14,43 @@ const HIGHLIGHTS = [
 ] as const;
 
 export function AuthShell({ mode, children }: AuthShellProps) {
+  const mascotSrc =
+    mode === 'login' ? '/images/mascot-wave.png' : '/images/mascot-open.png';
+
   return (
-    <div className="relative flex min-h-[calc(100vh-65px)] items-center justify-center overflow-hidden bg-gradient-to-br from-[#F4EEFF] via-[#FAF8FF] to-[#EEF4FF] px-4 py-10 sm:px-6 lg:px-8">
-      <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#6C2BD9]/10 blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-[#0B5FFF]/10 blur-3xl" />
+    <div className="relative flex min-h-[calc(100vh-76px)] items-stretch justify-center overflow-hidden bg-[#E8EEF7] px-2 py-2 sm:px-4 sm:py-3">
+      <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#3B5BDB]/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-[#60A5FA]/15 blur-3xl" />
 
-      <div className="relative grid w-full max-w-5xl overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-[0_24px_60px_-20px_rgba(108,43,217,0.18)] lg:grid-cols-12">
-        {/* Left Brand & Value Panel (zero images) */}
-        <div className="relative flex flex-col justify-between bg-gradient-to-br from-[#11183C] via-[#1B1F5C] to-[#3B1D8E] p-8 text-white sm:p-10 lg:col-span-5">
-          <div className="pointer-events-none absolute -right-12 -bottom-12 h-48 w-48 rounded-full bg-[#6C2BD9]/30 blur-2xl" />
+      <div className="relative grid w-full max-w-[1520px] overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-2xl shadow-slate-900/10 lg:grid-cols-12">
+        {/* Left Brand & 3D Mascot Panel (hidden on mobile) */}
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#1E3A8A] via-[#3B5BDB] to-[#5C7CFA] p-8 text-white sm:p-10 lg:col-span-5 lg:flex">
+          <div className="pointer-events-none absolute -right-12 -bottom-12 h-56 w-56 rounded-full bg-white/15 blur-2xl" />
 
-          <div className="relative">
-            <Link to="/" className="inline-block text-2xl font-extrabold tracking-tight">
-              <span className="text-white">Know</span>
-              <span className="text-[#60A5FA]">m</span>
-              <span className="text-[#C084FC]">i</span>
-              <span className="text-white">l</span>
-              <span className="text-[#FB923C]">i</span>
-            </Link>
-
-            <div className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-purple-200">
-              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              <span>Learn • Practice • Pass</span>
-            </div>
-
-            <h2 className="mt-4 text-2xl font-extrabold leading-snug sm:text-3xl">
+          <div className="relative z-10">
+            <h2 className="text-3xl font-extrabold leading-snug">
               Your Path to Japanese Fluency &amp; SSW Certification.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">
+            <p className="mt-3 text-sm leading-relaxed text-blue-100/90">
               Study at your own pace with bite-sized theory, audio comprehension, and exam-grade
               mock tests.
             </p>
 
-            <div className="mt-7 space-y-3.5">
+            {/* 3D Mascot Pose */}
+            <div className="mt-5 flex justify-center">
+              <img
+                src={mascotSrc}
+                alt="Knowmili 3D Mascot"
+                className="h-40 w-auto object-contain drop-shadow-[0_18px_24px_rgba(15,23,42,0.35)]"
+              />
+            </div>
+
+            <div className="mt-4 space-y-3">
               {HIGHLIGHTS.map((item) => {
                 const Icon = item.Icon;
                 return (
-                  <div key={item.text} className="flex items-center gap-3 text-sm text-slate-100">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-purple-200">
+                  <div key={item.text} className="flex items-center gap-3 text-sm text-blue-50">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white">
                       <Icon className="h-4 w-4" />
                     </div>
                     <span className="font-medium">{item.text}</span>
@@ -81,7 +80,7 @@ export function AuthShell({ mode, children }: AuthShellProps) {
               to="/login"
               className={`rounded-lg py-2 text-center text-sm font-bold transition ${
                 mode === 'login'
-                  ? 'bg-white text-[#6C2BD9] shadow-xs'
+                  ? 'bg-white text-[#3B5BDB] shadow-xs'
                   : 'text-[#5A6282] hover:text-[#11183C]'
               }`}
             >
@@ -91,7 +90,7 @@ export function AuthShell({ mode, children }: AuthShellProps) {
               to="/register"
               className={`rounded-lg py-2 text-center text-sm font-bold transition ${
                 mode === 'register'
-                  ? 'bg-white text-[#6C2BD9] shadow-xs'
+                  ? 'bg-white text-[#3B5BDB] shadow-xs'
                   : 'text-[#5A6282] hover:text-[#11183C]'
               }`}
             >

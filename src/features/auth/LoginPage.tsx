@@ -150,7 +150,7 @@ export function LoginPage() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-11 w-full rounded-xl bg-[#6C2BD9] text-sm font-bold text-white shadow-sm shadow-purple-500/20 hover:bg-[#5B21B6]"
+            className="h-11 w-full rounded-full bg-[#3B5BDB] text-sm font-bold text-white shadow-sm shadow-blue-500/20 hover:bg-[#2F4AC0]"
           >
             {isSubmitting ? 'Signing In...' : 'Sign In'}
             <ArrowRight className="ml-2 h-4 w-4" />

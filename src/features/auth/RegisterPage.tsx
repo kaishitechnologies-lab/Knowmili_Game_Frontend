@@ -31,6 +31,12 @@ export function RegisterPage() {
   const setSession = useAuthStore((state) => state.setSession);
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [pendingAuth, setPendingAuth] = useState<{
+    user: AuthUser;
+    accessToken: string;
+  } | null>(null);
+  const [otpDigits, setOtpDigits] = useState<string[]>(['', '', '', '', '', '']);
+  const [otpError, setOtpError] = useState<string | null>(null);
 
   const {
     register,
@@ -71,16 +77,7 @@ export function RegisterPage() {
         return;
       }
 
-      setSession(data.user, data.accessToken);
-      const redirect = searchParams.get('redirect');
-      if (redirect && redirect.startsWith('/')) {
-        const finalPath = redirect.startsWith(`/${data.user.id}/`)
-          ? redirect
-          : `/${data.user.id}${redirect}`;
-        void navigate(finalPath);
-      } else {
-        void navigate(`/${data.user.id}/dashboard`);
-      }
+      setPendingAuth({ user: data.user, accessToken: data.accessToken });
     } catch {
       setServerError('Unable to reach the server. Please make sure the backend is running.');
     }
@@ -228,7 +225,7 @@ export function RegisterPage() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="mt-1 h-11 w-full rounded-xl bg-[#6C2BD9] text-sm font-bold text-white shadow-sm shadow-purple-500/20 hover:bg-[#5B21B6]"
+            className="mt-1 h-11 w-full rounded-full bg-[#3B5BDB] text-sm font-bold text-white shadow-sm shadow-blue-500/20 hover:bg-[#2F4AC0]"
           >
             {isSubmitting ? 'Creating Account...' : 'Create Free Account'}
             <ArrowRight className="ml-2 h-4 w-4" />
@@ -237,11 +234,102 @@ export function RegisterPage() {
 
         <p className="mt-5 text-center text-xs text-[#5A6282]">
           Already have an account?{' '}
-          <Link to="/login" className="font-bold text-[#6C2BD9] hover:underline">
+          <Link to="/login" className="font-bold text-[#3B5BDB] hover:underline">
             Sign in instead
           </Link>
         </p>
       </div>
+
+      {/* Verification Code (OTP) Modal */}
+      {pendingAuth && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm">
+          <div className="relative w-full max-w-md rounded-[28px] bg-white p-7 text-center shadow-2xl">
+            <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-[#E8EEF7]">
+              <img
+                src="/images/mascot-jump.png"
+                alt="Knowmili Mascot"
+                className="h-20 w-auto object-contain"
+              />
+            </div>
+
+            <h3 className="mt-4 text-xl font-extrabold text-slate-900">
+              Verify Your Email
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+              We sent a 6-digit verification code to{' '}
+              <strong className="text-slate-800">{pendingAuth.user.email}</strong>
+            </p>
+
+            <div className="mt-6 flex justify-center gap-2">
+              {otpDigits.map((digit, index) => (
+                <input
+                  key={index}
+                  id={`otp-${index}`}
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={1}
+                  value={digit}
+                  onChange={(e) => {
+                    const val = e.target.value.replace(/\D/g, '').slice(-1);
+                    const next = [...otpDigits];
+                    next[index] = val;
+                    setOtpDigits(next);
+                    setOtpError(null);
+                    if (val && index < 5) {
+                      document.getElementById(`otp-${index + 1}`)?.focus();
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Backspace' && !otpDigits[index] && index > 0) {
+                      document.getElementById(`otp-${index - 1}`)?.focus();
+                    }
+                  }}
+                  className="h-12 w-11 rounded-xl border border-slate-200 bg-[#F8FAFC] text-center text-lg font-extrabold text-slate-900 outline-none transition focus:border-[#3B5BDB] focus:ring-2 focus:ring-[#3B5BDB]/20"
+                />
+              ))}
+            </div>
+
+            {otpError && (
+              <p className="mt-3 text-xs font-semibold text-rose-600">{otpError}</p>
+            )}
+
+            <Button
+              type="button"
+              onClick={() => {
+                if (otpDigits.join('').length < 6) {
+                  setOtpError('Please enter all 6 digits of your verification code.');
+                  return;
+                }
+                setSession(pendingAuth.user, pendingAuth.accessToken);
+                const redirect = searchParams.get('redirect');
+                if (redirect && redirect.startsWith('/')) {
+                  const finalPath = redirect.startsWith(`/${pendingAuth.user.id}/`)
+                    ? redirect
+                    : `/${pendingAuth.user.id}${redirect}`;
+                  void navigate(finalPath);
+                } else {
+                  void navigate(`/${pendingAuth.user.id}/dashboard`);
+                }
+              }}
+              className="mt-6 h-11 w-full rounded-full bg-[#3B5BDB] text-sm font-bold text-white hover:bg-[#2F4AC0]"
+            >
+              Verify &amp; Continue
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setOtpDigits(['', '', '', '', '', '']);
+                setOtpError(null);
+              }}
+              className="mt-3 text-xs font-semibold text-slate-500 hover:text-[#3B5BDB]"
+            >
+              Didn&apos;t receive a code? Resend
+            </button>
+          </div>
+        </div>
+      )}
     </AuthShell>
   );
 }
