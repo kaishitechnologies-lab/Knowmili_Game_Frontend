@@ -1,21 +1,21 @@
 @import 'tailwindcss';
 
 :root {
-  --background: 0 0% 100%;
+  --background: 216 48% 94%;
   --foreground: 222.2 84% 4.9%;
   --card: 0 0% 100%;
   --card-foreground: 222.2 84% 4.9%;
-  --primary: 257 56% 57%;
+  --primary: 228 69% 55%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 210 40% 96.1%;
+  --secondary: 216 33% 96%;
   --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
+  --muted: 216 33% 96%;
   --muted-foreground: 215.4 16.3% 46.9%;
   --border: 214.3 31.8% 91.4%;
-  --radius: 0.75rem;
+  --radius: 1rem;
 
   /* Knowmili Brand Tokens */
-  --km-primary: #7956cf;
+  --km-primary: #3b5bdb;
   --km-success: #63bf47;
   --km-error: #ea596f;
   --km-reward: #ffbd45;
