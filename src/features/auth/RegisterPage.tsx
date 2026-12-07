@@ -15,6 +15,7 @@ const registerSchema = z
     email: z.string().email('Please enter a valid email address'),
     targetTrack: z.enum(['JLPT_N5', 'JLPT_N4', 'JFT_BASIC', 'SSW_SKILL_TEST']),
     locale: z.enum(['en', 'si', 'ta', 'vi', 'id', 'ne']),
+    accountType: z.enum(['STUDENT', 'TEACHER']),
     password: z.string().min(8, 'Password must be at least 8 characters'),
     confirmPassword: z.string().min(8, 'Please confirm your password'),
   })
@@ -43,14 +44,18 @@ export function RegisterPage() {
   const {
     register,
     handleSubmit,
+    watch,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
       targetTrack: 'JLPT_N5',
       locale: 'en',
+      accountType: 'STUDENT',
     },
   });
+  const accountType = watch('accountType');
 
   const onSubmit = async (values: RegisterFormValues) => {
     setServerError(null);
@@ -64,6 +69,7 @@ export function RegisterPage() {
           password: values.password,
           targetTrack: values.targetTrack,
           locale: values.locale,
+          accountType: values.accountType,
         }),
       });
 
@@ -100,6 +106,28 @@ export function RegisterPage() {
         )}
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-5 space-y-3.5">
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-[#11183C]">
+              I am registering as
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              {(['STUDENT', 'TEACHER'] as const).map((type) => (
+                <button
+                  key={type}
+                  type="button"
+                  onClick={() => setValue('accountType', type)}
+                  className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    accountType === type
+                      ? 'border-neutral-300 bg-[#ADFF2F] text-black'
+                      : 'border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50'
+                  }`}
+                >
+                  {type === 'STUDENT' ? 'Student (Learner)' : 'Teacher (Educator)'}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div>
             <label className="block text-xs font-bold text-[#11183C]" htmlFor="reg-name">
               Full Name
@@ -227,7 +255,7 @@ export function RegisterPage() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="mt-1 h-11 w-full rounded-full bg-black text-sm font-bold text-[#ADFF2F] shadow-[4px_4px_0_#0A0A0A] transition hover:bg-neutral-900"
+            className="mt-1 h-11 w-full rounded-full bg-black text-sm font-bold text-[#ADFF2F] shadow-md shadow-black/5 transition hover:bg-neutral-900"
           >
             {isSubmitting ? 'Creating Account...' : 'Create Free Account'}
             <ArrowRight className="ml-2 h-4 w-4" />
@@ -345,6 +373,8 @@ export function RegisterPage() {
                       ? redirect
                       : `/${pendingAuth.user.id}${redirect}`;
                     void navigate(finalPath);
+                  } else if (pendingAuth.user.role === 'TEACHER') {
+                    void navigate('/teacher/dashboard');
                   } else {
                     void navigate(`/${pendingAuth.user.id}/dashboard`);
                   }

@@ -77,7 +77,7 @@ export function AuthShell({ mode, children }: AuthShellProps) {
               to="/login"
               className={`rounded-lg py-2 text-center text-sm font-bold transition ${
                 mode === 'login'
-                  ? 'bg-black text-[#ADFF2F] shadow-[4px_4px_0_#0A0A0A]'
+                  ? 'bg-black text-[#ADFF2F] shadow-md shadow-black/5'
                   : 'text-neutral-600 hover:text-black'
               }`}
             >
@@ -87,7 +87,7 @@ export function AuthShell({ mode, children }: AuthShellProps) {
               to="/register"
               className={`rounded-lg py-2 text-center text-sm font-bold transition ${
                 mode === 'register'
-                  ? 'bg-black text-[#ADFF2F] shadow-[4px_4px_0_#0A0A0A]'
+                  ? 'bg-black text-[#ADFF2F] shadow-md shadow-black/5'
                   : 'text-neutral-600 hover:text-black'
               }`}
             >

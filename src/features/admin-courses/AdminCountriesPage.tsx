@@ -262,7 +262,7 @@ export function AdminCountriesPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl  -slate-200 bg-white p-6 shadow-[4px_4px_0_#0A0A0A] lg:col-span-7"
+          className="space-y-4 rounded-2xl  -slate-200 bg-white p-6 shadow-md shadow-black/5 lg:col-span-7"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-extrabold text-slate-900">
@@ -358,7 +358,7 @@ export function AdminCountriesPage() {
                   className={`h-7 w-7 rounded-full -2 transition ${
                     form.accentColor === preset.hex
                       ? 'scale-110 -slate-900'
-                      : '-white shadow-[4px_4px_0_#0A0A0A]'
+                      : '-white shadow-md shadow-black/5'
                   }`}
                   style={{ backgroundColor: preset.hex }}
                 />
@@ -485,7 +485,7 @@ export function AdminCountriesPage() {
       </div>
 
       {/* Search & Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -531,7 +531,7 @@ export function AdminCountriesPage() {
           {filteredCountries.map((country) => (
             <div
               key={country.id}
-              className={`flex flex-col justify-between gap-4 rounded-2xl  bg-white p-5 shadow-[4px_4px_0_#0A0A0A] transition ${
+              className={`flex flex-col justify-between gap-4 rounded-2xl  bg-white p-5 shadow-md shadow-black/5 transition ${
                 country.isLocked ? '-slate-200 bg-slate-50/40' : '-black/10'
               }`}
             >

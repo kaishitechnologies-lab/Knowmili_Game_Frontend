@@ -294,7 +294,7 @@ export function AdminCourseLevelsPage() {
 
       {/* Category & Page Header Designer */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-6">
+        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 lg:col-span-6">
           <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
             1. Select Category &amp; Page Header
           </h2>
@@ -373,7 +373,7 @@ export function AdminCourseLevelsPage() {
         </div>
 
         {/* Add / Edit Sub-Category Card Form */}
-        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-6">
+        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 lg:col-span-6">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               {editingCardId ? '2. Edit Sub-Category Card' : '2. Add Sub-Category Card'}
@@ -502,7 +502,7 @@ export function AdminCourseLevelsPage() {
           {subCategories.map((card, idx) => (
             <div key={card.id} className="space-y-2">
               <div
-                className={`flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] ${
+                className={`flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 ${
                   editingCardId === card.id ? 'ring-2 ring-[#000000]' : ''
                 }`}
                 style={{ borderTopWidth: '4px', borderTopColor: card.accentColor }}

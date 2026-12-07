@@ -100,7 +100,7 @@ export function AdminRolesPermissionsPage() {
             return (
               <div
                 key={policy.role}
-                className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4"
+                className="rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 -b -slate-100 pb-3">
                   <div>

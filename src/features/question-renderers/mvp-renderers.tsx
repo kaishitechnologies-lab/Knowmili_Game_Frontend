@@ -22,7 +22,7 @@ export function MultipleChoiceRenderer({
             onClick={() => onChange({ selectedOptionKey: opt.optionKey })}
             className={`flex w-full items-center justify-between rounded-2xl -2 p-4 text-left transition ${
               isSelected
-                ? ' bg-[#F6FDE8] shadow-[4px_4px_0_#0A0A0A]'
+                ? ' bg-[#F6FDE8] shadow-md shadow-black/5'
                 : '-slate-200 bg-white hover:-slate-300 hover:bg-slate-50'
             }`}
           >
@@ -138,7 +138,7 @@ export function SentenceBuildingRenderer({
                 type="button"
                 disabled={disabled}
                 onClick={() => toggleToken(token)}
-                className="rounded-xl   bg-white px-3.5 py-2 text-sm font-bold text-[#11183C] shadow-[4px_4px_0_#0A0A0A]"
+                className="rounded-xl   bg-white px-3.5 py-2 text-sm font-bold text-[#11183C] shadow-md shadow-black/5"
               >
                 {token}
               </button>
@@ -201,7 +201,7 @@ export function ListeningRenderer(props: QuestionRendererProps) {
       <div className="flex items-center gap-3 rounded-2xl  -black/10 bg-[#F6FDE8] p-4">
         <button
           type="button"
-          className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#000000] text-white shadow-[4px_4px_0_#0A0A0A] hover:bg-[#6844BF]"
+          className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#000000] text-white shadow-md shadow-black/5 hover:bg-[#6844BF]"
           aria-label="Play listening audio"
         >
           <Volume2 className="h-6 w-6" />

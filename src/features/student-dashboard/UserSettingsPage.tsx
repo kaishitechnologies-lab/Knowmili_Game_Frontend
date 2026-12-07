@@ -173,7 +173,7 @@ export function UserSettingsPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl  -neutral-200/70/80 bg-white p-6 shadow-[4px_4px_0_#0A0A0A]">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl  -neutral-200/70/80 bg-white p-6 shadow-md shadow-black/5">
         <div className="flex items-center gap-4">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ADFF2F]/30 text-black">
             <Settings className="h-6 w-6" />
@@ -201,7 +201,7 @@ export function UserSettingsPage() {
       </div>
 
       {/* Profile & Learning Preferences */}
-      <div className="rounded-2xl  -neutral-200/70/80 bg-white p-6 shadow-[4px_4px_0_#0A0A0A] space-y-5">
+      <div className="rounded-2xl  -neutral-200/70/80 bg-white p-6 shadow-md shadow-black/5 space-y-5">
         <div className="flex items-center gap-2 -b -slate-100 pb-3">
           <User className="h-4 w-4 text-black" />
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-black">
@@ -347,7 +347,7 @@ export function UserSettingsPage() {
       </div>
 
       {/* Security / Change Password */}
-      <div className="rounded-2xl  -neutral-200/70/80 bg-white p-6 shadow-[4px_4px_0_#0A0A0A] space-y-4">
+      <div className="rounded-2xl  -neutral-200/70/80 bg-white p-6 shadow-md shadow-black/5 space-y-4">
         <div className="flex items-center gap-2 -b -slate-100 pb-3">
           <KeyRound className="h-4 w-4 text-black" />
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-black">

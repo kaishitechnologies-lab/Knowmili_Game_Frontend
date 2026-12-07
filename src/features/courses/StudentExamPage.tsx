@@ -528,7 +528,7 @@ export function StudentExamPage() {
                 }
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
                   idx === activeLevelIdx
-                    ? 'bg-[#000000] text-white shadow-[4px_4px_0_#0A0A0A]'
+                    ? 'bg-[#000000] text-white shadow-md shadow-black/5'
                     : isUnlocked
                       ? ' -slate-200 bg-white text-slate-700 hover:'
                       : 'cursor-not-allowed  -slate-200 bg-slate-100 text-slate-400'
@@ -579,7 +579,7 @@ export function StudentExamPage() {
         </div>
 
         {levelCompleted ? (
-          <div className="rounded-3xl  -emerald-200 bg-white p-8 text-center shadow-[4px_4px_0_#0A0A0A] space-y-4">
+          <div className="rounded-3xl  -emerald-200 bg-white p-8 text-center shadow-md shadow-black/5 space-y-4">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-[#58CC02]">
               <Trophy className="h-8 w-8" />
             </div>
@@ -602,7 +602,7 @@ export function StudentExamPage() {
             </div>
           </div>
         ) : currentQ ? (
-          <div className="rounded-3xl  -slate-200 bg-white p-6 sm:p-8 shadow-[4px_4px_0_#0A0A0A] space-y-6">
+          <div className="rounded-3xl  -slate-200 bg-white p-6 sm:p-8 shadow-md shadow-black/5 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-400">
               <span>
                 {phase === 'main'

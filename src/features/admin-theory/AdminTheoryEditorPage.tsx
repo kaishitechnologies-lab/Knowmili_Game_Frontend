@@ -141,7 +141,7 @@ export function AdminTheoryEditorPage() {
         {blocks.map((block, idx) => (
           <div
             key={block.id}
-            className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]"
+            className="rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5"
           >
             <div className="mb-2 flex items-center justify-between">
               <span className="rounded bg-[#F6FDE8] px-2 py-0.5 text-[10px] font-bold text-[#000000]">

@@ -95,6 +95,10 @@ export function LoginPage() {
           ? redirect
           : `/${data.user.id}${redirect}`;
         void navigate(finalPath);
+      } else if (data.user.role === 'TEACHER') {
+        void navigate('/teacher/dashboard');
+      } else if (data.user.role === 'ADMIN') {
+        void navigate('/admin/dashboard');
       } else {
         void navigate(`/${data.user.id}/dashboard`);
       }
@@ -190,7 +194,7 @@ export function LoginPage() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-11 w-full rounded-full bg-black text-sm font-bold text-[#ADFF2F] shadow-[4px_4px_0_#0A0A0A] transition hover:bg-neutral-900"
+            className="h-11 w-full rounded-full bg-black text-sm font-bold text-[#ADFF2F] shadow-md shadow-black/5 transition hover:bg-neutral-900"
           >
             {isSubmitting ? 'Signing In...' : 'Sign In'}
             <ArrowRight className="ml-2 h-4 w-4" />

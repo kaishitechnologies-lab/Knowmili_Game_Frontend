@@ -267,7 +267,7 @@ export function AdminCourseTheoryManagementPage() {
       )}
 
       {/* Step 1: Select Exam Level & Question */}
-      <div className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4">
+      <div className="rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 space-y-4">
         <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
           1. Select Exam Level &amp; Question
         </h2>
@@ -329,7 +329,7 @@ export function AdminCourseTheoryManagementPage() {
       {/* Step 2: Document Builder & Live Preview */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Document Builder */}
-        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-6">
+        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 lg:col-span-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               2. Build Theory Document
@@ -611,7 +611,7 @@ export function AdminCourseTheoryManagementPage() {
             </span>
           </div>
 
-          <div className="rounded-2xl  -slate-200 bg-white p-6 shadow-[4px_4px_0_#0A0A0A] space-y-5">
+          <div className="rounded-2xl  -slate-200 bg-white p-6 shadow-md shadow-black/5 space-y-5">
             <div>
               <h3 className="text-xl font-extrabold text-[#11183C]">
                 {theory.title || 'Theory Document Title'}

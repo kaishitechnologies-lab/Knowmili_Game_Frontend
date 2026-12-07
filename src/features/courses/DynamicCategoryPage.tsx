@@ -161,7 +161,7 @@ export function DynamicCategoryPage() {
             return (
               <div
                 key={card.id}
-                className={`flex flex-col justify-between rounded-2xl  p-5 shadow-[4px_4px_0_#0A0A0A] transition ${
+                className={`flex flex-col justify-between rounded-2xl  p-5 shadow-md shadow-black/5 transition ${
                   isFinished
                     ? '-emerald-200 bg-slate-50/90'
                     : '-slate-200 bg-white hover:-translate-y-0.5 hover:shadow-md'
@@ -203,7 +203,7 @@ export function DynamicCategoryPage() {
                     <button
                       type="button"
                       onClick={() => void handleUnlockAndRedo(card)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#000000] px-3.5 py-2 text-xs font-extrabold text-white shadow-[4px_4px_0_#0A0A0A] transition hover:bg-[#6844BF]"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#000000] px-3.5 py-2 text-xs font-extrabold text-white shadow-md shadow-black/5 transition hover:bg-[#6844BF]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       <span>Unlock &amp; Redo</span>

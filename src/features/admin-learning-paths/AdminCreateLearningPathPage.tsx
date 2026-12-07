@@ -385,7 +385,7 @@ export function AdminCreateLearningPathPage() {
       )}
 
       {/* Step 1: Course Binding & Colors */}
-      <div className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4">
+      <div className="rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
             1. Bind Course Category, Sub-Category &amp; Path Colors
@@ -510,7 +510,7 @@ export function AdminCreateLearningPathPage() {
 
       {/* Step 2: Node Designer & Live Path Preview */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-5">
+        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 lg:col-span-5">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               {editingNodeId ? '2. Edit Path Node' : '2. Add Path Node'}
@@ -669,7 +669,7 @@ export function AdminCreateLearningPathPage() {
         {/* Live Colored Gamified Path Preview */}
         <div className="rounded-3xl  -black/10 bg-gradient-to-b from-[#F6FDE8] to-white p-6 lg:col-span-7 space-y-6">
           <div
-            className="flex items-center justify-between rounded-2xl p-5 text-white shadow-[4px_4px_0_#0A0A0A]"
+            className="flex items-center justify-between rounded-2xl p-5 text-white shadow-md shadow-black/5"
             style={{ backgroundColor: themeColor }}
           >
             <div>

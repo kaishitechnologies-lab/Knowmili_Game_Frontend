@@ -195,7 +195,7 @@ export function AdminCoursesPage() {
 
       {/* KPI Summary */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">Course Categories</span>
             <BookOpen className="h-4 w-4 text-[#000000]" />
@@ -203,7 +203,7 @@ export function AdminCoursesPage() {
           <p className="mt-2 text-2xl font-extrabold text-slate-900">{stats.categories}</p>
         </div>
 
-        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">Sub-Categories</span>
             <FolderTree className="h-4 w-4 text-[#0B5FFF]" />
@@ -211,7 +211,7 @@ export function AdminCoursesPage() {
           <p className="mt-2 text-2xl font-extrabold text-slate-900">{stats.subCategories}</p>
         </div>
 
-        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">Exam Levels</span>
             <Layers className="h-4 w-4 text-[#63BF47]" />
@@ -219,7 +219,7 @@ export function AdminCoursesPage() {
           <p className="mt-2 text-2xl font-extrabold text-slate-900">{stats.examLevels}</p>
         </div>
 
-        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">Total Questions</span>
             <FileQuestion className="h-4 w-4 text-[#F59E0B]" />
@@ -229,7 +229,7 @@ export function AdminCoursesPage() {
       </div>
 
       {/* Search & Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -284,7 +284,7 @@ export function AdminCoursesPage() {
             return (
               <div
                 key={cat.id}
-                className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4"
+                className="rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 space-y-4"
                 style={{ borderTopWidth: '4px', borderTopColor: cat.accentColor || '#000000' }}
               >
                 {/* Category Header */}

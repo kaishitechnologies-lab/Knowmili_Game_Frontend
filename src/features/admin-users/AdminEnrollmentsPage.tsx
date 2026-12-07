@@ -64,7 +64,7 @@ export function AdminEnrollmentsPage() {
         </p>
       </div>
 
-      <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+      <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5">
         <div className="relative max-w-md">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -76,7 +76,7 @@ export function AdminEnrollmentsPage() {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl  -slate-200 bg-white shadow-[4px_4px_0_#0A0A0A]">
+      <div className="overflow-x-auto rounded-2xl  -slate-200 bg-white shadow-md shadow-black/5">
         {isLoading ? (
           <div className="p-10 text-center text-xs text-slate-500">Loading enrollments...</div>
         ) : filtered.length === 0 ? (

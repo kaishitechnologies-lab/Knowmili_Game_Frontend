@@ -267,7 +267,7 @@ export function CountryGlobeSelector({
 
         {/* Reference-style Pill Bar showing Selected Country */}
         {selectedCountry && (
-          <div className="mt-7 flex max-w-md items-center justify-between gap-3 rounded-full  -black/15 bg-white p-1.5 pl-4 shadow-[4px_4px_0_#0A0A0A]">
+          <div className="mt-7 flex max-w-md items-center justify-between gap-3 rounded-full  -black/15 bg-white p-1.5 pl-4 shadow-md shadow-black/5">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="text-2xl leading-none">{getFlag(selectedCountry.code)}</span>
               <div className="min-w-0">

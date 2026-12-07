@@ -52,7 +52,7 @@ function CategoryCardVisual({
 }) {
   return (
     <div
-      className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] transition hover:-translate-y-0.5 hover:shadow-md"
+      className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 transition hover:-translate-y-0.5 hover:shadow-md"
       style={{ borderTopWidth: '4px', borderTopColor: card.accentColor }}
     >
       <div>
@@ -176,7 +176,7 @@ export function AdminCourseCategoriesPage() {
             e.preventDefault();
             saveMutation.mutate();
           }}
-          className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-7"
+          className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 lg:col-span-7"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
@@ -272,7 +272,7 @@ export function AdminCourseCategoriesPage() {
                   className={`h-8 w-8 rounded-full -2 transition ${
                     form.accentColor.toLowerCase() === preset.hex.toLowerCase()
                       ? 'scale-110 -slate-900 ring-2 ring-purple-200'
-                      : '-white shadow-[4px_4px_0_#0A0A0A]'
+                      : '-white shadow-md shadow-black/5'
                   }`}
                   style={{ backgroundColor: preset.hex }}
                 />

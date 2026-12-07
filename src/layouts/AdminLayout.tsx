@@ -290,7 +290,7 @@ export function AdminLayout() {
               <button
                 type="button"
                 onClick={() => setQuickCreateOpen((v) => !v)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#000000] px-3.5 text-xs font-bold text-white shadow-[4px_4px_0_#0A0A0A] hover:bg-[#6844BF]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#000000] px-3.5 text-xs font-bold text-white shadow-md shadow-black/5 hover:bg-[#6844BF]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Quick Create</span>

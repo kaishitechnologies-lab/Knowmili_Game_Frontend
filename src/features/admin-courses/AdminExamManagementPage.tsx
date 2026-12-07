@@ -485,7 +485,7 @@ export function AdminExamManagementPage() {
       )}
 
       {/* Step 1: Select Sub-Category & Level */}
-      <div className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4">
+      <div className="rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
             1. Select Sub-Category Card &amp; Exam Level
@@ -610,7 +610,7 @@ export function AdminExamManagementPage() {
       {/* Step 2: Question Builder & Live Preview */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Manual Question Builder */}
-        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-6">
+        <div className="space-y-4 rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 lg:col-span-6">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               {editingQuestionId ? '2. Edit Question' : '2. Add Question'}
@@ -913,7 +913,7 @@ export function AdminExamManagementPage() {
                 return (
                   <div
                     key={q.id}
-                    className={`rounded-2xl  bg-white p-4 shadow-[4px_4px_0_#0A0A0A] space-y-3 ${
+                    className={`rounded-2xl  bg-white p-4 shadow-md shadow-black/5 space-y-3 ${
                       editingQuestionId === q.id ? 'ring-2 ring-[#000000]' : '-slate-200'
                     }`}
                   >
@@ -1042,7 +1042,7 @@ export function AdminExamManagementPage() {
                                   [q.id]: [...builtTiles, tile],
                                 })
                               }
-                              className="rounded-lg  -slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 shadow-[4px_4px_0_#0A0A0A] hover:"
+                              className="rounded-lg  -slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 shadow-md shadow-black/5 hover:"
                             >
                               {tile}
                             </button>

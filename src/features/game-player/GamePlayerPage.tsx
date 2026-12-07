@@ -177,7 +177,7 @@ export function GamePlayerPage() {
         <h1 className="mt-2 text-2xl font-extrabold text-[#11183C]">{currentStep.instruction}</h1>
 
         {typeof currentStep.prompt.title === 'string' && (
-          <p className="mt-4 rounded-2xl  -black/10 bg-white p-5 text-xl font-bold text-[#11183C] shadow-[4px_4px_0_#0A0A0A]">
+          <p className="mt-4 rounded-2xl  -black/10 bg-white p-5 text-xl font-bold text-[#11183C] shadow-md shadow-black/5">
             {currentStep.prompt.title}
           </p>
         )}

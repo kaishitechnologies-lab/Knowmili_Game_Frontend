@@ -126,7 +126,7 @@ export function UserDashboardPage() {
 
           <Link
             to={`/${uid}/dashboard/guide`}
-            className="flex flex-col justify-between rounded-2xl  -neutral-200/70 bg-white p-4 shadow-[4px_4px_0_#0A0A0A] transition hover:-translate-y-0.5 hover:-neutral-300"
+            className="flex flex-col justify-between rounded-2xl  -neutral-200/70 bg-white p-4 shadow-md shadow-black/5 transition hover:-translate-y-0.5 hover:-neutral-300"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ADFF2F] text-black">
               <BookOpen className="h-5 w-5" />
@@ -139,7 +139,7 @@ export function UserDashboardPage() {
 
           <Link
             to={`/${uid}/dashboard/practice`}
-            className="flex flex-col justify-between rounded-2xl  -neutral-200/70 bg-white p-4 shadow-[4px_4px_0_#0A0A0A] transition hover:-translate-y-0.5 hover:-neutral-300"
+            className="flex flex-col justify-between rounded-2xl  -neutral-200/70 bg-white p-4 shadow-md shadow-black/5 transition hover:-translate-y-0.5 hover:-neutral-300"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ADFF2F] text-black">
               <Gamepad2 className="h-5 w-5" />
@@ -152,7 +152,7 @@ export function UserDashboardPage() {
 
           <Link
             to={`/${uid}/dashboard/mocks`}
-            className="flex flex-col justify-between rounded-2xl  -neutral-200/70 bg-white p-4 shadow-[4px_4px_0_#0A0A0A] transition hover:-translate-y-0.5 hover:-neutral-300"
+            className="flex flex-col justify-between rounded-2xl  -neutral-200/70 bg-white p-4 shadow-md shadow-black/5 transition hover:-translate-y-0.5 hover:-neutral-300"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-black text-[#ADFF2F]">
               <ClipboardCheck className="h-5 w-5" />
@@ -168,7 +168,7 @@ export function UserDashboardPage() {
       {/* Middle Bento Row */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Notifications */}
-        <div className="rounded-2xl  -neutral-200/70 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-4">
+        <div className="rounded-2xl  -neutral-200/70 bg-white p-5 shadow-md shadow-black/5 lg:col-span-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-extrabold text-black">Notifications</h2>
             <button
@@ -211,7 +211,7 @@ export function UserDashboardPage() {
         </div>
 
         {/* Active Tracks / Assignments */}
-        <div className="rounded-2xl  -neutral-200/70 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-4">
+        <div className="rounded-2xl  -neutral-200/70 bg-white p-5 shadow-md shadow-black/5 lg:col-span-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-extrabold text-black">Active Courses</h2>
             <Link
@@ -260,7 +260,7 @@ export function UserDashboardPage() {
         </div>
 
         {/* Weekly Study Schedule */}
-        <div className="rounded-2xl  -neutral-200/70 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-4">
+        <div className="rounded-2xl  -neutral-200/70 bg-white p-5 shadow-md shadow-black/5 lg:col-span-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-extrabold text-black">Study Schedule</h2>
             <Calendar className="h-4 w-4 text-neutral-500" />
@@ -296,7 +296,7 @@ export function UserDashboardPage() {
       {/* Bottom Bento Row */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Today's Study Tasks */}
-        <div className="rounded-2xl  -neutral-200/70 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] lg:col-span-6">
+        <div className="rounded-2xl  -neutral-200/70 bg-white p-5 shadow-md shadow-black/5 lg:col-span-6">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-extrabold text-black">Today&apos;s Study Tasks</h2>
             <span className="rounded-full bg-[#F6FDE8] px-2.5 py-0.5 text-[11px] font-bold text-black">
@@ -347,7 +347,7 @@ export function UserDashboardPage() {
         </div>
 
         {/* Highlight Challenge Card (Reference-Inspired) */}
-        <div className="flex flex-col justify-between rounded-2xl bg-[#ADFF2F] p-5 text-black shadow-[4px_4px_0_#0A0A0A] lg:col-span-3">
+        <div className="flex flex-col justify-between rounded-2xl bg-[#ADFF2F] p-5 text-black shadow-md shadow-black/5 lg:col-span-3">
           <div>
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-black text-[#ADFF2F]">
               <Trophy className="h-5 w-5" />
@@ -368,7 +368,7 @@ export function UserDashboardPage() {
 
         {/* Progress Rings */}
         <div className="grid grid-rows-2 gap-3 lg:col-span-3">
-          <div className="flex items-center justify-between rounded-2xl  -neutral-200/70 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+          <div className="flex items-center justify-between rounded-2xl  -neutral-200/70 bg-white p-4 shadow-md shadow-black/5">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
                 Daily Goal
@@ -381,7 +381,7 @@ export function UserDashboardPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between rounded-2xl  -neutral-200/70 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+          <div className="flex items-center justify-between rounded-2xl  -neutral-200/70 bg-white p-4 shadow-md shadow-black/5">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
                 Exam Ready

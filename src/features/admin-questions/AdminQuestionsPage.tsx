@@ -83,7 +83,7 @@ export function AdminQuestionsPage({
       </div>
 
       {importOpen && (
-        <div className="rounded-2xl  -black/15 bg-white p-5 shadow-[4px_4px_0_#0A0A0A]">
+        <div className="rounded-2xl  -black/15 bg-white p-5 shadow-md shadow-black/5">
           <h2 className="text-sm font-extrabold text-slate-900">
             Bulk Import Preview (Imported items enter DRAFT state)
           </h2>
@@ -111,7 +111,7 @@ export function AdminQuestionsPage({
         />
       </div>
 
-      <div className="overflow-hidden rounded-2xl  -slate-200 bg-white shadow-[4px_4px_0_#0A0A0A]">
+      <div className="overflow-hidden rounded-2xl  -slate-200 bg-white shadow-md shadow-black/5">
         <table className="w-full text-left text-xs">
           <thead className="-b -slate-200 bg-slate-50 font-bold text-slate-600">
             <tr>

@@ -216,7 +216,7 @@ export function CoursesPage() {
               {countryCategories.map((card) => (
                 <div
                   key={card.id}
-                  className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] transition hover:-translate-y-0.5 hover:shadow-md"
+                  className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 transition hover:-translate-y-0.5 hover:shadow-md"
                   style={{ borderTopWidth: '4px', borderTopColor: card.accentColor }}
                 >
                   <div>
@@ -260,7 +260,7 @@ export function CoursesPage() {
               {countryCourses.map((course) => (
                 <div
                   key={course.id}
-                  className="flex flex-col justify-between rounded-2xl  -slate-200 -t-4 -t-[#000000] bg-white p-5 shadow-[4px_4px_0_#0A0A0A] transition hover:-translate-y-0.5 hover:shadow-md"
+                  className="flex flex-col justify-between rounded-2xl  -slate-200 -t-4 -t-[#000000] bg-white p-5 shadow-md shadow-black/5 transition hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -311,7 +311,7 @@ export function CoursesPage() {
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             <Link
               to="/guide"
-              className="group rounded-2xl  -black/10 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] transition hover:-black hover:shadow-md"
+              className="group rounded-2xl  -black/10 bg-white p-5 shadow-md shadow-black/5 transition hover:-black hover:shadow-md"
             >
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ADFF2F] text-black">
                 <BookOpen className="h-5 w-5" />
@@ -330,7 +330,7 @@ export function CoursesPage() {
 
             <Link
               to="/dashboard"
-              className="group rounded-2xl  -black/10 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] transition hover:-black hover:shadow-md"
+              className="group rounded-2xl  -black/10 bg-white p-5 shadow-md shadow-black/5 transition hover:-black hover:shadow-md"
             >
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ADFF2F] text-black">
                 <Gamepad2 className="h-5 w-5" />
@@ -346,7 +346,7 @@ export function CoursesPage() {
 
             <Link
               to="/register"
-              className="group rounded-2xl  -black/10 bg-[#ADFF2F] p-5 text-black shadow-[4px_4px_0_#0A0A0A] transition hover:bg-[#9BE629] hover:shadow-md"
+              className="group rounded-2xl  -black/10 bg-[#ADFF2F] p-5 text-black shadow-md shadow-black/5 transition hover:bg-[#9BE629] hover:shadow-md"
             >
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-black text-[#ADFF2F]">
                 <Sparkles className="h-5 w-5" />

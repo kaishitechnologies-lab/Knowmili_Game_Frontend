@@ -91,7 +91,7 @@ export function AdminStudentsPage() {
 
       {/* KPIs */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5">
           <div className="flex items-center justify-between text-xs font-bold text-slate-500">
             <span>Total Students</span>
             <Users className="h-4 w-4 text-[#000000]" />
@@ -99,7 +99,7 @@ export function AdminStudentsPage() {
           <p className="mt-2 text-2xl font-extrabold text-slate-900">{students.length}</p>
         </div>
 
-        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5">
           <div className="flex items-center justify-between text-xs font-bold text-slate-500">
             <span>Active Accounts</span>
             <UserCheck className="h-4 w-4 text-[#63BF47]" />
@@ -107,7 +107,7 @@ export function AdminStudentsPage() {
           <p className="mt-2 text-2xl font-extrabold text-slate-900">{activeCount}</p>
         </div>
 
-        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+        <div className="rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5">
           <div className="flex items-center justify-between text-xs font-bold text-slate-500">
             <span>Total Student XP</span>
             <CheckCircle2 className="h-4 w-4 text-[#F59E0B]" />
@@ -117,7 +117,7 @@ export function AdminStudentsPage() {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -139,7 +139,7 @@ export function AdminStudentsPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-2xl  -slate-200 bg-white shadow-[4px_4px_0_#0A0A0A]">
+      <div className="overflow-x-auto rounded-2xl  -slate-200 bg-white shadow-md shadow-black/5">
         {isLoading ? (
           <div className="p-10 text-center text-xs text-slate-500">Loading students...</div>
         ) : filtered.length === 0 ? (

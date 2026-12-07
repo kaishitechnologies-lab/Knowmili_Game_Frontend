@@ -109,7 +109,7 @@ export function AdminStaffPage() {
       )}
 
       {/* Create Staff Form */}
-      <div className="rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4">
+      <div className="rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 space-y-4">
         <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
           Add Staff / Teacher Account
         </h2>
@@ -163,7 +163,7 @@ export function AdminStaffPage() {
       </div>
 
       {/* Staff Directory */}
-      <div className="overflow-x-auto rounded-2xl  -slate-200 bg-white shadow-[4px_4px_0_#0A0A0A]">
+      <div className="overflow-x-auto rounded-2xl  -slate-200 bg-white shadow-md shadow-black/5">
         {isLoading ? (
           <div className="p-10 text-center text-xs text-slate-500">Loading staff directory...</div>
         ) : staff.length === 0 ? (

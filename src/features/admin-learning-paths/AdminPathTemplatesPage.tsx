@@ -196,7 +196,7 @@ export function AdminPathTemplatesPage() {
             {templates.map((tpl) => (
               <div
                 key={tpl.id}
-                className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-3"
+                className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 space-y-3"
                 style={{ borderTopWidth: '4px', borderTopColor: tpl.themeColor || '#000000' }}
               >
                 <div>
@@ -241,7 +241,7 @@ export function AdminPathTemplatesPage() {
           {BUILTIN_BLUEPRINTS.map((bp) => (
             <div
               key={bp.title}
-              className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-3"
+              className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 space-y-3"
               style={{ borderTopWidth: '4px', borderTopColor: bp.themeColor }}
             >
               <div>

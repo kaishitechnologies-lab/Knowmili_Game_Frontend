@@ -70,7 +70,7 @@ export function LearningGuidePage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <div className="flex flex-col justify-between gap-4 rounded-2xl  -black/10 bg-white p-6 shadow-[4px_4px_0_#0A0A0A] sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl  -black/10 bg-white p-6 shadow-md shadow-black/5 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#000000]">
             <BookOpen className="h-4 w-4" />
@@ -127,7 +127,7 @@ export function LearningGuidePage() {
         {filtered.map((entry) => (
           <div
             key={entry.id}
-            className="rounded-2xl  -black/10 bg-white p-5 shadow-[4px_4px_0_#0A0A0A]"
+            className="rounded-2xl  -black/10 bg-white p-5 shadow-md shadow-black/5"
           >
             <span className="rounded-full bg-[#F6FDE8] px-2.5 py-0.5 text-[11px] font-bold text-[#000000]">
               {entry.category}

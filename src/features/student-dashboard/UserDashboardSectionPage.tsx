@@ -202,7 +202,7 @@ export function UserDashboardSectionPage({ section }: { section: DashboardSectio
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl  -neutral-200/70/80 bg-white p-6 shadow-[4px_4px_0_#0A0A0A]">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl  -neutral-200/70/80 bg-white p-6 shadow-md shadow-black/5">
         <div className="flex items-center gap-4">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ADFF2F]/30 text-black">
             <Icon className="h-6 w-6" />
@@ -215,7 +215,7 @@ export function UserDashboardSectionPage({ section }: { section: DashboardSectio
 
         <Link
           to={resolvedCtaTo}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#ADFF2F] text-black px-4 py-2.5 text-xs font-bold text-white shadow-[4px_4px_0_#0A0A0A] hover:bg-[#171717]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#ADFF2F] text-black px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-black/5 hover:bg-[#171717]"
         >
           <span>{cfg.ctaLabel}</span>
           <ArrowRight className="h-4 w-4" />
@@ -249,7 +249,7 @@ export function UserDashboardSectionPage({ section }: { section: DashboardSectio
               return (
                 <div
                   key={course.subCategoryId}
-                  className="flex flex-col justify-between rounded-2xl  -neutral-200/70/80 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4"
+                  className="flex flex-col justify-between rounded-2xl  -neutral-200/70/80 bg-white p-5 shadow-md shadow-black/5 space-y-4"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -291,7 +291,7 @@ export function UserDashboardSectionPage({ section }: { section: DashboardSectio
           {cfg.cards.map((card) => (
             <div
               key={card.title}
-              className="rounded-2xl  -neutral-200/70/80 bg-white p-5 shadow-[4px_4px_0_#0A0A0A]"
+              className="rounded-2xl  -neutral-200/70/80 bg-white p-5 shadow-md shadow-black/5"
             >
               <span className="rounded-full bg-[#F6FDE8] px-2.5 py-0.5 text-[11px] font-bold text-black">
                 {card.tag}

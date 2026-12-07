@@ -310,7 +310,7 @@ export function GamifiedGuideDashboardPage() {
   return (
     <div className="mx-auto grid max-w-[1440px] gap-6 xl:grid-cols-12">
       {/* Center Winding Level Path */}
-      <div className="rounded-3xl  -black/10/80 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] sm:p-8 xl:col-span-8">
+      <div className="rounded-3xl  -black/10/80 bg-white p-5 shadow-md shadow-black/5 sm:p-8 xl:col-span-8">
         <div className="mx-auto max-w-xl">
           {activeCustomPath ? (
             <>
@@ -323,7 +323,7 @@ export function GamifiedGuideDashboardPage() {
                       onClick={() => setActivePathIdx(idx)}
                       className={`rounded-full px-3.5 py-1 text-xs font-extrabold transition ${
                         idx === activePathIdx
-                          ? 'text-white shadow-[4px_4px_0_#0A0A0A]'
+                          ? 'text-white shadow-md shadow-black/5'
                           : ' -slate-200 bg-white text-slate-700'
                       }`}
                       style={
@@ -383,7 +383,7 @@ export function GamifiedGuideDashboardPage() {
                       style={{ transform: `translateX(${node.offsetPx ?? 0}px)` }}
                     >
                       {isActive && (
-                        <div className="mb-2 animate-bounce rounded-xl  -black/15 bg-white px-3 py-1 text-[11px] font-extrabold tracking-wider text-[#000000] shadow-[4px_4px_0_#0A0A0A]">
+                        <div className="mb-2 animate-bounce rounded-xl  -black/15 bg-white px-3 py-1 text-[11px] font-extrabold tracking-wider text-[#000000] shadow-md shadow-black/5">
                           START
                         </div>
                       )}
@@ -472,7 +472,7 @@ export function GamifiedGuideDashboardPage() {
                       style={{ transform: `translateX(${node.offsetPx}px)` }}
                     >
                       {isActive && (
-                        <div className="mb-2 animate-bounce rounded-xl  -black/15 bg-white px-3 py-1 text-[11px] font-extrabold tracking-wider text-[#000000] shadow-[4px_4px_0_#0A0A0A]">
+                        <div className="mb-2 animate-bounce rounded-xl  -black/15 bg-white px-3 py-1 text-[11px] font-extrabold tracking-wider text-[#000000] shadow-md shadow-black/5">
                           START
                         </div>
                       )}
@@ -515,7 +515,7 @@ export function GamifiedGuideDashboardPage() {
 
       {/* Right Rail: Stats, Pro Card, Leaderboards & Daily Quests (Zero Images) */}
       <div className="space-y-5 xl:col-span-4">
-        <div className="flex items-center justify-between rounded-2xl  -black/10/80 bg-white px-4 py-3 text-xs font-extrabold shadow-[4px_4px_0_#0A0A0A]">
+        <div className="flex items-center justify-between rounded-2xl  -black/10/80 bg-white px-4 py-3 text-xs font-extrabold shadow-md shadow-black/5">
           <div className="flex items-center gap-1.5 text-[#11183C]">
             <span className="rounded bg-[#0B5FFF] px-1.5 py-0.5 text-[10px] text-white">JP</span>
             <span>{completedLevels.length}/9</span>
@@ -534,7 +534,7 @@ export function GamifiedGuideDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl  -black/10/80 bg-white p-5 shadow-[4px_4px_0_#0A0A0A]">
+        <div className="rounded-2xl  -black/10/80 bg-white p-5 shadow-md shadow-black/5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <span className="inline-block rounded-md bg-gradient-to-r from-[#000000] to-[#0B5FFF] px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-white">
@@ -557,7 +557,7 @@ export function GamifiedGuideDashboardPage() {
           </Button>
         </div>
 
-        <div className="rounded-2xl  -black/10/80 bg-white p-5 shadow-[4px_4px_0_#0A0A0A]">
+        <div className="rounded-2xl  -black/10/80 bg-white p-5 shadow-md shadow-black/5">
           <h2 className="text-sm font-extrabold text-[#11183C]">
             {lessonsLeftForLeaderboard === 0 ? 'Leaderboards Unlocked!' : 'Unlock Leaderboards!'}
           </h2>
@@ -583,7 +583,7 @@ export function GamifiedGuideDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl  -black/10/80 bg-white p-5 shadow-[4px_4px_0_#0A0A0A]">
+        <div className="rounded-2xl  -black/10/80 bg-white p-5 shadow-md shadow-black/5">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-extrabold text-[#11183C]">Daily Quests</h2>
             <Link

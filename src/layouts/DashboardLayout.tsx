@@ -226,7 +226,7 @@ export function DashboardLayout() {
                         sidebarOpen ? 'px-3.5 py-2.5 text-xs font-bold' : 'h-10 w-10 justify-center'
                       } ${
                         isActive
-                          ? 'bg-white text-black shadow-[4px_4px_0_#0A0A0A]'
+                          ? 'bg-white text-black shadow-md shadow-black/5'
                           : 'text-neutral-400 hover:bg-white/10 hover:text-white'
                       }`
                     }

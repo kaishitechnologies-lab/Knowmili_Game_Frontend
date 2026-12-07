@@ -179,7 +179,7 @@ export function StudentHomePage() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/courses"
-                className="inline-flex items-center gap-3 rounded-full bg-[#ADFF2F] py-2 pr-2 pl-6 text-sm font-bold text-black shadow-[4px_4px_0_#0A0A0A] transition hover:bg-[#9BE629]"
+                className="inline-flex items-center gap-3 rounded-full bg-[#ADFF2F] py-2 pr-2 pl-6 text-sm font-bold text-black shadow-md shadow-black/5 transition hover:bg-[#9BE629]"
               >
                 <span>Start exploring</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-[#ADFF2F]">
@@ -214,7 +214,7 @@ export function StudentHomePage() {
                   to={track.to}
                   className="flex items-center gap-3 rounded-2xl  -[#ADFF2F]/40 bg-[#F6FDE8] p-4 transition hover:bg-[#ADFF2F]/35"
                 >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ADFF2F] text-black shadow-[4px_4px_0_#0A0A0A]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ADFF2F] text-black shadow-md shadow-black/5">
                     <Icon className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
@@ -236,7 +236,7 @@ export function StudentHomePage() {
           {/* Left Column: 2 Stacked White Cards */}
           <div className="flex flex-col gap-4 lg:col-span-6">
             {/* Top White Card */}
-            <div className="flex flex-1 flex-col justify-between rounded-[28px] bg-white p-7 text-black shadow-[4px_4px_0_#0A0A0A] sm:p-9">
+            <div className="flex flex-1 flex-col justify-between rounded-[28px] bg-white p-7 text-black shadow-md shadow-black/5 sm:p-9">
               <div>
                 <h2 className="text-3xl font-normal leading-[1.12] tracking-tight text-black sm:text-4xl lg:text-[2.65rem]">
                   Unleash Your
@@ -270,7 +270,7 @@ export function StudentHomePage() {
             </div>
 
             {/* Bottom White Card */}
-            <div className="flex flex-col items-start gap-5 rounded-[28px] bg-white p-5 text-black shadow-[4px_4px_0_#0A0A0A] sm:flex-row sm:items-center sm:p-6">
+            <div className="flex flex-col items-start gap-5 rounded-[28px] bg-white p-5 text-black shadow-md shadow-black/5 sm:flex-row sm:items-center sm:p-6">
               <div className="relative h-28 w-full shrink-0 overflow-hidden rounded-2xl bg-black sm:h-32 sm:w-36">
                 <img
                   src="/images/knowmili-3d-bg.png"
@@ -299,7 +299,7 @@ export function StudentHomePage() {
           </div>
 
           {/* Right Column: Tall Green & White 3D Visual Card */}
-          <div className="relative flex min-h-[440px] flex-col justify-between overflow-hidden rounded-[28px]  -[#ADFF2F]/40 bg-gradient-to-br from-[#ADFF2F] via-[#C8FF6B] to-white p-6 text-black shadow-[4px_4px_0_#0A0A0A] sm:p-8 lg:col-span-6">
+          <div className="relative flex min-h-[440px] flex-col justify-between overflow-hidden rounded-[28px]  -[#ADFF2F]/40 bg-gradient-to-br from-[#ADFF2F] via-[#C8FF6B] to-white p-6 text-black shadow-md shadow-black/5 sm:p-8 lg:col-span-6">
             {/* Centered Mascot */}
             <div className="relative z-10 flex flex-1 items-center justify-center py-4">
               <img
@@ -348,7 +348,7 @@ export function StudentHomePage() {
 
       {/* SECTION 3: Editorial Feature Showcase */}
       <section className="mx-auto max-w-[1520px] px-2 pb-12 sm:px-4">
-        <div className="rounded-[28px] bg-white p-6 text-black shadow-[4px_4px_0_#0A0A0A] sm:rounded-[36px] sm:p-10">
+        <div className="rounded-[28px] bg-white p-6 text-black shadow-md shadow-black/5 sm:rounded-[36px] sm:p-10">
           {/* Top Micro-Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 -b -neutral-200 pb-4 text-xs text-neutral-600">
             <div className="flex items-center gap-6">
@@ -417,7 +417,7 @@ export function StudentHomePage() {
                     <br />
                     Japanese free
                   </p>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black text-[#ADFF2F] shadow-[4px_4px_0_#0A0A0A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black text-[#ADFF2F] shadow-md shadow-black/5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowRight className="h-4 w-4 -rotate-45" />
                   </span>
                 </div>
@@ -463,7 +463,7 @@ export function StudentHomePage() {
                       type="button"
                       onClick={() => setIsVideoMuted((prev) => !prev)}
                       aria-label={isVideoMuted ? 'Unmute video' : 'Mute video'}
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-black shadow-[4px_4px_0_#0A0A0A] backdrop-blur-sm transition hover:bg-white"
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-black shadow-md shadow-black/5 backdrop-blur-sm transition hover:bg-white"
                     >
                       {isVideoMuted ? (
                         <VolumeX className="h-4 w-4" />
@@ -474,7 +474,7 @@ export function StudentHomePage() {
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ADFF2F] text-sm font-bold text-black shadow-[4px_4px_0_#0A0A0A]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ADFF2F] text-sm font-bold text-black shadow-md shadow-black/5">
                       ✦
                     </span>
                     <Link

@@ -121,7 +121,7 @@ export function AdminAllLearningPathsPage() {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-[4px_4px_0_#0A0A0A]">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl  -slate-200 bg-white p-4 shadow-md shadow-black/5">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -167,7 +167,7 @@ export function AdminAllLearningPathsPage() {
           {learningPaths.map((path) => (
             <div
               key={path.id}
-              className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-[4px_4px_0_#0A0A0A] space-y-4"
+              className="flex flex-col justify-between rounded-2xl  -slate-200 bg-white p-5 shadow-md shadow-black/5 space-y-4"
               style={{ borderTopWidth: '4px', borderTopColor: path.themeColor || '#000000' }}
             >
               <div className="space-y-3">

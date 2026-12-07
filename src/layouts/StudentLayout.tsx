@@ -22,7 +22,7 @@ export function StudentLayout() {
 
   const navLinkClass = (active: boolean) =>
     active
-      ? 'rounded-full bg-[#ADFF2F] px-4 py-1.5 font-bold text-black shadow-[4px_4px_0_#0A0A0A] transition-all'
+      ? 'rounded-full bg-[#ADFF2F] px-4 py-1.5 font-bold text-black shadow-md shadow-black/5 transition-all'
       : 'rounded-full px-4 py-1.5 text-neutral-600 transition-colors hover:text-black';
 
   return (
@@ -32,7 +32,7 @@ export function StudentLayout() {
       }`}
     >
       <header className="sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
-        <div className="mx-auto flex max-w-[1520px] items-center justify-between rounded-full  -white/60 bg-white/90 px-4 py-2.5 shadow-[4px_4px_0_#0A0A0A] backdrop-blur-md sm:px-6">
+        <div className="mx-auto flex max-w-[1520px] items-center justify-between rounded-full  -white/60 bg-white/90 px-4 py-2.5 shadow-md shadow-black/5 backdrop-blur-md sm:px-6">
           <Link to="/" className="flex items-center gap-2">
             <img
               src="/images/knowmili-logo.jpg"
@@ -75,7 +75,7 @@ export function StudentLayout() {
                 <button
                   type="button"
                   onClick={() => setMenuOpen((open) => !open)}
-                  className="inline-flex items-center gap-2 rounded-xl  -black/15 bg-[#F6FDE8] py-1.5 pr-3 pl-2 text-sm font-bold text-[#11183C] shadow-[4px_4px_0_#0A0A0A] transition hover: hover:bg-[#F6FDE8]"
+                  className="inline-flex items-center gap-2 rounded-xl  -black/15 bg-[#F6FDE8] py-1.5 pr-3 pl-2 text-sm font-bold text-[#11183C] shadow-md shadow-black/5 transition hover: hover:bg-[#F6FDE8]"
                 >
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#000000] to-[#0B5FFF] text-[11px] font-extrabold text-white">
                     {initials || 'U'}
@@ -135,7 +135,7 @@ export function StudentLayout() {
                 <Button
                   size="sm"
                   asChild
-                  className="hidden rounded-full bg-black px-5 font-semibold text-[#ADFF2F] shadow-[4px_4px_0_#0A0A0A] transition hover:bg-neutral-900 sm:inline-flex"
+                  className="hidden rounded-full bg-black px-5 font-semibold text-[#ADFF2F] shadow-md shadow-black/5 transition hover:bg-neutral-900 sm:inline-flex"
                 >
                   <Link to="/register">Get Started Free</Link>
                 </Button>
